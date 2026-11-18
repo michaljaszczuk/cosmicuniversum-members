@@ -60,6 +60,10 @@ export async function checkOrder(body, { findPlace, now }) {
   if (!TIME_SOURCES.includes(b.timeSource)) return fail("timeSource", "Tell us where your birth time comes from.");
   if (!SURE.includes(b.sure)) return fail("sure", "Tell us how sure you are of your birth time.");
   if (typeof b.riskAccepted !== "boolean") return fail("riskAccepted", "Please answer the birth time question.");
+  const gender = b.gender === undefined || b.gender === null || b.gender === "" ? null : b.gender;
+  if (gender !== null && gender !== "male" && gender !== "female") {
+    return fail("gender", "Pick female, male, or leave it empty.");
+  }
   if (b.consentPrivacy !== true) return fail("consentPrivacy", "Please tick the privacy box. We need it to make your report.");
   if (b.consentWaiver !== true) return fail("consentWaiver", "Please tick the box about getting your report now.");
 
@@ -72,6 +76,7 @@ export async function checkOrder(body, { findPlace, now }) {
         fold, place: [town.name, town.admin1, town.country].filter(Boolean).join(", "),
         lat: town.lat, lon: town.lon, tz: town.tz,
         timeSource: b.timeSource, sure: b.sure, riskAccepted: b.riskAccepted,
+        gender,
       },
       consents: { privacy: true, waiver: true, at: new Date(now).toISOString() },
     },

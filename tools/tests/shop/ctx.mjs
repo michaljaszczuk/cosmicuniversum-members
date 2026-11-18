@@ -15,9 +15,9 @@ export function makeEnv(overrides = {}) {
     WORKER_SECRET: WORKER,
     PING_SECRET: PING,
     TURNSTILE_SECRET: 'test-turnstile',
-    GUMROAD_ACCESS_TOKEN: 'test-gumroad-token',
-    GUMROAD_PRODUCT_ID: 'prod-1',
-    GUMROAD_PRODUCT_URL: 'https://example.gumroad.com/l/report',
+    PAYHIP_API_KEY: 'test-payhip-api-key',
+    PAYHIP_PRODUCT_ID: 'AbCd1',
+    PAYHIP_PRODUCT_URL: 'https://payhip.com/b/AbCd1',
     ASSETS: {
       async fetch(req) {
         const p = decodeURIComponent(new URL(req.url ?? req).pathname);

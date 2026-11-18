@@ -6,7 +6,7 @@ import os
 from dataclasses import dataclass, field
 
 REQUIRED = ["ANTHROPIC_API_KEY", "WORKER_SECRET", "SENDER_API_TOKEN", "OWNER_ALERT_EMAIL",
-            "SENDER_TPL_READY", "SENDER_TPL_DELAY", "SENDER_TPL_ALERT", "SENDER_TPL_FEEDBACK", "SENDER_WAITLIST_GROUP",
+            "SENDER_TPL_READY", "SENDER_TPL_DELAY", "SENDER_TPL_ALERT", "SENDER_TPL_FEEDBACK", "SENDER_TPL_CLAIM", "SENDER_WAITLIST_GROUP",
             "SENDER_POLAR_GROUP"]
 
 
@@ -20,6 +20,7 @@ class Config:
     sender_tpl_delay: str
     sender_tpl_alert: str
     sender_tpl_feedback: str
+    sender_tpl_claim: str  # "we got your payment, please fill in your birth details" (a Payhip payment with no form yet)
     sender_waitlist_group: str
     sender_polar_group: str
     shop_base_url: str = "https://cosmicuniversum.com"

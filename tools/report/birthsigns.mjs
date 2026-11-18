@@ -1,10 +1,11 @@
 // Birth rune and life path number for the paid report. Pure date maths, no AI, no guessing.
 //
 // Birth rune: the runic half-months of Nigel Pennick (a modern calendar, 20th century).
-// PAGAN is the table we use: Pagan Pages, "Runic Divination" (2009), "based on his chart but simplified
-// so that only one rune rules any given day". VOGUE is Vogue Scandinavia's table of the same calendar:
-// its first day of each rune is also the last day of the rune before, and February differs by 1-2 days.
-// Where VOGUE gives another rune for a date, the report says that calendars differ (edge).
+// CHART is the table we use: our published Birth Rune Chart (owner decision 2026-11-18). It is the
+// Pagan Pages table ("Runic Divination", 2009, "based on his chart but simplified so that only one rune
+// rules any given day") with Sowilo from 13 February, as in Vogue Scandinavia's table.
+// The other tables give the edge line, where calendars differ: PAGAN (Sowilo from 12 February) and
+// VOGUE (its first day of each rune is also the last day of the rune before).
 //
 // Life path: the most common method ("reduce-parts"). Reduce month, day and year each to one digit
 // (11, 22 and 33 stay), add them, reduce again (11, 22 and 33 stay).
@@ -17,9 +18,10 @@ const PAGAN = [
   [2, 12, 'Sowilo'], [2, 27, 'Tiwaz'], [3, 14, 'Berkano'], [3, 30, 'Ehwaz'], [4, 14, 'Mannaz'],
   [4, 29, 'Laguz'], [5, 14, 'Ingwaz'], [5, 29, 'Othala'], [6, 14, 'Dagaz'],
 ];
-const VOGUE = PAGAN.map(([m, d, rune]) => (rune === 'Sowilo' ? [2, 13, rune] : [m, d, rune]));
+const CHART = PAGAN.map(([m, d, rune]) => (rune === 'Sowilo' ? [2, 13, rune] : [m, d, rune]));
+const VOGUE = CHART;
 
-export const RUNES = PAGAN.map(([, , rune]) => rune);
+export const RUNES = CHART.map(([, , rune]) => rune);
 
 const key = (m, d) => m * 100 + d; // 229 sits between 227 and 301, so 29 Feb needs no special case
 const pad = (m, d) => `${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
@@ -39,13 +41,13 @@ function dayBefore(m, d) {
 }
 
 export function birthRune(month, day) {
-  const i = rowFor(PAGAN, month, day);
-  const [fm, fd, rune] = PAGAN[i];
-  const [nm, nd] = PAGAN[(i + 1) % PAGAN.length];
+  const i = rowFor(CHART, month, day);
+  const [fm, fd, rune] = CHART[i];
+  const [nm, nd] = CHART[(i + 1) % CHART.length];
   const [tm, td] = dayBefore(nm, nd);
   // Vogue: the rune whose period holds the date, plus the rune before on a first day.
   const v = rowFor(VOGUE, month, day);
-  const vogue = new Set([VOGUE[v][2]]);
+  const vogue = new Set([VOGUE[v][2], PAGAN[rowFor(PAGAN, month, day)][2]]);
   if (VOGUE[v][0] === month && VOGUE[v][1] === day) vogue.add(VOGUE[(v + VOGUE.length - 1) % VOGUE.length][2]);
   const other = [...vogue].filter((r) => r !== rune);
   return { rune, from: pad(fm, fd), to: pad(tm, td), edge: other.length ? { other } : null };

@@ -1,8 +1,8 @@
 import { json, requireWorker } from "../../_shared/shop.js";
 
-const ACKABLE = /^(alerts|waitlist)\/[A-Za-z0-9-]+\.json$/;
+const ACKABLE = /^(alerts|waitlist|claimmail)\/[A-Za-z0-9-]+\.json$/;
 
-// The worker confirms which inbox items it sent on. Only alerts/ and waitlist/ keys are deleted.
+// The worker confirms which inbox items it sent on. Only alerts/, waitlist/ and claimmail/ keys are deleted.
 export async function onRequestPost({ request, env }) {
   const denied = requireWorker(request, env);
   if (denied) return denied;

@@ -1,0 +1,12 @@
+{
+  "name": "cosmic-six-systems",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Six-system birth reading engines (Western, BaZi, Cheng Gu, Numerology, Vedic, Zi Wei) on the site's DE440s ephemeris. No runtime dependencies.",
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "test": "node --test test/engines.test.ts",
+    "reading": "node src/cli.ts"
+  }
+}

@@ -56,8 +56,5 @@ class Queue:
     def alert(self, text):
         self._call("POST", "alert", "alert", json={"text": text})
 
-    def recheck(self, order_id):
-        self._call("POST", f"recheck/{order_id}", "recheck")
-
     def cleanup(self):
         return self._call("POST", "cleanup", "cleanup")

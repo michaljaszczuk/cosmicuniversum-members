@@ -47,6 +47,7 @@ SENDER_TPL_READY=...         (Sender.net template ids, see docs/shop/EMAILS.md)
 SENDER_TPL_DELAY=...
 SENDER_TPL_ALERT=...
 SENDER_TPL_FEEDBACK=...
+SENDER_TPL_CLAIM=...         ("fill in your details" after a Payhip payment with no form, docs/shop/EMAILS.md 5)
 SENDER_WAITLIST_GROUP=...    (Sender.net group id of "no-time waitlist")
 SENDER_POLAR_GROUP=...       (Sender.net group id of "far-north waitlist")
 FEEDBACK_FORM_URL=...        (optional: leave out to send no feedback emails)
@@ -100,7 +101,6 @@ sudo -u cosmic bash -c 'set -a; . /etc/cosmic-report/env; set +a; /opt/cosmic/ve
 ```
 
 - `retry`: a FAILED order goes back to the queue. The worker takes it within a minute.
-- `recheck`: a pending order that was kept after a failed Gumroad check is checked with Gumroad again. If the sale is good, it becomes PAID and the worker makes the report. An error `HTTP 409` means the sale is not good (wrong product id, refunded, or no sale known). `HTTP 502` means Gumroad did not answer: try again later.
 - `resend`: sends the same download link again (orders delivered in the last 30 days).
 
 ## 7b. Alerts and what to do
@@ -111,11 +111,15 @@ Every alert email starts with what happened. If Sender.net cannot send an alert,
 |---|---|---|
 | Order `<id>` needs a look: `<step>: ...` | The report failed. The customer got the "being finished by hand" email. | Read `journalctl -u cosmic-report -n 100`. Fix the cause. Run `retry <id>`. If it still fails, make the report by hand within 24 hours. |
 | Order `<id>` needs a look: lease expired 3 times | The worker stopped in the middle 3 times (crash or time limit). The customer got the "being finished by hand" email. | Same as above. Look for `step=... status=fail` lines for this order. |
-| Gumroad check failed for sale `<sale>` (order `<id>`) | Gumroad's API did not answer. Gumroad retries the ping for about an hour. The order is kept. | Usually nothing: a later ping makes it PAID. If no "paid" follows, run `recheck <id>`. |
-| Sale `<sale>` has another product id. Check GUMROAD_PRODUCT_ID ... | `GUMROAD_PRODUCT_ID` in `wrangler.toml` is wrong. The order is kept. | Fix the product id and deploy. Then run `recheck <id>` for each order named in these alerts. |
-| Sale `<sale>` is paid but the order form data is missing | Someone paid without using the form. | Find the sale in Gumroad (the buyer's email is in `orders/orphan/<sale>.json` in R2). Email the buyer and ask for the birth data, or refund. |
-| Sale `<sale>` is refunded or disputed | Gumroad reports a refund or a dispute. Nothing was deleted. | Check it in Gumroad. |
-| Order `<id>`: the Gumroad email differs from the form email | The report goes to the form email. | Usually nothing. If the customer writes, use `resend`. |
+| A Payhip webhook came with a wrong signature | The webhook URL key was right but the signature was not: `PAYHIP_API_KEY` is wrong, or someone knows the URL. Nothing changed. | Check the secret against Payhip Settings → Developer. If it is right, make a new `PING_SECRET` and change the webhook URL in Payhip. |
+| Payhip payment `<id>` is for another product | `PAYHIP_PRODUCT_ID` in `wrangler.toml` is wrong, or another Payhip product was sold. | If it was this product: fix the id, deploy, then ask Payhip to resend the webhook (or handle the order by hand). |
+| Payhip payment `<id>` has an unexpected price / no usable email | Held in `orders/held/payhip-<id>.json` in R2. Nothing was paid. | A new price or discount: add it to `PAYHIP_ALLOWED_CENTS`. Then make the order by hand, or refund. |
+| Payhip payment `<id>` has no order form yet | The customer paid with an email that has no order form. They got the "fill in your details" email with a one-time link. | Usually nothing. |
+| Payhip payment `<id>`: the customer filled in the form, order `<id>` is paid | The claim link was used. | Nothing. |
+| Payhip payment `<id>` was never followed by an order form | The claim link expired after 14 days. | Email the buyer (see the Payhip sale), or refund in Payhip. |
+| Payhip payment `<id>` paid order `<id>`, the newest of N unpaid orders | The customer filled in the form more than once. | Usually nothing. The other copies are deleted after 24 hours. |
+| Payhip payment `<id>` was refunded | Payhip reports a refund. Nothing was deleted. | Check it in Payhip. |
+| Order `<id>`: the Payhip email differs from the form email | Only after a claim link; the reading goes to the form email. | Usually nothing. If the customer writes, use `resend`. |
 | N new far-north sign-up(s) ... | People whose birth town is past 66° left their email. They could not order. | Open the "far-north waitlist" group in Sender.net. The "town" field shows each town. Contact them when you are ready. |
 | A broken order file (...) was moved to orders/broken/ | A file in the queue was not valid JSON. The queue goes on. | Look at the file in R2. Delete it if it is junk. |
 

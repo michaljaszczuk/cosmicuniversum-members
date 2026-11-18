@@ -70,3 +70,23 @@ Your answers shape the report for everyone after you.
 
 Warm wishes,
 cosmic_universum
+
+## 5. Paid, please fill in your details (`SENDER_TPL_CLAIM`)
+
+Draft 2026-11-18, for owner approval. Sent when a Payhip payment arrives and no order form with that email exists
+(for example the customer paid with another email). Variables: `url` (a one-time link to the order form, valid 14 days).
+
+**Subject:** One more step for your birth reading
+
+Hi,
+
+Thank you for your payment. To make your reading, we need your birth details.
+
+Fill them in here: {{url}}
+
+The link works once and for 14 days. Your reading reaches your email within minutes after that.
+
+If you already filled in the form with another email address, just reply to this email and tell us both addresses.
+
+Warm wishes,
+cosmic_universum

@@ -84,5 +84,7 @@ export function buildPayload(f, turnstile) {
     place: { name: f.place.name, country: f.place.country, lat: f.place.lat, lon: f.place.lon },
     timeSource: f.timeSource, sure: f.sure, riskAccepted: !!f.riskAccepted,
     consentPrivacy: f.consentPrivacy === true, consentWaiver: f.consentWaiver === true, turnstile,
+    gender: f.gender === 'male' || f.gender === 'female' ? f.gender : null,
+    ...(f.claim ? { claim: f.claim } : {}),
   };
 }

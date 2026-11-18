@@ -132,12 +132,11 @@ def test_config_repr_hides_secrets():
         assert s not in repr(cfg)
 
 
-def test_ack_alert_recheck():
-    q, s = queue([FakeResponse(200, {"deleted": 1}), FakeResponse(200, {"ok": True}), FakeResponse(200, {"ok": True})])
+def test_ack_alert():
+    q, s = queue([FakeResponse(200, {"deleted": 1}), FakeResponse(200, {"ok": True})])
     q.ack(["alerts/1-a.json"])
     q.alert("Order x needs a look")
-    q.recheck("order1")
-    assert [c["url"].rsplit("/api/report/", 1)[1] for c in s.calls] == ["inbox-ack", "alert", "recheck/order1"]
+    assert [c["url"].rsplit("/api/report/", 1)[1] for c in s.calls] == ["inbox-ack", "alert"]
     assert s.calls[0]["json"] == {"keys": ["alerts/1-a.json"]}
     assert s.calls[1]["json"] == {"text": "Order x needs a look"}
 

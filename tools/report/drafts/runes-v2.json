@@ -1,0 +1,394 @@
+{
+  "_about": "Rune texts APPROVED by the owner 2026-11-18 (variants for Sowilo and Ingwaz added the same day at the owner's request: show both forms and explain). Adds to library.json rune entries: name (reconstructed Proto-Germanic, so marked *), translation (what the name means), poems (what each surviving rune poem says, in our own words, poem named every time), deeper (modern rune practice, labelled as modern). Facts from /home/dev/rune-research/RUNES-KNOWLEDGE-BASE.md sections 3, 4, 4b; modern meanings cross-checked with runedictionary.com. Era rule (KB 0.1): this is the Elder Futhark, so no 'Viking' wording; the Norwegian and Icelandic poems are about the later 16-rune alphabet and are named as such. Poems are paraphrased, not quoted (KB 12: quotes not yet checked word for word against Dickins 1915). Glyphs: Unicode Elder Futhark; checked against runedictionary.com 2026-11-18 (22 of 24 identical; Sowilo and Ingwaz are variant forms, see _glyphNotes).",
+  "_poems": "The three rune poems are medieval: the Old English poem (Anglo-Saxon runes) and the Norwegian and Icelandic poems (the later 16-rune Norse alphabet). No poem survives for the Elder Futhark itself; its rune names are rebuilt by language experts from these poems.",
+  "Fehu": {
+    "glyph": "ᚠ",
+    "name": "*fehu",
+    "translation": "cattle, and so wealth",
+    "poems": [
+      {
+        "poem": "Old English rune poem",
+        "says": "wealth is a comfort, but everyone should share it freely to earn honour."
+      },
+      {
+        "poem": "Norwegian and Icelandic rune poems",
+        "says": "wealth causes quarrels between relatives."
+      }
+    ],
+    "deeper": "In modern rune practice, Fehu stands for wealth you can move and share: money, goods and energy. It asks how you earn, keep and give."
+  },
+  "Uruz": {
+    "glyph": "ᚢ",
+    "name": "*ūruz (name less certain)",
+    "translation": "aurochs, a huge wild ox now extinct",
+    "poems": [
+      {
+        "poem": "Old English rune poem",
+        "says": "the aurochs is proud and fierce, with great horns, a fighter that roams the moors."
+      },
+      {
+        "poem": "Norwegian and Icelandic rune poems",
+        "says": "the Norse word úr means other things there: slag from bad iron, and a rain shower."
+      }
+    ],
+    "deeper": "In modern rune practice, Uruz stands for raw strength, health and stamina: the power to keep going."
+  },
+  "Thurisaz": {
+    "glyph": "ᚦ",
+    "name": "*þurisaz (name less certain)",
+    "translation": "giant, a powerful being of the old myths",
+    "poems": [
+      {
+        "poem": "Old English rune poem",
+        "says": "the thorn is very sharp and painful for anyone who grabs it."
+      },
+      {
+        "poem": "Norwegian and Icelandic rune poems",
+        "says": "the giant brings trouble and grief."
+      }
+    ],
+    "deeper": "In modern rune practice, Thurisaz stands for defence and sharp force: a thorn that keeps things out, and a push that breaks things open."
+  },
+  "Ansuz": {
+    "glyph": "ᚨ",
+    "name": "*ansuz",
+    "translation": "a god, one of the Aesir",
+    "poems": [
+      {
+        "poem": "Old English rune poem",
+        "says": "the mouth is where all speech comes from, a support of wisdom."
+      },
+      {
+        "poem": "Icelandic rune poem",
+        "says": "the god, with names of Odin."
+      },
+      {
+        "poem": "Norwegian rune poem",
+        "says": "a river mouth, where most journeys start."
+      }
+    ],
+    "deeper": "In modern rune practice, Ansuz stands for words, messages and wisdom: speaking, listening and learning."
+  },
+  "Raidho": {
+    "glyph": "ᚱ",
+    "name": "*raidō",
+    "translation": "riding, a journey",
+    "poems": [
+      {
+        "poem": "Old English rune poem",
+        "says": "riding seems easy indoors, and hard on a long road."
+      },
+      {
+        "poem": "Icelandic rune poem",
+        "says": "riding is the joy of the rider and a fast journey."
+      },
+      {
+        "poem": "Norwegian rune poem",
+        "says": "riding is hard on horses."
+      }
+    ],
+    "deeper": "In modern rune practice, Raidho stands for travel, rhythm and the right path: moving forward at a pace you can keep."
+  },
+  "Kenaz": {
+    "glyph": "ᚲ",
+    "name": "*kaunan or *kenaz (name uncertain)",
+    "translation": "torch, or a sore",
+    "poems": [
+      {
+        "poem": "Old English rune poem",
+        "says": "the torch is known by its bright flame, burning where people rest."
+      },
+      {
+        "poem": "Norwegian and Icelandic rune poems",
+        "says": "the word kaun means a painful sore."
+      }
+    ],
+    "deeper": "In modern rune practice, Kenaz stands for the torch: insight, skill and creative fire."
+  },
+  "Gebo": {
+    "glyph": "ᚷ",
+    "name": "*gebō",
+    "translation": "gift",
+    "poems": [
+      {
+        "poem": "Old English rune poem",
+        "says": "generosity brings honour and helps people who have nothing else."
+      }
+    ],
+    "deeper": "In modern rune practice, Gebo stands for gifts and exchange: what you give, what you get back, and the bond between people."
+  },
+  "Wunjo": {
+    "glyph": "ᚹ",
+    "name": "*wunjō",
+    "translation": "joy",
+    "poems": [
+      {
+        "poem": "Old English rune poem",
+        "says": "joy belongs to someone with little pain or worry, enough wealth and a good home."
+      }
+    ],
+    "deeper": "In modern rune practice, Wunjo stands for joy, comfort and belonging."
+  },
+  "Hagalaz": {
+    "glyph": "ᚺ",
+    "name": "*hagalaz",
+    "translation": "hail",
+    "poems": [
+      {
+        "poem": "Old English rune poem",
+        "says": "hail is the whitest grain; it falls from the sky, is tossed by the wind, then melts into water."
+      },
+      {
+        "poem": "Norwegian and Icelandic rune poems",
+        "says": "hail is the coldest grain."
+      }
+    ],
+    "deeper": "In modern rune practice, Hagalaz stands for sudden disruption that clears the way: a storm that passes and leaves water behind."
+  },
+  "Nauthiz": {
+    "glyph": "ᚾ",
+    "name": "*naudiz",
+    "translation": "need, hardship",
+    "poems": [
+      {
+        "poem": "Old English rune poem",
+        "says": "need weighs on the heart, but it can help people who pay attention to it early."
+      },
+      {
+        "poem": "Norwegian rune poem",
+        "says": "need leaves little choice."
+      },
+      {
+        "poem": "Icelandic rune poem",
+        "says": "need is grief and heavy work."
+      }
+    ],
+    "deeper": "In modern rune practice, Nauthiz stands for need and resilience: what you learn when you have to make do."
+  },
+  "Isa": {
+    "glyph": "ᛁ",
+    "name": "*īsaz",
+    "translation": "ice",
+    "poems": [
+      {
+        "poem": "Old English rune poem",
+        "says": "ice is very cold and slippery, clear as glass, beautiful to look at."
+      },
+      {
+        "poem": "Norwegian rune poem",
+        "says": "ice is a broad bridge."
+      },
+      {
+        "poem": "Icelandic rune poem",
+        "says": "ice is the bark of rivers and the roof of the waves."
+      }
+    ],
+    "deeper": "In modern rune practice, Isa stands for stillness: a pause, a time to wait and look inward."
+  },
+  "Jera": {
+    "glyph": "ᛃ",
+    "name": "*jēra",
+    "translation": "year, a good harvest",
+    "poems": [
+      {
+        "poem": "Old English rune poem",
+        "says": "the harvest season is a joy, when the earth gives fruit to rich and poor alike."
+      },
+      {
+        "poem": "Norwegian and Icelandic rune poems",
+        "says": "a plentiful year is a gift to people."
+      }
+    ],
+    "deeper": "In modern rune practice, Jera stands for the cycle of the year: you reap what you planted, in its own time."
+  },
+  "Eihwaz": {
+    "glyph": "ᛇ",
+    "name": "*ī(h)waz",
+    "translation": "yew tree",
+    "poems": [
+      {
+        "poem": "Old English rune poem",
+        "says": "the yew has rough bark, holds firm in the earth by its roots and guards the fire."
+      }
+    ],
+    "deeper": "In modern rune practice, Eihwaz stands for endurance and change: the evergreen yew that stays standing through every season."
+  },
+  "Perthro": {
+    "glyph": "ᛈ",
+    "name": "*perþ- (name and meaning unknown)",
+    "translation": "unknown; perhaps a pear tree",
+    "poems": [
+      {
+        "poem": "Old English rune poem",
+        "says": "peorth brings fun and laughter where warriors sit together in the hall."
+      }
+    ],
+    "deeper": "In modern rune practice, Perthro stands for chance and mystery, often pictured as a cup for casting lots. That picture is modern guesswork from the rune's shape."
+  },
+  "Algiz": {
+    "glyph": "ᛉ",
+    "name": "*algiz (name uncertain)",
+    "translation": "elk",
+    "poems": [
+      {
+        "poem": "Old English rune poem",
+        "says": "elk-sedge is a sharp marsh grass that cuts anyone who grabs it."
+      }
+    ],
+    "deeper": "In modern rune practice, Algiz stands for protection and awareness, like the raised antlers of an elk. The protection meaning is modern."
+  },
+  "Sowilo": {
+    "glyph": "ᛊ",
+    "name": "*sōwilō",
+    "translation": "sun",
+    "poems": [
+      {
+        "poem": "Old English rune poem",
+        "says": "the sun gives sailors hope until they reach land."
+      },
+      {
+        "poem": "Norwegian rune poem",
+        "says": "the sun is the light of the world."
+      },
+      {
+        "poem": "Icelandic rune poem",
+        "says": "the sun is the shield of the clouds and melts the ice."
+      }
+    ],
+    "deeper": "In modern rune practice, Sowilo stands for light, energy and success.",
+    "variants": {
+      "glyphs": [
+        "ᛊ",
+        "ᛋ"
+      ],
+      "explain": "Sowilo has two shapes, and both appear in the oldest rune inscriptions. Later, the 16-rune Norse alphabet kept the second shape, ᛋ, for its s-rune, called sól (sun)."
+    }
+  },
+  "Tiwaz": {
+    "glyph": "ᛏ",
+    "name": "*tīwaz",
+    "translation": "the god Tiwaz, called Týr in later Norse myth",
+    "poems": [
+      {
+        "poem": "Old English rune poem",
+        "says": "Tir is a guiding star that keeps faith and never fails in the night."
+      },
+      {
+        "poem": "Norwegian and Icelandic rune poems",
+        "says": "Týr is the one-handed god."
+      }
+    ],
+    "deeper": "In modern rune practice, Tiwaz stands for honour, justice and courage: keeping your word and your course."
+  },
+  "Berkano": {
+    "glyph": "ᛒ",
+    "name": "*berkanan",
+    "translation": "birch",
+    "poems": [
+      {
+        "poem": "Old English rune poem",
+        "says": "the birch has no fruit, but its branches are beautiful and full of leaves."
+      },
+      {
+        "poem": "Norwegian and Icelandic rune poems",
+        "says": "the birch has the greenest leaves; a young, leafy tree."
+      }
+    ],
+    "deeper": "In modern rune practice, Berkano stands for growth and new beginnings, like a young birch in spring."
+  },
+  "Ehwaz": {
+    "glyph": "ᛖ",
+    "name": "*ehwaz",
+    "translation": "horse",
+    "poems": [
+      {
+        "poem": "Old English rune poem",
+        "says": "the horse is a joy to its rider and a comfort to the restless."
+      }
+    ],
+    "deeper": "In modern rune practice, Ehwaz stands for partnership and progress, like a horse and rider moving as one."
+  },
+  "Mannaz": {
+    "glyph": "ᛗ",
+    "name": "*mannaz",
+    "translation": "person, a human being",
+    "poems": [
+      {
+        "poem": "Old English rune poem",
+        "says": "a happy person is dear to their family, yet every life comes to an end."
+      },
+      {
+        "poem": "Icelandic rune poem",
+        "says": "a person is the joy of other people."
+      },
+      {
+        "poem": "Norwegian rune poem",
+        "says": "a person is made of dust."
+      }
+    ],
+    "deeper": "In modern rune practice, Mannaz stands for the self and other people: who you are among your people."
+  },
+  "Laguz": {
+    "glyph": "ᛚ",
+    "name": "*laguz (or *laukaz, leek)",
+    "translation": "water, lake",
+    "poems": [
+      {
+        "poem": "Old English rune poem",
+        "says": "the sea seems endless to anyone who sails on it in a storm."
+      },
+      {
+        "poem": "Norwegian rune poem",
+        "says": "a waterfall falls from the mountain."
+      },
+      {
+        "poem": "Icelandic rune poem",
+        "says": "water is an eddying stream and the land of the fish."
+      }
+    ],
+    "deeper": "In modern rune practice, Laguz stands for flow and intuition: following feelings the way water finds its way."
+  },
+  "Ingwaz": {
+    "glyph": "ᛜ",
+    "name": "*ingwaz",
+    "translation": "the god Ing, also known as Yngvi-Freyr",
+    "poems": [
+      {
+        "poem": "Old English rune poem",
+        "says": "Ing was first seen among the East Danes, then went east over the waves with his wagon."
+      }
+    ],
+    "deeper": "In modern rune practice, Ingwaz stands for growth that is still hidden: potential, like a seed in the ground.",
+    "variants": {
+      "glyphs": [
+        "ᛜ",
+        "ᛝ"
+      ],
+      "explain": "The oldest shape of Ingwaz is a small diamond, ᛜ. In early England, the Anglo-Saxon rune alphabet wrote the same rune, called ing, as a diamond with crossed legs, ᛝ. Some modern rune sets, and our birth rune chart, use this second shape."
+    }
+  },
+  "Othala": {
+    "glyph": "ᛟ",
+    "name": "*ōþila-",
+    "translation": "inherited land, the family home",
+    "poems": [
+      {
+        "poem": "Old English rune poem",
+        "says": "a home is dear to everyone who can live there well and in peace."
+      }
+    ],
+    "deeper": "In modern rune practice, Othala stands for home, heritage and what you pass on."
+  },
+  "Dagaz": {
+    "glyph": "ᛞ",
+    "name": "*dagaz",
+    "translation": "day",
+    "poems": [
+      {
+        "poem": "Old English rune poem",
+        "says": "day brings light, hope and joy to rich and poor alike."
+      }
+    ],
+    "deeper": "In modern rune practice, Dagaz stands for daylight and clarity: a new start after the night."
+  }
+}

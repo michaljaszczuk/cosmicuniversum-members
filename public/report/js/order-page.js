@@ -36,6 +36,14 @@ async function tokenWithin(ms) {
   return freshToken();
 }
 
+// A one-time link sent after a Payhip payment that had no order form yet: the order is paid already.
+const CLAIM = /^[a-z0-9]{32}$/.test(new URLSearchParams(location.search).get('claim') || '')
+  ? new URLSearchParams(location.search).get('claim') : null;
+if (CLAIM) {
+  $('claim-note').hidden = false;
+  $('pay').textContent = 'Yes, make my reading';
+}
+
 function fields() {
   const sure = radio('sure');
   const fold = radio('fold');
@@ -45,6 +53,7 @@ function fields() {
     timeSource: radio('timeSource') ?? '', sure: sure === null ? null : +sure,
     needsRisk: state.needsRisk, riskAccepted: $('risk').checked,
     consentPrivacy: $('consent-privacy').checked, consentWaiver: $('consent-waiver').checked,
+    gender: radio('gender') ?? '', claim: CLAIM,
   };
 }
 
@@ -183,7 +192,9 @@ $('form').addEventListener('submit', (ev) => {
     ['Birth time', f.time + (f.fold === null ? '' : f.fold === 0 ? ' (the first one)' : ' (the second one)')],
     ['Birth town', [f.place.name, f.place.admin1].filter(Boolean).join(', ')], ['Country', f.place.country],
     ['Time zone', f.place.tz],
+    ['Gender', f.gender === 'female' ? 'Female' : f.gender === 'male' ? 'Male' : 'Left empty (no BaZi luck pillars, no Zi Wei chart)'],
   ];
+  $('same-email').textContent = CLAIM ? '' : `On Payhip, pay with this same email: ${f.email.trim()}. That is how we match your payment to your details.`;
   $('summary-list').replaceChildren(...rows.flatMap(([k, v]) => {
     const dt = document.createElement('dt'); dt.textContent = k;
     const dd = document.createElement('dd'); dd.textContent = v;
@@ -208,6 +219,7 @@ $('pay').addEventListener('click', async () => {
     method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(buildPayload(fields(), token)),
   }).catch(() => null);
   const data = res ? await res.json().catch(() => ({})) : {};
+  if (res?.ok && data.paid) { $('summary').hidden = true; $('done').hidden = false; $('done').focus(); return; }
   if (res?.ok && data.pay) { location.href = data.pay; return; }
   $('pay').disabled = false;
   $('summary').hidden = true;

@@ -1,7 +1,7 @@
 /privacy
-  X-Robots-Tag: noindex
+  X-Robots-Tag: noindex, nofollow, noarchive, nosnippet, noimageindex, notranslate, noai, noimageai
 /privacy/
-  X-Robots-Tag: noindex
+  X-Robots-Tag: noindex, nofollow, noarchive, nosnippet, noimageindex, notranslate, noai, noimageai
 /workbook
   X-Robots-Tag: noindex
 /workbook/
@@ -11,8 +11,12 @@
 /tools/*
   X-Robots-Tag: noindex
 /r/*
-  X-Robots-Tag: noindex
+  X-Robots-Tag: noindex, nofollow, noarchive, nosnippet, noimageindex, notranslate, noai, noimageai
 /report
-  X-Robots-Tag: noindex
+  X-Robots-Tag: noindex, nofollow, noarchive, nosnippet, noimageindex, notranslate, noai, noimageai
 /report/*
-  X-Robots-Tag: noindex
+  X-Robots-Tag: noindex, nofollow, noarchive, nosnippet, noimageindex, notranslate, noai, noimageai
+/contact
+  X-Robots-Tag: noindex, nofollow, noarchive, nosnippet, noimageindex, notranslate, noai, noimageai
+/robots.txt
+  Cache-Control: public, max-age=3600

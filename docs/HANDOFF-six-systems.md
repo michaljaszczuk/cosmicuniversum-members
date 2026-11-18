@@ -1,0 +1,64 @@
+# Handoff: six-system birth reading (the "digital product project"). Read this first.
+
+Started 2026-11-18. Branch `feat/six-systems` (based on `feat/chart-tools`). Dev copy on the VPS:
+`/home/dev/cosmic-dev`. NEVER develop in `/opt/cosmic/repo`: it is the live worker checkout.
+The GitHub repo is PUBLIC: no birth data, no owner home address, no secrets in any file.
+
+## The product
+A paid PDF reading that REPLACES the old birth chart report. One birth input, read through six traditions:
+Western astrology, BaZi (Four Pillars), Cheng Gu (bone weight), Numerology, Vedic astrology,
+Zi Wei Dou Shu. Plus the birth rune (expanded) and a five-year window (anchor year, 2 before, 2 after).
+Idea taken from github.com/shizhilya/yuan, which has NO licence and uses Swiss Ephemeris (AGPL):
+everything here is a clean-room rebuild, English only. Sold via Payhip (not Gumroad), delivered by email.
+
+## Owner decisions (2026-11-18)
+- Payment: Payhip; Stripe verifies the account. Business website = cosmicuniversum.com.
+- Order flow: form first, then the Payhip payment is matched by email. Paid with no form → one-time claim link.
+- Price: $8.99 shown as "Launch price", later $14.99. Never a crossed-out "was $14.99" (EU Omnibus rule).
+- Copy: "for entertainment and self-reflection only, not a prediction, not advice". The five-year window stays, as yearly themes.
+- Cheng Gu verses: rewrite them GENTLY (traditional low-weight verses are harsh).
+- Gender optional; if empty, skip BaZi luck pillars and the Zi Wei chart with a note.
+- Birth rune: expanded texts APPROVED (`tools/report/drafts/runes-v2.json`). Sowilo and Ingwaz show both forms (ᛊ/ᛋ, ᛜ/ᛝ) with the explanation.
+  The rune table follows the owner's published Birth Rune Chart (Sowilo from 13 Feb). Calendar dates stay (not Sun degrees): checked, see below.
+- Seller details: Michał Jaszczuk; the full address lives ONLY in Cloudflare secrets (SELLER_NAME/ADDRESS/EMAIL), shown on /contact.
+  Pages with personal data must not be indexed by search engines or AI crawlers (done: noindex, robots.txt, 403 for bots).
+- Deploys: the owner runs them with `!` (auto mode blocks production deploys). Prepare exact commands.
+
+## Done (this branch)
+1. **Engines** `engines/` (TypeScript, Node 22.18+ runs it directly, no deps). `node engines/src/cli.ts in.json out.json`,
+   tests `node --test engines/test/engines.test.ts` (12 pass). Western (site buildChart + Placidus/equal option),
+   BaZi, Chinese lunisolar calendar, Cheng Gu, Numerology, Vedic (Lahiri, nakshatra, Vimshottari), Zi Wei, birth rune,
+   five-year window, per-system status. Accuracy vs Swiss Ephemeris / lunar-javascript / iztro: see `engines/README.md`.
+   No Swiss Ephemeris shipped; test fixtures only. iztro brightness table credited in `engines/THIRD-PARTY-NOTICES.md`.
+2. **Payhip** replaces Gumroad: `functions/api/report/payhip.js` (webhook), `functions/_shared/sale.js` (signature,
+   email index `emails/<sha256>/<id>`, settle, claims), `order.js` (Payhip link, claim path), `cleanup.js`, inbox
+   `claimmail/` → worker sends `SENDER_TPL_CLAIM`. Gumroad ping and `recheck` removed. Owner steps: `docs/shop/OWNER-CHECKLIST.md` section 1.
+3. **Site/legal**: `/contact` (`functions/contact.js`, secrets only), `public/robots.txt`, stronger X-Robots-Tag in `_headers`,
+   footer "Contact" links, terms rewritten for the new product (seller, entertainment-only, payment, disputes),
+   privacy notes say Payhip. Order form: gender (optional), price, same-email note, claim mode.
+4. Tests: 18 JS test files pass (`for f in tools/tests/*.test.mjs; do node --test $f; done`), 138 Python
+   (`pytest tools/shop tools/report`, needs a venv with tools/shop/requirements.txt + pytest), 12 engine tests.
+
+## DO NOT DEPLOY YET
+The worker (`tools/shop/worker.py` → `tools/report/facts.mjs` + `pipeline.py` + `build_report.py`) still builds the OLD
+Western-only report. Deploy only when the new report pipeline below exists and a coupon test order passed.
+
+## Next steps (in order)
+1. Gentle English versions of the 51 Cheng Gu verses (weights 2.1-7.1 liang) → draft file for owner approval.
+2. Meaning library for BaZi, Zi Wei, Vedic, Numerology, Cheng Gu (like `tools/report/library.json`; owner approves every text).
+   Merge approved `drafts/runes-v2.json` into `library.json` rune entries.
+3. Report pipeline: facts from `engines` `buildReading` (+ rune library), writer/checker prompts (`tools/report/PROMPT.md`),
+   `validate.py` rules for the new facts, entertainment disclaimer, five-year window as themes, notes for missing gender/time.
+4. New PDF layout in `build_report.py` (rune glyph font NotoSansRunic has ᛊᛋᛜᛝ).
+5. Home page: show the paid reading with price (Stripe checks the site shows products, contact, refund policy).
+6. Owner: Payhip product + webhook + API key + coupon; Sender template 5 (claim email, draft in `docs/shop/EMAILS.md`);
+   Cloudflare secrets PAYHIP_API_KEY, SELLER_*; Cloudflare "Block AI bots" (optional). Then coupon test order (both paths), deploy, Stripe.
+
+## Facts checked (do not redo)
+- Owner's Birth Rune Chart: dates match Pagan Pages / Vogue / Maginrose / AskTheRunes tables (only first/last-day rounding differs).
+  A Sun-degree version (15° from 7.5° Cancer, Maginrose) would differ for 9.4% of birthdays and is unconfirmed as Pennick's rule:
+  owner chose to keep calendar dates. Settle only with Pennick's own book ("Runic Half-Months" appendix).
+- Glyphs: 22/24 identical to runedictionary.com; Sowilo/Ingwaz are variant forms (both shown).
+- yuan's Western script crashes for polar births (swisseph houses_ex error, uncaught). Ours returns a partial chart.
+- Payhip webhook signature = sha256(API key) only (not tied to payload). Payhip allows astrology readings (marketplace has many).
+- Polish law (UŚUDE art. 5): name + place of residence + address must be on the site; seller block via /contact.

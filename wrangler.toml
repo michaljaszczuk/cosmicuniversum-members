@@ -1,12 +1,17 @@
-﻿name = "cosmicuniversum"
+name = "cosmicuniversum"
 pages_build_output_dir = "public"
 compatibility_date = "2026-10-01"
 
 [vars]
 TURNSTILE_SITEKEY = "0x4AAAAAAFWozKNzpEypoZFk"
-# Report shop (owner fills these after creating the Gumroad product):
-GUMROAD_PRODUCT_URL = "https://cosmicuniversum.gumroad.com/l/imbdi"
-GUMROAD_PRODUCT_ID = "ayRk5Rj0d-xYuX9QW6h-wQ=="
+# Report shop: Payhip (owner fills these after creating the Payhip product; empty = orders closed).
+# PAYHIP_PRODUCT_URL: the product page, e.g. https://payhip.com/b/AbCd1
+# PAYHIP_PRODUCT_ID: the product key at the end of that URL (AbCd1); the webhook matches it.
+# PAYHIP_ALLOWED_CENTS: prices a payment may have (0 = a 100% coupon for beta testers).
+# Secrets (wrangler pages secret put): PAYHIP_API_KEY (Payhip Settings > Developer), PING_SECRET (webhook URL key).
+PAYHIP_PRODUCT_URL = ""
+PAYHIP_PRODUCT_ID = ""
+PAYHIP_ALLOWED_CENTS = "899,1499,0"
 
 [[r2_buckets]]
 binding = "FILES"

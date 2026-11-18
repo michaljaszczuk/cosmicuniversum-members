@@ -75,8 +75,12 @@ test('buildPayload sends only what the server reads', () => {
     name: 'Alex', email: 'alex@example.com', date: '1990-03-14', time: '08:30', fold: null,
     place: { name: 'Kraków', country: 'PL', lat: 50.061, lon: 19.937 },
     timeSource: 'record', sure: 15, riskAccepted: true, consentPrivacy: true, consentWaiver: true, turnstile: 'tok',
+    gender: null,
   });
   assert.equal(buildPayload({ ...good(), fold: 1 }, 't').fold, 1);
+  assert.equal(buildPayload({ ...good(), gender: 'female' }, 't').gender, 'female');
+  assert.equal(buildPayload({ ...good(), gender: '' }, 't').gender, null);
+  assert.equal(buildPayload({ ...good(), claim: 'c'.repeat(32) }, 't').claim, 'c'.repeat(32));
 });
 
 test('a town past 66 degrees is refused as soon as it is picked', () => {

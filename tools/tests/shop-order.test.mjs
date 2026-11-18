@@ -35,7 +35,7 @@ async function post(body, envOver = {}) {
   return { res, env, data: await res.json() };
 }
 
-test('valid order is saved as pending and sends the customer to Gumroad', async () => {
+test('valid order is saved as pending, indexed by email, and sends the customer to Payhip', async () => {
   const { res, env, data } = await post({ ...goodBody(), place: { ...place(krakow), tz: 'America/New_York' } });
   assert.equal(res.status, 200);
   const keys = env.FILES.keys('orders/pending/');
@@ -46,11 +46,12 @@ test('valid order is saved as pending and sends the customer to Gumroad', async 
   assert.equal(order.status, 'pending');
   assert.equal(order.consents.privacy, true);
   assert.equal(order.birth.fold, null);
-  const u = new URL(data.pay);
-  assert.equal(u.origin + u.pathname, 'https://example.gumroad.com/l/report');
-  assert.match(u.searchParams.get('order'), /^[a-z0-9]{20}$/);
-  assert.equal(u.searchParams.get('order'), order.id);
-  assert.equal(u.searchParams.get('email'), 'alex@example.com');
+  assert.equal(order.birth.gender, null);
+  assert.equal(data.pay, 'https://payhip.com/b/AbCd1');
+  const idx = env.FILES.keys('emails/');
+  assert.equal(idx.length, 1);
+  assert.match(idx[0], new RegExp(`^emails/[0-9a-f]{64}/${order.id}$`));
+  assert.ok(!idx[0].includes('alex'), 'no email in clear in the key');
 });
 
 test('accepts names with special letters', async () => {
@@ -138,8 +139,8 @@ test('waitlist without consent: 400, nothing saved', async () => {
   assert.deepEqual(env.FILES.keys(), []);
 });
 
-test('shop not set up (no Gumroad product): 503, nothing saved', async () => {
-  for (const over of [{ GUMROAD_PRODUCT_URL: '' }, { GUMROAD_PRODUCT_ID: '' }]) {
+test('shop not set up (no Payhip product): 503, nothing saved', async () => {
+  for (const over of [{ PAYHIP_PRODUCT_URL: '' }, { PAYHIP_PRODUCT_ID: '' }]) {
     const { res, env } = await post(goodBody(), over);
     assert.equal(res.status, 503);
     assert.deepEqual(env.FILES.keys(), []);
@@ -168,4 +169,16 @@ test('waitlist: default list is notime, unknown list refused, town cut to 120', 
   assert.equal((await send({ list: 'polar', town: 'x'.repeat(300) })).status, 200);
   const polar = await Promise.all(env.FILES.keys('waitlist/').map(async (k) => (await env.FILES.get(k)).json()));
   assert.equal(polar.find((w) => w.list === 'polar').town.length, 120);
+});
+
+test('gender is optional: female or male is kept, anything else is refused', async () => {
+  for (const gender of ['female', 'male']) {
+    const { res, env } = await post({ ...goodBody(), gender });
+    assert.equal(res.status, 200);
+    const [k] = env.FILES.keys('orders/pending/');
+    assert.equal((await (await env.FILES.get(k)).json()).birth.gender, gender);
+  }
+  const { res, data } = await post({ ...goodBody(), gender: 'other' });
+  assert.equal(res.status, 400);
+  assert.equal(data.field, 'gender');
 });

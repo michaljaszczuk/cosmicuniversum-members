@@ -10,7 +10,6 @@ import { onRequestGet as feedbackDue } from '../../functions/api/report/feedback
 import { onRequestPost as inbox } from '../../functions/api/report/inbox.js';
 import { onRequestPost as inboxAck } from '../../functions/api/report/inbox-ack.js';
 import { onRequestPost as postAlert } from '../../functions/api/report/alert.js';
-import { onRequestPost as recheck } from '../../functions/api/report/recheck/[id].js';
 import { onRequestPost as cleanup } from '../../functions/api/report/cleanup.js';
 import { onRequestGet as download } from '../../functions/r/[token].js';
 import { putOrder, addAlert, DAY } from '../../functions/_shared/shop.js';
@@ -42,7 +41,7 @@ async function deliveredOrder(env, n, deliveredAt, extra = {}) {
 test('every worker endpoint needs the bearer', async () => {
   const env = makeEnv();
   const p = { id: id(1) };
-  for (const [h, method] of [[next], [upload, 'PUT'], [setStatus], [retry], [delivered, 'GET'], [feedbackDue, 'GET'], [inbox], [inboxAck], [postAlert], [recheck], [cleanup]]) {
+  for (const [h, method] of [[next], [upload, 'PUT'], [setStatus], [retry], [delivered, 'GET'], [feedbackDue, 'GET'], [inbox], [inboxAck], [postAlert], [cleanup]]) {
     assert.equal((await call(h, env, { method, params: p, auth: false, path: '/?email=a@b.co' })).status, 401);
   }
 });
@@ -210,41 +209,29 @@ test('alert endpoint stores an alert for the next run', async () => {
   assert.equal((await call(postAlert, env, { body: { text: '' } })).status, 400);
 });
 
-test('recheck: a kept pending order with a good sale becomes paid', async () => {
-  const env = makeEnv({ __fetch: async () => new Response(JSON.stringify({ success: true, sale: {
-    id: 's9', product_id: 'prod-1', email: 'alex@example.com', refunded: false, chargedback: false, price: 2900 } })) });
-  await putOrder(env.FILES, { id: id(1), status: 'pending', createdAt: iso(T0 - 2 * DAY), email: 'alex@example.com',
-    name: 'Alex', birth, pingFailedAt: iso(T0 - DAY), pingSaleId: 's9' });
-  const r = await call(recheck, env, { params: { id: id(1) } });
-  assert.equal(r.status, 200);
-  const o = await read(env, `orders/paid/${id(1)}.json`);
-  assert.equal(o.sale_id, 's9');
-  assert.deepEqual(await read(env, 'sales/s9.json'), { id: id(1) });
-});
-
-test('recheck: no known sale or bad sale is refused', async () => {
-  const env = makeEnv({ __fetch: async () => new Response('down', { status: 500 }) });
-  await putOrder(env.FILES, { id: id(1), status: 'pending', createdAt: iso(T0), birth });
-  assert.equal((await call(recheck, env, { params: { id: id(1) } })).status, 409);
-  await putOrder(env.FILES, { id: id(2), status: 'pending', createdAt: iso(T0), birth, pingSaleId: 's1' });
-  assert.equal((await call(recheck, env, { params: { id: id(2) } })).status, 502);
-  assert.ok(await read(env, `orders/pending/${id(2)}.json`));
-});
-
-test('cleanup keeps a pending order whose product id did not match', async () => {
-  const env = makeEnv();
-  await putOrder(env.FILES, { id: id(1), status: 'pending', createdAt: iso(T0 - 25 * 3600000), productMismatchAt: iso(T0), birth });
-  assert.equal((await (await call(cleanup, env)).json()).pending, 0);
-});
-
-test('cleanup: 24 h pending rule keeps orders whose ping failed', async () => {
+test('cleanup: unpaid orders and stale email-index entries go after 24 h', async () => {
   const env = makeEnv();
   await putOrder(env.FILES, { id: id(1), status: 'pending', createdAt: iso(T0 - 25 * 3600000), birth });
-  await putOrder(env.FILES, { id: id(2), status: 'pending', createdAt: iso(T0 - 25 * 3600000), pingFailedAt: iso(T0 - DAY), birth });
   await putOrder(env.FILES, { id: id(3), status: 'pending', createdAt: iso(T0 - 23 * 3600000), birth });
+  await env.FILES.put(`emails/${'a'.repeat(64)}/${id(1)}`, '', { customMetadata: { at: iso(T0 - 26 * 3600000) } });
+  await env.FILES.put(`emails/${'a'.repeat(64)}/${id(3)}`, '', { customMetadata: { at: iso(T0 - 23 * 3600000) } });
   const r = await (await call(cleanup, env)).json();
   assert.equal(r.pending, 1);
-  assert.deepEqual(env.FILES.keys('orders/pending/'), [`orders/pending/${id(2)}.json`, `orders/pending/${id(3)}.json`]);
+  assert.equal(r.emails, 1);
+  assert.deepEqual(env.FILES.keys('orders/pending/'), [`orders/pending/${id(3)}.json`]);
+  assert.deepEqual(env.FILES.keys('emails/'), [`emails/${'a'.repeat(64)}/${id(3)}`]);
+});
+
+test('cleanup: an expired claim alerts the owner once and is removed; the payment record stays', async () => {
+  const env = makeEnv();
+  await env.FILES.put(`claims/${'c'.repeat(32)}.json`, JSON.stringify({ token: 'c'.repeat(32), saleId: 'TX1', expiresAt: iso(T0 - 1) }));
+  await env.FILES.put('sales/payhip-TX1.json', JSON.stringify({ claim: 'c'.repeat(32) }));
+  const r = await (await call(cleanup, env)).json();
+  assert.equal(r.claims, 1);
+  assert.deepEqual(env.FILES.keys('claims/'), []);
+  assert.ok(await read(env, 'sales/payhip-TX1.json'));
+  const [a] = env.FILES.keys('alerts/');
+  assert.match((await read(env, a)).text, /TX1.*refund/);
 });
 
 test('cleanup: 30 days after delivery the record, PDF and token go', async () => {
@@ -255,10 +242,10 @@ test('cleanup: 30 days after delivery the record, PDF and token go', async () =>
   await call(setStatus, env, { body: { status: 'delivered' }, params: { id: id(1) } });
   const token = url.split('/r/')[1];
   env.__setNow(T0 + 29 * DAY);
-  assert.deepEqual(await (await call(cleanup, env)).json(), { pending: 0, delivered: 0, tokens: 0 });
+  assert.deepEqual(await (await call(cleanup, env)).json(), { pending: 0, emails: 0, claims: 0, delivered: 0, tokens: 0 });
   assert.equal((await download(makeCtx({ url, env, params: { token } }))).status, 200);
   env.__setNow(T0 + 31 * DAY);
-  assert.deepEqual(await (await call(cleanup, env)).json(), { pending: 0, delivered: 1, tokens: 1 });
+  assert.deepEqual(await (await call(cleanup, env)).json(), { pending: 0, emails: 0, claims: 0, delivered: 1, tokens: 1 });
   assert.deepEqual(env.FILES.keys(), []);
   assert.equal((await download(makeCtx({ url, env, params: { token } }))).status, 404);
 });

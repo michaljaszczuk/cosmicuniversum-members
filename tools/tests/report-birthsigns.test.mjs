@@ -9,7 +9,8 @@ import { RUNES, agreeThemes, birthRune, lifePath } from '../report/birthsigns.mj
 test('known birth runes', () => {
   assert.equal(birthRune(6, 29).rune, 'Fehu');
   assert.equal(birthRune(10, 1).rune, 'Gebo');
-  assert.equal(birthRune(2, 12).rune, 'Sowilo');
+  assert.equal(birthRune(2, 12).rune, 'Algiz'); // our chart: Algiz to 12 Feb
+  assert.equal(birthRune(2, 13).rune, 'Sowilo');
   assert.equal(birthRune(6, 28).rune, 'Dagaz');
   assert.equal(birthRune(12, 31).rune, 'Eihwaz');
   assert.equal(birthRune(1, 1).rune, 'Eihwaz');
@@ -35,8 +36,8 @@ test('edge line where the Vogue table differs', () => {
   assert.equal(birthRune(10, 1).edge, null);
   assert.deepEqual(birthRune(9, 28).edge, { other: ['Kenaz'] }); // Vogue: Kenaz or Gebo
   assert.deepEqual(birthRune(3, 14).edge, { other: ['Tiwaz'] }); // demo chart date
-  assert.deepEqual(birthRune(2, 12).edge, { other: ['Algiz'] }); // Vogue: Algiz to 13 Feb
-  assert.deepEqual(birthRune(2, 13).edge, { other: ['Algiz'] });
+  assert.deepEqual(birthRune(2, 12).edge, { other: ['Sowilo'] }); // Pagan Pages: Sowilo from 12 Feb
+  assert.deepEqual(birthRune(2, 13).edge, { other: ['Algiz'] }); // Vogue: first day is also Algiz's last
   assert.equal(birthRune(2, 26).edge, null); // Vogue: Sowilo to 27 Feb
 });
 

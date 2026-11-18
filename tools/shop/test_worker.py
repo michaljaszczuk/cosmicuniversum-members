@@ -38,9 +38,6 @@ class FakeQueue:
     def alert(self, text):
         self.calls.append(("alert", text))
 
-    def recheck(self, order_id):
-        self.calls.append(("recheck", order_id))
-
     def upload(self, order_id, pdf):
         assert pdf.startswith(b"%PDF")
         self.calls.append(("upload", order_id))
@@ -283,3 +280,22 @@ def test_email_name_starts_with_capital_letters():
     assert worker.email_name("anna maria") == "Anna Maria"
     assert worker.email_name("Łukasz") == "Łukasz"
     assert worker.email_name("") == ""
+
+
+def test_once_sends_claim_link_and_acks_it(tmp_path):
+    """A Payhip payment with no order form: the customer gets the one-time form link."""
+    q = FakeQueue(inbox={"alerts": [], "waitlist": [],
+                         "claims": [{"key": "claimmail/1-c.json", "email": "c@example.com", "token": "t" * 32}]})
+    d, _ = deps(q)
+    worker.once(d, lock_path=tmp_path / "lock")
+    assert (CFG.sender_tpl_claim, "c@example.com", {"url": "https://cosmicuniversum.com/report/?claim=" + "t" * 32}, None) in d.sender.sent
+    assert ("ack", ["claimmail/1-c.json"]) in q.calls
+
+
+def test_claim_link_stays_when_sender_is_down(tmp_path):
+    q = FakeQueue(inbox={"alerts": [], "waitlist": [],
+                         "claims": [{"key": "claimmail/1-c.json", "email": "c@example.com", "token": "t" * 32}]})
+    d, _ = deps(q)
+    d.sender = FakeSender(down=True)
+    worker.once(d, lock_path=tmp_path / "lock")
+    assert not any(c[0] == "ack" for c in q.calls)

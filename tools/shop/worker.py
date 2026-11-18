@@ -1,6 +1,6 @@
 """Report shop worker on the VPS. systemd runs `once` every minute and `daily` once a day.
 
-    python tools/shop/worker.py once | daily | retry <order id> | recheck <order id> | resend <email>
+    python tools/shop/worker.py once | daily | retry <order id> | resend <email>
 
 Logs go to stdout (journald): order id, step, status, seconds, tokens, cost. Never a name,
 email, birth date, time or town. Settings: tools/shop/config.py, docs/SHOP-VPS-SETUP.md.
@@ -223,7 +223,7 @@ def clean_old_temp(max_age=3600):
 
 
 def forward_inbox(d):
-    """Send parked alerts and waitlist sign-ups on. Only what really went out is acked (deleted),
+    """Send parked alerts, waitlist sign-ups and claim links on. Only what really went out is acked (deleted),
     so nothing is lost while Sender.net is down; it is tried again next minute."""
     box = d.queue.inbox()
     done, failed = [], 0
@@ -242,6 +242,13 @@ def forward_inbox(d):
             else:
                 d.sender.add_to_group(w["email"], d.cfg.sender_waitlist_group)
             done.append(w["key"])
+        except Exception:
+            failed += 1
+    for c in box.get("claims", []):  # paid on Payhip before filling in the form: send the one-time form link
+        try:
+            url = f"{d.cfg.shop_base_url}/report/?claim={c['token']}"
+            d.sender.send(d.cfg.sender_tpl_claim, c["email"], {"url": url})
+            done.append(c["key"])
         except Exception:
             failed += 1
     if failed:
@@ -319,7 +326,7 @@ def real_deps():
 
 
 def main(argv):
-    commands = ("once", "daily", "retry", "recheck", "resend")
+    commands = ("once", "daily", "retry", "resend")
     if not argv or argv[0] not in commands or (argv[0] in commands[2:] and len(argv) < 2):
         print(__doc__)
         return 2
@@ -333,9 +340,6 @@ def main(argv):
     elif cmd == "retry":
         d.queue.retry(argv[1])
         print(f"order {argv[1]} is back in the queue")
-    elif cmd == "recheck":
-        d.queue.recheck(argv[1])
-        print(f"order {argv[1]} is paid and in the queue")
     else:
         n = resend(d, argv[1])
         print("sent again" if n else "no delivered order in the last 30 days")
