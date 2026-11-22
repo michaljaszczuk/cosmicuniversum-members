@@ -4,6 +4,16 @@ Started 2026-11-18. Branch `feat/six-systems` (based on `feat/chart-tools`). Dev
 `/home/dev/cosmic-dev`. NEVER develop in `/opt/cosmic/repo`: it is the live worker checkout.
 The GitHub repo is PUBLIC: no birth data, no owner home address, no secrets in any file.
 
+## RESUME HERE (2026-11-22)
+- Cheng Gu texts APPROVED: `tools/report/drafts/chenggu-v1.json` (print `title` + `gentle`, never `literal`).
+- Numerology texts DRAFTED, AWAITING OWNER APPROVAL: `tools/report/drafts/numerology-v1.json`
+  (6 position explanations; expression/soulUrge/personality/maturity x 12; birthday 1-31; personalYear 1-9). Sources in its `_sources`.
+- Engine changes this session: personal year always 1-9 (9-year cycle); `birthday` is now `{ day, reduced }` (raw day 1-31, owner choice). 14 engine tests pass
+  (`node --test engines/test/engines.test.ts`; running the folder form fails, use the file path).
+- Writing rule for ALL customer text: 8th grade max, 8-16 word sentences, plain words, explain every term, humanizer rules from the first draft
+  (no triads, no dashes, no filler), no exclamation points. Check reading grade and scan for three-item lists before sending a batch.
+- Next: owner approves numerology → BaZi texts (10 day masters, 5 elements strong/weak, 12 animals, ten gods), then Vedic (27 nakshatras, 9 grahas, dashas), then Zi Wei (14 main stars, 12 palaces, 4 transformations). Two named sources per text; one batch per system for approval.
+
 ## The product
 A paid PDF reading that REPLACES the old birth chart report. One birth input, read through six traditions:
 Western astrology, BaZi (Four Pillars), Cheng Gu (bone weight), Numerology, Vedic astrology,
@@ -18,6 +28,7 @@ everything here is a clean-room rebuild, English only. Sold via Payhip (not Gumr
 - Copy: "for entertainment and self-reflection only, not a prediction, not advice". The five-year window stays, as yearly themes.
 - Cheng Gu verses: rewrite them GENTLY (traditional low-weight verses are harsh).
 - Gender optional; if empty, skip BaZi luck pillars and the Zi Wei chart with a note.
+- Cheng Gu: gentle texts APPROVED 2026-11-22 (`tools/report/drafts/chenggu-v1.json`); print `title` + `gentle`, never `literal`; say "attributed to Yuan Tiangang".
 - Birth rune: expanded texts APPROVED (`tools/report/drafts/runes-v2.json`). Sowilo and Ingwaz show both forms (ᛊ/ᛋ, ᛜ/ᛝ) with the explanation.
   The rune table follows the owner's published Birth Rune Chart (Sowilo from 13 Feb). Calendar dates stay (not Sun degrees): checked, see below.
 - Seller details: Michał Jaszczuk; the full address lives ONLY in Cloudflare secrets (SELLER_NAME/ADDRESS/EMAIL), shown on /contact.
@@ -44,8 +55,9 @@ The worker (`tools/shop/worker.py` → `tools/report/facts.mjs` + `pipeline.py` 
 Western-only report. Deploy only when the new report pipeline below exists and a coupon test order passed.
 
 ## Next steps (in order)
-1. Gentle English versions of the 51 Cheng Gu verses (weights 2.1-7.1 liang) → draft file for owner approval.
-2. Meaning library for BaZi, Zi Wei, Vedic, Numerology, Cheng Gu (like `tools/report/library.json`; owner approves every text).
+1. Gentle English versions of the 51 Cheng Gu verses: DRAFTED 2026-11-22 in `tools/report/drafts/chenggu-v1.json`
+   (Chinese verse verified against a second copy, literal meaning for owner, title + gentle customer text). APPROVED by the owner 2026-11-22.
+2. Numerology texts DRAFTED 2026-11-22 (`tools/report/drafts/numerology-v1.json`), awaiting approval. Engine changed: personal year always 1-9, birthday = day 1-31 (+ reduced). Then: meaning library for BaZi, Zi Wei, Vedic (like `tools/report/library.json`; owner approves every text).
    Merge approved `drafts/runes-v2.json` into `library.json` rune entries.
 3. Report pipeline: facts from `engines` `buildReading` (+ rune library), writer/checker prompts (`tools/report/PROMPT.md`),
    `validate.py` rules for the new facts, entertainment disclaimer, five-year window as themes, notes for missing gender/time.

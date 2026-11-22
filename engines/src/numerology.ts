@@ -38,8 +38,11 @@ function isVowel(word: string[], i: number): boolean {
   return !VOWELS.has(word[i - 1] ?? '') && !VOWELS.has(word[i + 1] ?? '');
 }
 
+// Personal years run as a 9-year cycle, so they are always reduced to 1-9 (no master numbers),
+// as in Decoz (worldnumerology.com) and Affinity Numerology.
+const toDigit = (n: number): number => { while (n > 9) n = digitSum(n); return n; };
 export function personalYear(m: number, d: number, year: number): number {
-  return reduce(reduce(m) + reduce(d) + reduce(digitSum(year)));
+  return toDigit(m + d + digitSum(year));
 }
 
 export function numerology(fullName: string, y: number, m: number, d: number, years: number[] = []) {
@@ -65,7 +68,8 @@ export function numerology(fullName: string, y: number, m: number, d: number, ye
   }
   return {
     lifePath: { number: lifePath, steps: parts, sum: parts.month + parts.day + parts.year, method: 'reduce-parts' },
-    birthday: reduce(d),
+    // The birth day is read as it is, 1-31 (Decoz, Affinity Numerology); the reduced value is kept for reference.
+    birthday: { day: d, reduced: reduce(d) },
     names,
     personalYears: years.map((yr) => ({ year: yr, number: personalYear(m, d, yr) })),
     warnings,

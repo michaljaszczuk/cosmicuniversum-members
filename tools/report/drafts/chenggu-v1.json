@@ -1,0 +1,363 @@
+{
+  "_about": "Cheng Gu verse texts, APPROVED by the owner 2026-11-22 (v1). One entry per total weight in qian (21 = 2 liang 1 qian ... 71 = 7 liang 1 qian). 'chinese' = the traditional 称骨歌 verse, checked line by line against two public copies (Douban group topic 16978814: 48/51 identical, the 3 differences are typos on that page: 簧/黉, 碌/禄, 优/忧, 尘/坐). 'literal' = plain English meaning of the old verse, for the owner only, NOT printed. 'title' + 'gentle' = customer text: owner rule 2026-11-18 'rewrite gently'; reflective, reports what the verse says, no new predictions. Attribution to Yuan Tiangang is traditional and unproven: the report must say 'attributed to'.",
+  "_band": "Traditional grouping: 2.1-3.7 light, 3.8-5.4 middle, 5.5-7.1 heavy. Do NOT print 'light/low' as a grade.",
+  "verses": {
+    "21": {
+      "weight": "2 liang 1 qian",
+      "chinese": "短命非业谓大空，平生灾难事重重。凶祸频临陷逆境，终世困苦事不成。",
+      "literal": "The hardest verse in the song: an empty life, one misfortune after another, plans that never come to anything.",
+      "title": "A Hard Road Walked Anyway",
+      "gentle": "The verse for this weight is the hardest in the whole song. It speaks of trouble that keeps coming back and plans that are slow to hold. Read it as a portrait of someone who has met more than their share of hard days and is still standing. The old texts say the weight shows where a life starts, and what you build on it is yours to choose."
+    },
+    "22": {
+      "weight": "2 liang 2 qian",
+      "chinese": "身寒骨冷苦伶仃，此命推来行乞人。劳劳碌碌无度日，终年打拱过平生。",
+      "literal": "Cold and alone; the verse calls this the fate of a beggar, working all year with little to show.",
+      "title": "Quiet Endurance",
+      "gentle": "The old verse for this weight speaks of a cold start and of long years of work that bring little reward. It is the picture of someone who keeps going without much help from outside. If any of it sounds familiar, the theme here is endurance: steady effort, even when nobody sees it."
+    },
+    "23": {
+      "weight": "2 liang 3 qian",
+      "chinese": "此命推来骨格轻，求谋作事事难成。妻儿兄弟应难许，别处他乡作散人。",
+      "literal": "Light bones; plans rarely work out, little support from spouse, children or siblings, a life lived far from home.",
+      "title": "Finding Your Own Ground",
+      "gentle": "This verse talks about plans that are hard to bring together and family ties that feel thin. It also sends the person away from their birthplace. Read gently, it describes a life that finds its footing somewhere new, among people you choose for yourself."
+    },
+    "24": {
+      "weight": "2 liang 4 qian",
+      "chinese": "此命推来福禄无，门庭困苦总难荣。六亲骨肉皆无靠，流浪他乡作老翁。",
+      "literal": "No luck or rank, a struggling household, no relatives to rely on, an old age spent wandering far away.",
+      "title": "A Life Made Away From Home",
+      "gentle": "The verse for this weight says there is little to inherit and few relatives to lean on, and it pictures a long life spent away from home. The theme is self-reliance. What you have, you gathered yourself, and the old song counts a wanderer's life as a full life."
+    },
+    "25": {
+      "weight": "2 liang 5 qian",
+      "chinese": "此命推来祖业微，门庭营度似稀奇。六亲骨肉如冰炭，一世勤劳自把持。",
+      "literal": "Small family inheritance; the household gets by in unusual ways; relatives are like ice and burning coal; a lifetime of hard work on your own.",
+      "title": "Standing On Your Own Feet",
+      "gentle": "This verse sees a small family inheritance and relatives who can be as far apart as ice and fire. What it praises is the person who works all their life and keeps their own life in hand. The theme is self-command: you hold the reins."
+    },
+    "26": {
+      "weight": "2 liang 6 qian",
+      "chinese": "平生衣禄苦中求，独自营谋事不休。离祖出门宜早计，晚来衣禄自无休。",
+      "literal": "Food and clothing come only through hardship; working alone without rest; should leave the family home early; later years bring lasting comfort.",
+      "title": "Leave Early, Rest Later",
+      "gentle": "The verse for this weight says comfort comes through effort and that you do much of the work alone. It advises leaving the family home early, and then it promises that the later years bring a steady, lasting comfort. The theme is a slow climb with a gentler view at the top."
+    },
+    "27": {
+      "weight": "2 liang 7 qian",
+      "chinese": "一生作事少商量，难靠祖宗作主张。独马单枪空做去，早年晚岁总无长。",
+      "literal": "Acts without asking others; cannot rely on ancestors; goes it alone like a single rider with a single spear; little lasting gain early or late.",
+      "title": "The Lone Rider",
+      "gentle": "This verse pictures a single rider with a single spear: someone who decides alone and does not lean on family. The old song admits that this road is long. The theme is independence, and the quiet lesson in the verse is that asking for advice now and then lightens the load."
+    },
+    "28": {
+      "weight": "2 liang 8 qian",
+      "chinese": "一生行事似飘蓬，祖宗产业在梦中。若不过房改名姓，也当移徒二三通。",
+      "literal": "Life drifts like tumbleweed; the family estate exists only in dreams; if not adopted or renamed, will move house two or three times.",
+      "title": "A Life That Travels Light",
+      "gentle": "The verse for this weight compares life to a tumbleweed that the wind carries from place to place. It says the person may change homes two or three times, or even take on a new name. The theme is movement: a life that does not stay rooted in one spot, and that can travel light."
+    },
+    "29": {
+      "weight": "2 liang 9 qian",
+      "chinese": "初年运限未曾亨，纵有功名在后成。须过四旬才可立，移居改姓始为良。",
+      "literal": "Early years go badly; any success comes later; can only stand firm after forty; moving away or changing name is good.",
+      "title": "Success After Forty",
+      "gentle": "This verse says the early years are slow and that recognition comes later. It names the age of forty as the point where a life finds its feet, and it calls a move or a fresh start a good thing. The theme is late blooming."
+    },
+    "30": {
+      "weight": "3 liang 0 qian",
+      "chinese": "劳劳碌碌苦中求，东奔西走何日休。若使终身勤与俭，老来稍可免忧愁。",
+      "literal": "Toiling through hardship, running east and west with no rest; if hardworking and thrifty all life, old age can be a little free of worry.",
+      "title": "Care Now, Ease Later",
+      "gentle": "The verse for this weight sees a busy life, running east and west, with little time to rest. It gives one piece of advice: keep working and spend with care, and the later years grow lighter. The theme is patience, with ease saved for the end of the road."
+    },
+    "31": {
+      "weight": "3 liang 1 qian",
+      "chinese": "忙忙碌碌苦中求，何日云开见日头。难得祖基家可立，中年衣食渐无忧。",
+      "literal": "Busy and toiling; waiting for the clouds to part and the sun to show; hard to build on family foundations; by midlife food and clothing are no longer a worry.",
+      "title": "Clouds Part At Midlife",
+      "gentle": "This verse asks when the clouds will part and the sun will come out. It answers that by midlife the worries about daily needs fade. Family may not give much of a base, so the house is built by your own hands. The theme is the sun after a long grey morning."
+    },
+    "32": {
+      "weight": "3 liang 2 qian",
+      "chinese": "初年运蹇事难谋，渐有财源如水流。到得中年衣食旺，那时名利一齐收。",
+      "literal": "Early luck is poor and plans are hard; slowly money starts to flow like water; by midlife well provided for, gaining both name and profit.",
+      "title": "Water Finding Its Way",
+      "gentle": "The verse for this weight says the early years are stiff and plans are hard to make. Then money begins to flow, slowly at first, like water finding its way. By midlife, the song says, both comfort and a good name arrive together. The theme is a slow start that gathers pace."
+    },
+    "33": {
+      "weight": "3 liang 3 qian",
+      "chinese": "早年做事事难成，百年勤劳枉费心。半世自如流水去，后来运到始得金。",
+      "literal": "Early efforts fail; years of work feel wasted; half a life flows away like water; only later does luck turn and gold arrive.",
+      "title": "The Late Turn",
+      "gentle": "This verse is frank about the early years: effort that does not seem to pay and time that flows past like water. Then, it says, the luck turns and gold arrives. The theme is the late turn. The verse asks you to keep the effort going until the tide changes."
+    },
+    "34": {
+      "weight": "3 liang 4 qian",
+      "chinese": "此命福气果如何，僧道门中衣禄多。离祖出家方为妙，朝晚拜佛念弥陀。",
+      "literal": "Little worldly fortune, but a good living within Buddhist or Taoist temples; best to leave the family and become a monk or nun, praying to Amitabha day and night.",
+      "title": "The Spiritual Path",
+      "gentle": "The verse for this weight sees little worldly luck, but rich support on a spiritual path. Traditionally it pointed to temple life and daily prayer. Today it reads as a nature drawn to quiet practice, meditation or a calling that is about more than money. The theme is a life that finds its riches inward."
+    },
+    "35": {
+      "weight": "3 liang 5 qian",
+      "chinese": "生平福量不周全，祖业根基觉少传。营事生涯宜守旧，时来衣食胜从前。",
+      "literal": "Fortune is incomplete; little family inheritance; in business keep to the old ways; when the time comes, life is better than before.",
+      "title": "Steady Hands",
+      "gentle": "This verse says fortune comes in pieces and family hands down little. Its advice is to keep to familiar, tested ways in work. In time, it says, life becomes better than it was before. The theme is steadiness: slow, careful choices that add up."
+    },
+    "36": {
+      "weight": "3 liang 6 qian",
+      "chinese": "不须劳碌过平生，独自成家福不轻。早有福星常照命，任君行去百般成。",
+      "literal": "No need to toil all life; builds a family alone and is blessed; a lucky star shines early; succeeds at whatever is tried.",
+      "title": "A Lucky Star",
+      "gentle": "The verse for this weight is warm. It says you build your own home and family and that luck comes with it. A lucky star shines on you from early on, and whatever road you take tends to work out. The theme is self-made good fortune."
+    },
+    "37": {
+      "weight": "3 liang 7 qian",
+      "chinese": "此命般般事不成，弟兄少力自孤行。虽然祖业须微有，来得明时去不明。",
+      "literal": "Nothing works out; brothers are little help, so goes alone; even with a small inheritance, it comes and goes without a trace.",
+      "title": "Walking Your Own Way",
+      "gentle": "This verse speaks of plans that are hard to complete and of siblings who cannot help much, so the person walks alone. It adds that what is inherited can slip away quietly. The theme is care with what you hold: keep track of what comes and goes, and trust your own steps."
+    },
+    "38": {
+      "weight": "3 liang 8 qian",
+      "chinese": "一身骨肉最清高，早入黉门姓氏标。待到年将三十六，蓝衫脱去换红袍。",
+      "literal": "Pure and noble bones; enters the academy early and makes a name; around 36 trades the scholar's blue robe for an official's red robe.",
+      "title": "The Scholar's Robe",
+      "gentle": "The verse for this weight is about learning. It pictures someone who starts studying early and makes a name through it. Around the age of thirty-six, the song says, the plain blue robe of a student is traded for the red robe of an official. The theme is study that is rewarded with recognition."
+    },
+    "39": {
+      "weight": "3 liang 9 qian",
+      "chinese": "此命终身运不通，劳劳作事尽皆空。苦心竭力成家计，到得那时在梦中。",
+      "literal": "Luck never flows all life; all work comes to nothing; builds a household with great effort, but by then it is like a dream.",
+      "title": "Effort And Meaning",
+      "gentle": "This verse is one of the more serious ones. It speaks of hard work and of a home built with great effort, and it wonders whether the result feels real or like a dream. Read gently, it asks what the effort is for. The theme is meaning: choose goals that feel worth the work."
+    },
+    "40": {
+      "weight": "4 liang 0 qian",
+      "chinese": "平生衣禄是绵长，件件心中自主张。前面风霜多受过，后来必定享安康。",
+      "literal": "A long, steady living; makes up their own mind on everything; endures much wind and frost early on; later surely enjoys peace and health.",
+      "title": "Frost Then Spring",
+      "gentle": "The verse for this weight sees a steady, long-lasting living and a person who decides things for themselves. It says the early years bring wind and frost, and that later life brings peace and good health. The theme is a winter that turns into spring."
+    },
+    "41": {
+      "weight": "4 liang 1 qian",
+      "chinese": "此命推来自不同，为人能干异凡庸。中年还有逍遥福，不比前时运未通。",
+      "literal": "Different from others; capable beyond the ordinary; at midlife enjoys carefree blessing, unlike the earlier years when luck was blocked.",
+      "title": "Unlike The Rest",
+      "gentle": "This verse calls the person capable, someone who stands out from the crowd. It says the early years feel blocked, and that midlife brings a freer, easier time. The theme is a gift that grows into its time."
+    },
+    "42": {
+      "weight": "4 liang 2 qian",
+      "chinese": "得宽怀处且宽怀，何用双眉皱不开。若使中年命运济，那时名利一起来。",
+      "literal": "Where you can relax, relax; why keep your brows knitted; if luck turns at midlife, name and profit come together.",
+      "title": "Unknit Your Brows",
+      "gentle": "The verse for this weight gives friendly advice: where you can let go, let go, and stop frowning. It says that when midlife luck arrives, a good name and good money come together. The theme is ease, and the verse treats worry as something you can put down."
+    },
+    "43": {
+      "weight": "4 liang 3 qian",
+      "chinese": "为人心性最聪明，作事轩昂近贵人。衣禄一生天注定，不须劳碌是丰亨。",
+      "literal": "Very clever by nature; acts with dignity and draws noble helpers; a living set by heaven, ample without toil.",
+      "title": "Clever And Well Met",
+      "gentle": "This verse praises a bright mind and a confident way of acting that draws in helpful, well-placed people. It says the person's living is well provided for without heavy toil. The theme is talent that is helped along by good company."
+    },
+    "44": {
+      "weight": "4 liang 4 qian",
+      "chinese": "万事由天莫苦求，须知福禄赖人修。当年财帛难如意，晚景欣然便不忧。",
+      "literal": "All things come from heaven, so do not strain; but blessings must be cultivated by people; money is not as hoped in those years; later years are joyful and free of worry.",
+      "title": "Fortune Is Cultivated",
+      "gentle": "The verse for this weight holds two ideas together: do not force things, and know that good fortune is something you tend like a garden. It says money may not go as planned for a while, and that later years are content and free of worry. The theme is patient tending."
+    },
+    "45": {
+      "weight": "4 liang 5 qian",
+      "chinese": "名利推求竟若何，前番辛苦后奔波。命中难养男和女，骨肉扶持也不多。",
+      "literal": "What of name and profit? Hardship first, then busy rushing; hard to raise sons and daughters; little help from blood relatives.",
+      "title": "Your Own Strength",
+      "gentle": "This verse sees effort in the first half of life and a busy pace after. It says help from relatives may be thin, and it touches on family life asking for extra patience and care. The theme is strength that comes from within. Read it as an invitation to build the support you need."
+    },
+    "46": {
+      "weight": "4 liang 6 qian",
+      "chinese": "东西南北尽皆通，出姓移居更觉隆。衣禄无穷无数定，中年晚景一般同。",
+      "literal": "Open roads in all directions; leaving the family name or moving makes things flourish; endless livelihood; midlife and old age alike are good.",
+      "title": "Every Road Open",
+      "gentle": "The verse for this weight is bright: every road, east, west, north and south, is open. It says a move or a new start makes things flourish, and that comfort stays steady from midlife on. The theme is freedom of movement."
+    },
+    "47": {
+      "weight": "4 liang 7 qian",
+      "chinese": "此命推求旺末年，妻荣子贵自怡然。平生原有滔滔福，可卜财源若水泉。",
+      "literal": "Fortune peaks in the last years; spouse honoured and children distinguished, content; a great flow of blessings; wealth like a spring.",
+      "title": "The Best Comes Last",
+      "gentle": "This verse says the best years come late in life. It pictures a happy home, an honoured partner and a living that runs like spring water. The theme is a long life that keeps getting fuller."
+    },
+    "48": {
+      "weight": "4 liang 8 qian",
+      "chinese": "初年运道未曾亨，若是蹉跎再不兴。兄弟六亲皆无靠，一身事业晚年成。",
+      "literal": "Early luck never flows; if time is wasted it never recovers; no siblings or relatives to rely on; career succeeds in later life.",
+      "title": "Built Late, Built Strong",
+      "gentle": "The verse for this weight warns against wasting the early years, since luck is slow at first. It says family may not be much support, and that the life's work comes together later on. The theme is a late career built on your own effort."
+    },
+    "49": {
+      "weight": "4 liang 9 qian",
+      "chinese": "此命推来福不轻，自成自立显门庭。从来富贵人钦敬，使婢差奴过一生。",
+      "literal": "Fortune is not light; self-made and self-standing, bringing honour to the family; always respected for riches; a life with servants to command.",
+      "title": "Self-Made Honour",
+      "gentle": "This verse is warm. It says good fortune is real here, and that the person builds their own place and brings honour to the family. It pictures a comfortable life and the respect of others. The theme is self-made success."
+    },
+    "50": {
+      "weight": "5 liang 0 qian",
+      "chinese": "为利为名终日劳，中年福禄也多遭。老来自有财星照，不比前番目下高。",
+      "literal": "Works all day for profit and name; midlife has many blessings; in old age a wealth star shines; better than before.",
+      "title": "A Wealth Star Later",
+      "gentle": "The verse for this weight sees long working days and a midlife that brings many good things. In later years, it says, a wealth star shines, so life is easier than it was before. The theme is effort that is repaid with interest."
+    },
+    "51": {
+      "weight": "5 liang 1 qian",
+      "chinese": "一世荣华事事通，不须劳碌自亨通。兄弟叔侄皆如意，家业成时福禄宏。",
+      "literal": "A lifetime of glory, everything goes smoothly; prospers without toil; brothers, uncles and nephews all as wished; when the family estate is built, blessings are great.",
+      "title": "Everything Flows",
+      "gentle": "This verse is one of the easy ones. It says life flows smoothly without heavy toil, family relations go well, and once the home is built the blessings are large. The theme is harmony at home and in work."
+    },
+    "52": {
+      "weight": "5 liang 2 qian",
+      "chinese": "一世亨通事事能，不须劳苦自然宁。宗族有光欣喜甚，家产丰盈自称心。",
+      "literal": "A lifetime of success, capable at everything; peace without labour; the clan is honoured and joyful; abundant family property, everything as hoped.",
+      "title": "A Content Household",
+      "gentle": "The verse for this weight speaks of a capable person who succeeds at what they try, of calm without strain, and of a family proud of its members. It pictures a well-stocked home and a contented heart. The theme is quiet abundance."
+    },
+    "53": {
+      "weight": "5 liang 3 qian",
+      "chinese": "此格推来福泽宏，兴家立业在其中。一生衣食安排定，却是人间一福翁。",
+      "literal": "Great blessing; builds a family and an estate; food and clothing arranged for life; a truly blessed old man of the world.",
+      "title": "Builder Of A House",
+      "gentle": "This verse sees a person who builds a household and a lasting family base. It says daily needs are taken care of for life, and it calls the person one of the world's lucky ones. The theme is a life well founded."
+    },
+    "54": {
+      "weight": "5 liang 4 qian",
+      "chinese": "此命推来厚且清，诗书满腹看功成。丰衣足食自然稳，正是人间有福人。",
+      "literal": "Rich and pure; a head full of poetry and books, sees success; well fed and clothed, naturally stable; truly a blessed person.",
+      "title": "Books And Plenty",
+      "gentle": "The verse for this weight is about learning and comfort. It pictures a mind full of books and poetry that brings real success, and a stable, well-provided life. The theme is knowledge that pays its way."
+    },
+    "55": {
+      "weight": "5 liang 5 qian",
+      "chinese": "策马扬鞭争名利，少年作事费筹论。一朝福禄源源至，富贵荣华显六亲。",
+      "literal": "Whipping the horse to chase name and profit; youthful efforts take much planning; one day blessings flow in endlessly; riches bring honour to all relatives.",
+      "title": "The Horse Is Running",
+      "gentle": "This verse pictures someone spurring a horse after success, putting a lot of thought into their plans while young. Then, it says, good fortune starts to pour in, and the whole family shares the honour. The theme is drive that is finally rewarded."
+    },
+    "56": {
+      "weight": "5 liang 6 qian",
+      "chinese": "此格推来礼义通，一身福禄用无穷。甜酸苦辣皆尝过，滚滚财源盈而丰。",
+      "literal": "Versed in courtesy and justice; endless blessings; has tasted sweet, sour, bitter and spicy; wealth rolls in abundantly.",
+      "title": "All Of Life's Flavours",
+      "gentle": "The verse for this weight praises a person of good manners and fairness. It says they have tasted every flavour of life, the sweet and the bitter alike, and that wealth rolls in. The theme is a full life, lived with grace."
+    },
+    "57": {
+      "weight": "5 liang 7 qian",
+      "chinese": "福禄丰盈万事全，一身荣耀乐天年。名扬威震人争羡，此世逍遥宛似仙。",
+      "literal": "Abundant blessings, all complete; honoured and enjoying long years; famous and envied; carefree in this life like an immortal.",
+      "title": "Like An Immortal",
+      "gentle": "This verse is among the happiest in the song. It speaks of a full and honoured life, of a name others admire, and of an ease the verse compares to the carefree life of an immortal. The theme is joy in your years."
+    },
+    "58": {
+      "weight": "5 liang 8 qian",
+      "chinese": "平生衣食自然来，名利双全富贵偕。金榜题名登甲第，紫袍玉带走金阶。",
+      "literal": "Food and clothing come naturally; both name and wealth; passes the imperial exam at the top rank; walks golden steps in purple robe and jade belt.",
+      "title": "Purple Robe, Jade Belt",
+      "gentle": "The verse for this weight says comfort comes naturally, with both a good name and wealth. In old China that meant top marks in the imperial exam and a high post at court, in purple robe and jade belt. Today it reads as study and work that lead to real recognition. The theme is success through learning."
+    },
+    "59": {
+      "weight": "5 liang 9 qian",
+      "chinese": "细推此格秀而清，必定才高学业成。甲第之中应有分，扬鞭走马显威荣。",
+      "literal": "Elegant and pure; surely of high talent and learning; deserves a place among the top graduates; rides proudly with whip raised.",
+      "title": "Talent Rewarded",
+      "gentle": "This verse calls the person graceful and gifted. It says their learning is complete and that a place among the best is theirs, and it pictures them riding proudly. The theme is talent that is seen and rewarded."
+    },
+    "60": {
+      "weight": "6 liang 0 qian",
+      "chinese": "一朝金榜快题名，显祖荣宗大器成。衣禄定然无欠缺，田园财帛更丰盈。",
+      "literal": "One day quickly listed on the golden exam roll; honours ancestors, becomes a great vessel; no lack of livelihood; land and wealth abundant.",
+      "title": "A Name On The Golden List",
+      "gentle": "The verse for this weight pictures a name on the golden list of exam winners, which in old China was the highest honour a family could hope for. It says the person grows into a great role, wants for nothing, and has land and money to spare. The theme is a life that makes the family proud."
+    },
+    "61": {
+      "weight": "6 liang 1 qian",
+      "chinese": "不作朝中金榜客，定为世上大财翁。聪明天付经书熟，名显高科自是荣。",
+      "literal": "If not a top graduate at court, then surely a great wealthy man; heaven-given intelligence, well versed in classics; famous through high exam success.",
+      "title": "Scholar Or Merchant",
+      "gentle": "This verse offers two roads: honour through learning, or great wealth through trade. Either way it sees a sharp mind that heaven gave and that study has polished. The theme is a clever person who succeeds on either path."
+    },
+    "62": {
+      "weight": "6 liang 2 qian",
+      "chinese": "此命生来福不穷，读书必定显亲宗。紫衣玉带为卿相，富贵荣华孰与同。",
+      "literal": "Endless blessing from birth; study will surely bring honour to relatives; purple robe and jade belt as a minister; who can match such riches and glory.",
+      "title": "The Minister's Belt",
+      "gentle": "The verse for this weight sees good fortune from the start and study that brings honour to the whole family. It pictures a minister's robe and belt, a mark of the highest rank. The theme is a life of standing and respect."
+    },
+    "63": {
+      "weight": "6 liang 3 qian",
+      "chinese": "命主为官福禄长，得来富贵实非常。名题雁塔传金榜，大显门庭天下扬。",
+      "literal": "Destined to be an official with long blessings; extraordinary wealth; name inscribed at the Wild Goose Pagoda on the golden roll; family glory known throughout the land.",
+      "title": "The Wild Goose Pagoda",
+      "gentle": "This verse speaks of a long career in public service and unusual wealth. It mentions the Wild Goose Pagoda in old Chang'an, where top exam winners wrote their names. The theme is a reputation that travels far beyond the home."
+    },
+    "64": {
+      "weight": "6 liang 4 qian",
+      "chinese": "此格威权不可当，紫袍金带坐高堂。荣华富贵谁能及，万古留名姓氏扬。",
+      "literal": "Irresistible authority; sits in a high hall in purple robe and gold belt; who can match such glory; name remembered for ten thousand ages.",
+      "title": "A Name Remembered",
+      "gentle": "The verse for this weight is about authority. It pictures someone seated in a high hall in robes of rank, and a name that people remember for ages. The theme is leadership and a name that lasts."
+    },
+    "65": {
+      "weight": "6 liang 5 qian",
+      "chinese": "细推此命福非轻，富贵荣华孰与争。定国安邦人极品，威声显赫震寰瀛。",
+      "literal": "Fortune is not light; who can compete in riches and glory; the highest rank, stabilising the state; fame shakes the whole world.",
+      "title": "A Steady Hand For Many",
+      "gentle": "This verse is one of the grandest in the song. It speaks of the highest rank and of a person who helps keep a whole country steady, with a name known far and wide. The theme is responsibility on a large scale."
+    },
+    "66": {
+      "weight": "6 liang 6 qian",
+      "chinese": "此格人间一福人，堆金积玉满堂春。从来富贵有天定，金榜题名更显亲。",
+      "literal": "A blessed person of the world; gold and jade piled up, spring fills the hall; riches are set by heaven; listed on the golden roll, honouring relatives.",
+      "title": "Spring Fills The Hall",
+      "gentle": "The verse for this weight calls the person one of the world's lucky ones. It pictures gold and jade piled high and a home where it always feels like spring. It adds honour through learning that makes the family proud. The theme is a warm and well-stocked home."
+    },
+    "67": {
+      "weight": "6 liang 7 qian",
+      "chinese": "此命生来福自宏，田园家业最高隆。平生衣禄盈丰足，一路荣华万事通。",
+      "literal": "Great blessing from birth; fields and family estate most prosperous; ample livelihood all life; glory along the whole road, everything goes through.",
+      "title": "A Road Of Glory",
+      "gentle": "This verse sees good fortune from birth, a thriving home and land, and a full living all through life. The whole road, it says, is lined with honour. The theme is wealth that lasts a long time."
+    },
+    "68": {
+      "weight": "6 liang 8 qian",
+      "chinese": "富贵由天莫苦求，万事家计不须谋。十年不比前番事，祖业根基千古留。",
+      "literal": "Riches come from heaven, do not strain for them; no need to plan household affairs; ten years unlike before; the family foundation lasts forever.",
+      "title": "A Lasting Foundation",
+      "gentle": "The verse for this weight advises against striving too hard, since good fortune is already there. It says the household runs without much planning, and that after a while things change for the better. It also speaks of a family base that lasts for generations. The theme is a solid foundation."
+    },
+    "69": {
+      "weight": "6 liang 9 qian",
+      "chinese": "君是人间福禄星，一生富贵众人钦。总然衣禄由天定，安享荣华过一生。",
+      "literal": "You are a star of blessing among people; rich all life, respected by all; livelihood set by heaven; enjoys glory peacefully all life.",
+      "title": "A Star Among People",
+      "gentle": "This verse speaks to you directly and calls you a star of good fortune among people. It sees a comfortable, respected life, enjoyed in peace. The theme is ease and the respect of others."
+    },
+    "70": {
+      "weight": "7 liang 0 qian",
+      "chinese": "此命推来福不轻，何须愁虑苦劳心。荣华富贵已天定，正笏垂绅拜紫宸。",
+      "literal": "Fortune is not light; why worry and labour; riches set by heaven; holding the tablet and wearing the sash, bowing at the imperial palace.",
+      "title": "No Need To Worry",
+      "gentle": "The verse for this weight tells the person not to worry or wear themselves out, because good fortune is already in place. It pictures an official in full court dress, bowing at the emperor's palace. The theme is calm confidence."
+    },
+    "71": {
+      "weight": "7 liang 1 qian",
+      "chinese": "此命生成大不同，公侯卿相在其中。一生自有逍遥福，富贵荣华极品隆。",
+      "literal": "This fate is utterly different; dukes, marquises, ministers belong here; a lifetime of carefree blessing; riches and glory of the highest rank.",
+      "title": "The Highest Weight",
+      "gentle": "This is the heaviest weight in the song. The verse says this birth is different from all others and places it among dukes and ministers. It sees a carefree, blessed life of the highest honour. The theme is rare good fortune."
+    }
+  }
+}

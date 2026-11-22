@@ -196,3 +196,18 @@ test('reading: all six systems, statuses without birth time, and speed', async (
   assert.equal(noTime.vedic.lagna, null);
   assert.ok(JSON.stringify(r).length < 100000);
 });
+
+test('personal year is always 1-9 (9-year cycle)', async () => {
+  const { personalYear } = await import('../src/numerology.ts');
+  // 2 + 9 + (2+0+2+9) = 24 -> 6
+  assert.equal(personalYear(2, 9, 2029), 6);
+  for (let m = 1; m <= 12; m++) for (let d = 1; d <= 31; d++) for (const y of [1993, 2026, 2029, 2099]) {
+    const n = personalYear(m, d, y); assert.ok(n >= 1 && n <= 9, `${m}/${d}/${y} -> ${n}`);
+  }
+  assert.equal(personalYear(11, 11, 2026), 5); // 11 + 11 + (2+0+2+6) = 32 -> 5, not 11 or 22
+});
+
+test('birthday number is the day as it is (1-31)', () => {
+  assert.deepEqual(numerology('Ann Lee', 1990, 3, 29).birthday, { day: 29, reduced: 11 });
+  assert.deepEqual(numerology('Ann Lee', 1990, 3, 31).birthday, { day: 31, reduced: 4 });
+});

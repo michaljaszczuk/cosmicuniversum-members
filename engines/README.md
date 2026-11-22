@@ -90,7 +90,7 @@ month) or `same-month`. Without a birth time the result is a range.
 
 **Numerology.** Pythagorean letter values. Life path by the "reduce the parts" method, the same
 as the current report. Expression, soul urge (vowels), personality (consonants), maturity,
-birthday and personal years. Master numbers 11, 22, 33 are kept. Accents are removed (é → E,
+birthday (the day as it is, 1-31; reduced value also given) and personal years. Master numbers 11, 22, 33 are kept, except in personal years: those run as a 9-year cycle and are always 1-9 (Decoz, Affinity Numerology). Accents are removed (é → E,
 ł → L). Names in other scripts get no name numbers (warning `nameNotLatin`) instead of made-up
 values. Y is a vowel when no vowel is next to it.
 

@@ -1,0 +1,145 @@
+{
+  "_about": "Numerology texts, DRAFT v1 2026-11-22, awaiting owner approval. Pythagorean system, as in engines/src/numerology.ts. Life path texts are already approved in library.json (lifePath) and are not repeated here. Meanings in our own words; nothing is quoted.",
+  "_sources": {
+    "expression, soulUrge, personality": "World Numerology, Hans Decoz (per-number pages) and Numerologist.com (per-number pages). Core theme of every number agrees in both.",
+    "birthday": "Day read as it is, 1-31 (owner decision 2026-11-22; both sources do this). World Numerology birthday-number-1..31 and Numerologist.com birthday-number-1..31.",
+    "maturity": "Definition and 'from about age 35': World Numerology and Numerologist.com. Per-number meanings: Numerologist.com; checked against the number meanings on Affinity Numerology.",
+    "personalYear": "Always 1-9, a nine-year cycle (Decoz, Affinity Numerology; Numerologist.com reads 11/22 as a stronger 2/4). Per-year themes: Numerologist.com personal-year-1..9; checked against Affinity Numerology number meanings.",
+    "left out": "Karmic debt days (13, 14, 16, 19) are not mentioned: the framing is harsh and only one source uses it on the birthday pages."
+  },
+  "position": {
+    "expression": "Your expression number comes from all the letters of your full birth name. It shows your natural talents and the way you like to work.",
+    "soulUrge": "Your soul urge number comes from the vowels in your full birth name. It shows what you want most deep down.",
+    "personality": "Your personality number comes from the consonants in your full birth name. It shows the first impression you make on people.",
+    "maturity": "Your maturity number is your life path number plus your expression number. Numerologists say it grows stronger from about age 35 and shows where life slowly leads you.",
+    "birthday": "Your birthday number is simply the day of the month you were born. It points to a special gift you bring to everything you do.",
+    "personalYear": "Your personal year number comes from your birth month and day plus the year in question. It runs in a nine-year cycle, and each year has its own theme."
+  },
+  "expression": {
+    "1": "You are a starter. You like your own ideas, and you are happy to lead the way.",
+    "2": "Your talent is working with people. You are tactful and you read others well, so you can calm a tense room without much effort.",
+    "3": "Your talent is self-expression. Words and humour come easily to you, and your good mood spreads to others.",
+    "4": "You are a builder. You work in a careful way, and you are good at turning plans into something real.",
+    "5": "You are a free spirit with a quick mind. You adapt fast, and you feel stuck when life gets too routine.",
+    "6": "You are a natural carer. People trust you, and you feel responsible for the ones you love, sometimes a little too much.",
+    "7": "You have a deep, searching mind. You like to study things closely and look for the hidden answers behind them.",
+    "8": "You have a talent for business and leadership. You aim high, and you can handle big projects well.",
+    "9": "You are generous and big-hearted. You are drawn to causes that make the world a little better for everyone.",
+    "11": "11 is a master number, a double digit that numerologists do not reduce. Yours points to strong intuition: ideas and insights seem to come to you out of nowhere.",
+    "22": "22 is a master number, a double digit that numerologists do not reduce. Yours is called the master builder: you can dream big and still be practical enough to build it.",
+    "33": "33 is a master number, a double digit that numerologists do not reduce. Yours is about loving care on a large scale, often as a teacher or healer."
+  },
+  "soulUrge": {
+    "1": "Deep down you want to be independent. You want to run your own life and follow what you believe.",
+    "2": "Deep down you want peace and closeness. A loving partner and good friends matter more to you than almost anything.",
+    "3": "Deep down you want joy and a way to express yourself. You are happiest when you can create something and share it.",
+    "4": "Deep down you want a stable, well-ordered life. You feel safest when things are planned and you can count on them.",
+    "5": "Deep down you want freedom. New places and new people make you feel alive.",
+    "6": "Deep down you want to care for the people you love. A warm, safe home is one of your biggest dreams.",
+    "7": "Deep down you want to understand life. You need quiet time to think and to look below the surface.",
+    "8": "Deep down you want success in the full sense of the word. You dream of big goals and the comfort that comes with reaching them.",
+    "9": "Deep down you want to help the world. You feel most content when you know you have made someone's life better.",
+    "11": "Deep down you want to inspire others and make the world a more peaceful place. 11 is a master number, and it adds strong intuition and sensitivity.",
+    "22": "Deep down you want to create something that lasts. 22 is a master number, and it mixes big vision with a practical mind.",
+    "33": "Deep down you want to teach and care for others. 33 is a master number, and its love reaches well beyond your own home."
+  },
+  "personality": {
+    "1": "People see you as strong and capable. You come across as someone who knows what they want and cannot be pushed around.",
+    "2": "People see you as warm and gentle. You seem safe to be around, so others open up to you easily.",
+    "3": "People see you as bright and fun. Your charm and wit often make you the life of the room.",
+    "4": "People see you as reliable and down to earth. They trust you to keep your word and get the job done.",
+    "5": "People see you as lively and curious. You give off a sense of freedom.",
+    "6": "People see you as kind and fair. Others often come to you for comfort or a listening ear.",
+    "7": "People see you as calm and a little mysterious. They notice your sharp mind before they get to know your warmth.",
+    "8": "People see you as confident and powerful. You give off a sense of natural authority.",
+    "9": "People see you as graceful and caring. You often make a strong impression, and many people admire you.",
+    "11": "People see you as gentle and very sensitive. 11 is a master number, and you may seem quiet at first.",
+    "22": "People see you as steady and trustworthy. 22 is a master number, and others may sense that you have big plans behind your calm look.",
+    "33": "People see you as kind and fair. 33 is a master number, and others feel they can lean on you."
+  },
+  "maturity": {
+    "1": "With time, you are drawn to stand more on your own feet. Later in life you may start your own project or follow your own path more boldly.",
+    "2": "With time, you are drawn to close partnership and teamwork. Later in life, working with others and keeping the peace may matter more to you.",
+    "3": "With time, your creative side asks to come out. Later in life you may finally share the ideas and art you held back.",
+    "4": "With time, you are drawn to build something solid. Later in life, steady work and lasting results may bring you deep satisfaction.",
+    "5": "With time, you grow hungry for new experiences. Later in life, travel or a big change may call to you.",
+    "6": "With time, home and the people you love move to the centre. Later in life, caring for others may become your greatest joy.",
+    "7": "With time, you turn inward. Later in life you may be drawn to study or a spiritual practice.",
+    "8": "With time, ambition and leadership grow stronger in you. Later in life, the question becomes how you use your power and success.",
+    "9": "With time, you want to give back. Later in life you may share what you have learned and help others in a bigger way.",
+    "11": "With time, your intuitive and spiritual side grows. 11 is a master number, and later in life you may guide or inspire others.",
+    "22": "With time, a large, long-term vision takes shape. 22 is a master number, and later in life you may build something that outlasts you.",
+    "33": "With time, caring for others can feel like a calling. 33 is a master number, and later in life you may teach or heal."
+  },
+  "birthday": {
+    "1": "You were born to start things. You have strong drive and an independent mind, and you get bored with routine fast.",
+    "2": "Your gift is sensitivity. You notice what others feel, and you are good at bringing people together.",
+    "3": "Your gift is creativity. You have a way with words and art, and your enthusiasm lifts the people around you.",
+    "4": "Your gift is steady, careful work. You take your duties seriously and you keep going when things get hard.",
+    "5": "Your gift is curiosity. You love travel and new things, and you get along easily with all kinds of people.",
+    "6": "Your gift is care and balance. You look after your family and friends, and you are good at settling arguments fairly.",
+    "7": "Your gift is a sharp, searching mind. You like to study one subject deeply, and you are drawn to big questions about life.",
+    "8": "Your gift is business sense. You have good judgment about money and you like to be in charge of your own work.",
+    "9": "Your gift is a big heart and a broad mind. You are creative and caring, and you want to be of use to the world.",
+    "10": "Your gift is drive. You have the courage to go your own way and the skill to plan and lead.",
+    "11": "Your gift is intuition. You understand people quickly, and you could make a fine counsellor or healer. 11 is a master number.",
+    "12": "Your gift is artistic flair. It shows in your home and in the way you talk, and you can entertain a whole room.",
+    "13": "Your gift is hard, steady work joined with an artistic side. You love family and things that are well made.",
+    "14": "Your gift is adaptability. You need new things to stay interested, and you have a real talent with words.",
+    "15": "Your gift is warmth and a creative eye. You love family and the arts, and you also feel a pull to see the wider world.",
+    "16": "Your gift is a deep, spiritual mind. You want to understand what lies behind everyday life, and you think things through with care.",
+    "17": "Your gift is business sense with good judgment. You can see the big picture and still keep track of the details.",
+    "18": "Your gift is leadership with a broad mind. You understand people well, and you are often drawn to helping others.",
+    "19": "Your gift is strong independence. You want to stand on your own, and you learn that it is fine to accept help.",
+    "20": "Your gift is deep sensitivity. You can feel what others hide, so it helps to keep your own calm centre.",
+    "21": "Your gift is a lively, creative mind. You enjoy people, you think on your feet, and your ideas show in everything you make.",
+    "22": "Your gift is vision you can build. You can see a big plan and also do the work to make it real. 22 is a master number.",
+    "23": "Your gift is love of change and adventure. You get along with almost everyone, and you have a talent for communication.",
+    "24": "Your gift is love and loyalty. You keep the peace in your family and you are the one people lean on.",
+    "25": "Your gift is insight. You think things through logically, and you also have a fine intuition worth listening to.",
+    "26": "Your gift is good sense with money and people. You are a natural manager and you like to be in charge.",
+    "27": "Your gift is wisdom and understanding. You balance head and heart well, and people come to you for guidance.",
+    "28": "Your gift is gentle leadership. You lead best by working with others, and you are an excellent planner.",
+    "29": "Your gift is strong intuition. Ideas seem to come to you out of the blue. 29 reduces to the master number 11.",
+    "30": "Your gift is creative talent. You need a way to express yourself, through writing, art or the stage.",
+    "31": "Your gift is the ability to plan and finish. You are a good organiser with an eye for detail."
+  },
+  "personalYear": {
+    "1": {
+      "title": "A Year Of New Beginnings",
+      "text": "This is the first year of a new nine-year cycle. Numerologists see it as a time to start fresh and take the lead."
+    },
+    "2": {
+      "title": "A Year Of Patience And Partnership",
+      "text": "After the push of year 1, the pace slows. It is a year for patience and for working with others."
+    },
+    "3": {
+      "title": "A Year Of Joy And Expression",
+      "text": "This is a lighter, more social year. Numerologists see it as a good time to create and enjoy your friends."
+    },
+    "4": {
+      "title": "A Year Of Hard Work",
+      "text": "This is a year for steady effort. It is about building a solid base for the years ahead."
+    },
+    "5": {
+      "title": "A Year Of Change",
+      "text": "After the hard work of year 4, things open up. This is a year for change and new experiences."
+    },
+    "6": {
+      "title": "A Year Of Home And Care",
+      "text": "The focus turns to home and the people you love. It is a year for care and responsibility."
+    },
+    "7": {
+      "title": "A Year Of Rest And Reflection",
+      "text": "This is a quieter, inward year. Numerologists see it as a time to rest and think about what you really want."
+    },
+    "8": {
+      "title": "A Year Of Results",
+      "text": "This is the year your past effort tends to bear fruit. The theme is money and using your power well."
+    },
+    "9": {
+      "title": "A Year Of Completion",
+      "text": "This is the last year of the nine-year cycle. It is a time to finish things and let go, to make room for what comes next."
+    }
+  }
+}
