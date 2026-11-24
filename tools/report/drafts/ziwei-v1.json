@@ -1,0 +1,69 @@
+{
+  "_about": "Zi Wei Dou Shu texts, DRAFT v1 2026-11-24, awaiting owner approval. Keys match engines/src/ziwei.ts (PALACES, MAIN_STARS keys, TRANSFORMATIONS, brightness values). 'label' is the name printed in the report; it overrides the engine gloss where marked. Meanings in our own words; nothing is quoted. The chart needs birth time AND gender (engine status 'unavailable' otherwise).",
+  "_sources": {
+    "mainStar": "Master Sean Chan, ZWDS main star pages (masterseanchan.com/zwds-main-star-*), one per star. Checked against Wang Renrui, 'Zi Wei Dou Shu for beginners: the 14 main stars', parts 1 and 2, Marie Claire Taiwan, updated 10 Aug 2023. Only traits found in both are used.",
+    "palace": "Palace names and domains: Wikipedia 'Ziwei doushu' (palace table) and Master Sean Chan palace pages. Body palace adds to the Life palace and grows with age: vocus.cc palace guide and Sohu article (both Chinese); age 30 is given as 'about'.",
+    "emptyPalace": "Empty palace read through the opposite palace: Starnum (starnum.com.tw) empty palace guide and Mystic Ryst Life palace guide.",
+    "transformation": "Names and meanings (wealth, power, fame, the Ji palace 'needs special attention'): Wikipedia 'Ziwei doushu'; effects per star on Master Sean Chan's star and Hua Quan pages.",
+    "brightness": "Bright ('in position') vs dim ('losing brightness') stars: Master Sean Chan star pages (Tai Yang, Tai Yin). Engine table from iztro, see engines/THIRD-PARTY-NOTICES.md.",
+    "bureau": "The bureau number is the age the first decade starts: engines/src/ziwei.ts (decade.fromAge = bureau), standard rule."
+  },
+  "_owner_questions": [
+    "Softer labels, as with The Challenger: Qi Sha printed as 'the General' (Sean Chan's name for it), so Wu Qu becomes 'the Marshal'; Po Jun as 'the Pioneer' instead of 'Army Breaker'; Ji as 'Ji (Attention)' instead of 'Ji (Obstacle)'. OK?",
+    "The engine also places 18 helper stars (e.g. Zuo Fu, Wen Chang, Qing Yang). Write texts for them, or show only the 14 main stars?"
+  ],
+  "position": {
+    "intro": "Zi Wei Dou Shu means \"Purple Star astrology\". It is named after Zi Wei, the Chinese name for the Pole Star. Your chart is a map of twelve palaces, each one a part of your life.",
+    "needs": "A Zi Wei chart needs your birth hour and your gender. Both of them change where the stars sit. If either one is missing, we leave this chart out.",
+    "lifePalace": "Your Life palace is the most important part of the chart. It shows your core character and the direction your life tends to take.",
+    "bodyPalace": "Your Body palace sits in one of the twelve palaces and adds to your Life palace. Many teachers say it grows stronger with age, from about 30 onward.",
+    "mainStars": "Zi Wei uses fourteen main stars to build your chart. The palace where each one lands shows which part of life it colours.",
+    "emptyPalace": "This palace has no main star, which is common in Zi Wei charts. Readers then look at the stars in the opposite palace instead.",
+    "transformations": "The year you were born changes four of your stars. These four changes show where life flows easily and where it asks for more care.",
+    "bureau": "Your bureau is one of the five elements, paired with a number. The number is the age when your first ten-year chapter begins.",
+    "decades": "Zi Wei divides life into ten-year chapters, one palace at a time. Each chapter puts the focus on that palace's part of life.",
+    "annual": "In your five-year window, each year lights up one palace. That palace shows the part of life the year puts in focus."
+  },
+  "palace": {
+    "Life": "The Life palace shows your core character and the path your life tends to take.",
+    "Siblings": "The Siblings palace shows your brothers and sisters, and the peers who stand close to you.",
+    "Spouse": "The Spouse palace shows your love life and the kind of partner you are drawn to.",
+    "Children": "The Children palace shows your relationship with your children and with the next generation.",
+    "Wealth": "The Wealth palace shows how you earn your money and how you feel about it.",
+    "Health": "The Health palace shows your body and its natural strengths, and how you look after yourself.",
+    "Travel": "The Travel palace shows travel and moving, and how you come across in the outside world.",
+    "Friends": "The Friends palace shows your friends and your wider circle, including the people you work with.",
+    "Career": "The Career palace shows your work and the things you achieve through it.",
+    "Property": "The Property palace shows your home and the family assets that you hold.",
+    "Wellbeing": "The Wellbeing palace shows your inner peace and your spiritual life. It is about what truly satisfies you deep down.",
+    "Parents": "The Parents palace shows your parents and your upbringing, and what you received from them."
+  },
+  "mainStar": {
+    "ziwei": { "label": "Zi Wei, the Emperor", "text": "Zi Wei is the Emperor star, the leader of the whole chart. People with it often have a gift for leading and for building order. Like an emperor, it does best with good helpers, and alone it can feel distant." },
+    "tianji": { "label": "Tian Ji, the Strategist", "text": "Tian Ji is the Strategist star, the thinker of the chart. It stands for a quick and clever mind that notices what others miss. You adapt fast and love to learn, but you may overthink and change your mind often." },
+    "taiyang": { "label": "Tai Yang, the Sun", "text": "Tai Yang is the Sun star, bright and open like daylight. It faces outward, toward your public role and the way others see you. People with it are often warm and generous, and they care deeply for their family." },
+    "wuqu": { "label": "Wu Qu, the Marshal", "labelNote": "engine gloss 'General'; changed so Qi Sha can be the General", "text": "Wu Qu is the Marshal star, and it is linked to money and action. People with it are decisive and hardworking, and they get things done. Your direct style can seem cold to people who need a softer touch." },
+    "tiantong": { "label": "Tian Tong, the Harmony star", "text": "Tian Tong is the Harmony star, the star of comfort and ease. People with it are often kind and easy to be around, and they enjoy simple pleasures. Its softness can sometimes take the edge off your drive." },
+    "lianzhen": { "label": "Lian Zhen, the Integrity star", "text": "Lian Zhen is the Integrity star, and its name means \"upright\". People with it hold strong principles, and they have a charm that draws others in. Its fiery side can also pull you toward intense attachments." },
+    "tianfu": { "label": "Tian Fu, the Treasury", "text": "Tian Fu is the Treasury star, the keeper of what you build. It gathers and protects, like a store of wealth kept safe. People with it are often good with money, and they value order and stability." },
+    "taiyin": { "label": "Tai Yin, the Moon", "text": "Tai Yin is the Moon star, and it faces inward, toward your feelings and your home. People with it are often gentle and caring, and they like to look after others. You may carry family duties quietly and on your own." },
+    "tanlang": { "label": "Tan Lang, the star of Desire", "text": "Tan Lang is the star of desire, sometimes called the Greedy Wolf. It stands for a big appetite for life and for new things to learn. People with it are often charming, though their interest can fade fast." },
+    "jumen": { "label": "Ju Men, the Great Gate", "text": "Ju Men is the Great Gate star, the star of speech. People with it think things through and choose their words with care. In hard moments, sharp words can turn into arguments." },
+    "tianxiang": { "label": "Tian Xiang, the Minister", "text": "Tian Xiang is the Minister star, the trusted adviser. People with it are kind and fair, and they are good at bringing people together. You often shine most when you support someone else's lead." },
+    "tianliang": { "label": "Tian Liang, the Protector", "text": "Tian Liang is the Protector star, like the beam that holds up a roof. People with it often care for others from an early age, and seem wise for their years. They are drawn to philosophy, though they can lean toward worry." },
+    "qisha": { "label": "Qi Sha, the General", "labelNote": "engine gloss 'Seven Killings'; softer label pending owner OK", "text": "Qi Sha is the General star, the one who leads the charge. Its old name, Seven Killings, sounds harsh, but it simply means bold action. People with it act fast and speak plainly, and they do not give up easily. Life with this star often has big ups and downs." },
+    "pojun": { "label": "Po Jun, the Pioneer", "labelNote": "engine gloss 'Army Breaker'; softer label pending owner OK", "text": "Po Jun is the Pioneer star, the one who opens new roads. Its old name means \"army breaker\", because it clears away the old for the new. People with it are brave and inventive, and they hate to feel boxed in. Early life may be harder, with success building later." }
+  },
+  "brightness": {
+    "_map": "bright = temple, prosperous; middle = gaining, favourable, neutral; dim = weak, fallen",
+    "bright": "Your {star} star is bright in this palace, which means it sits where it works best. Its gifts come through clearly in your life.",
+    "middle": "Your {star} star has medium brightness in this palace. Its gifts show up, but other stars nearby shape them a lot.",
+    "dim": "Your {star} star is dim in this palace, which means it works with less light. Its gifts are still there, but they may take more effort to show."
+  },
+  "transformation": {
+    "Lu (Prosperity)": { "label": "Lu (Prosperity)", "text": "Lu means prosperity, the easy flow of good things. The star it touches brings ease and good flow to its palace." },
+    "Quan (Power)": { "label": "Quan (Power)", "text": "Quan means power, the strength to take charge. The star it touches gains strength and control in its palace." },
+    "Ke (Fame)": { "label": "Ke (Fame)", "text": "Ke means fame, or a good name among other people. The star it touches brings recognition and respect." },
+    "Ji (Obstacle)": { "label": "Ji (Attention)", "labelNote": "engine name 'Ji (Obstacle)'; softer label pending owner OK", "text": "Ji is often called the obstacle, but it is better read as a signal. It marks the palace that needs the most care and attention in your life." }
+  }
+}
