@@ -1,0 +1,110 @@
+{
+  "_about": "BaZi texts, DRAFT v1 2026-11-24, awaiting owner approval. Keys match engines/src/bazi.ts (stem keys, Element names, Branch animals, TEN_GODS, stars, relations, strength.verdict). Meanings in our own words; nothing is quoted. {balancing} and {a}/{b} are filled by the pipeline. Na Yin (30 'sound' elements) is NOT included: the owner decides if the report shows it.",
+  "_sources": {
+    "dayMaster": "Di Tian Sui (attributed to Liu Bowen), section on the ten heavenly stems, Chinese text checked on Wikisource (zh.wikisource.org/wiki/滴天髓). Traits checked against Peter Yap, 'BaZi and the role of the Heavenly Stems', Skillon.com, 9 Sep 2025. Images also match Master Sean Chan's day master pages.",
+    "element": "Element virtues and seasons: Wikipedia 'Wuxing (Chinese philosophy)' correlation table (Wood benevolence/spring, Fire propriety/summer, Earth fidelity/late summer, Metal righteousness/autumn, Water wisdom/winter). 'Missing is not a flaw' and 'balance is not equal amounts': Master Sean Chan BaZi glossary and Peter Yap (Skillon) heavenly stems article. No health claims used.",
+    "strength": "Season and roots decide strength: Master Sean Chan BaZi glossary (in season, hidden roots). Favourable elements depend on day master strength: Peter Yap, 'A Deeper Understanding of the Ten Gods', Skillon.com, 11 Aug 2025.",
+    "tenGod": "Master Sean Chan, 'The Ten Gods in BaZi: How Profiling Works' and Peter Yap, 'A Deeper Understanding of the Ten Gods' (Skillon.com). Core theme of every god agrees in both. Spouse meanings (rightful wife, stable husband) left out on purpose: they depend on gender.",
+    "animal": "China Highlights zodiac guide (now discoverchinesezodiac.com) and Travel China Guide zodiac page. Only traits found in both are used. Year starts at Start of Spring: engines/src/bazi.ts rule, standard BaZi.",
+    "star": "Master Sean Chan, BaZi glossary and auxiliary stars; Wikibooks 'Ba Zi/Symbolic Stars'. The sexual wording for Peach Blossom on Wikibooks is softened to charm.",
+    "relation": "Six Clashes and Six Harmonies: Master Sean Chan BaZi glossary; Wikibooks 'Ba Zi'."
+  },
+  "_owner_questions": [
+    "Seven Killings is the standard English name. Keep it with the gentle explanation below, or print a softer label such as 'Seven Killings (the Challenger)'?",
+    "Show Na Yin (e.g. 'Gold in the Sea') for the year pillar? Engine has it; no texts yet.",
+    "Element 'plenty' text is planned for an element with 3 or more of the 8 signs (3 of 6 without birth time). OK?"
+  ],
+  "position": {
+    "fourPillars": "BaZi is Chinese for \"eight characters\", the eight signs of your birth. Your birth year, month, day and hour each give you two signs. Each pair is called a pillar, and the four pillars together make your chart.",
+    "noHour": "Without a birth time we cannot work out your hour pillar. Your chart has three pillars, so six signs instead of eight.",
+    "dayMaster": "Your day master is the top sign of your day pillar. BaZi treats it as your core self, and reads the rest of the chart around it.",
+    "elements": "BaZi uses five elements: Wood, Fire, Earth, Metal and Water. Each of your signs belongs to one of them. The count shows which elements are loud in your chart and which are quiet.",
+    "strength": "BaZi asks how much support your day master gets in your chart. It looks at your birth season and at the signs that share or feed your element.",
+    "tenGods": "The ten gods are not gods in a religious sense. They are names for the way each sign relates to your day master. Each element has a soft yin form and a strong yang form. Five elements in two forms give ten names.",
+    "yearAnimal": "Your year pillar carries one of the twelve animals of the Chinese zodiac. The Chinese year starts at the Start of Spring, around 4 February, not on 1 January.",
+    "stars": "Symbolic stars are special signs that some charts have and others do not. Each one points to a gift or a theme in your life.",
+    "relations": "Some of your signs may clash or pair up with each other. These links show where your chart feels busy and where it feels calm.",
+    "luckPillars": "Luck pillars are ten-year chapters of your life. Each one brings a new pair of signs into your chart. They depend on your gender, so we leave them out if you did not give it.",
+    "annualPillar": "Each year also has its own pillar of two signs. In your five-year window, we show how each year's signs meet the signs in your chart."
+  },
+  "dayMaster": {
+    "Jia": { "name": "Jia, Yang Wood", "image": "A tall tree", "text": "Your day master is Jia, which means Yang Wood. Its image is a tall tree that grows straight up toward the sky. People with this day master are often upright and steady, and others follow their lead. A tree does not bend easily, so changing course under pressure can be hard for you." },
+    "Yi": { "name": "Yi, Yin Wood", "image": "A climbing vine", "text": "Your day master is Yi, which means Yin Wood. Its image is a climbing vine or a flower. An old Chinese text says this wood looks soft but is hard to break. You tend to adapt well, and you find your way around problems instead of through them. Your charm helps you, though you may lean on others more than you need to." },
+    "Bing": { "name": "Bing, Yang Fire", "image": "The sun", "text": "Your day master is Bing, which means Yang Fire. Its image is the sun, which shines on everyone in the same way. An old Chinese text says this fire is so strong it laughs at frost and snow. You tend to be warm and generous, and your good mood lifts the people around you. Like the sun, you may wear yourself out if you never rest." },
+    "Ding": { "name": "Ding, Yin Fire", "image": "A candle flame", "text": "Your day master is Ding, which means Yin Fire. Its image is a candle or a lamp in a dark room. An old Chinese text says this fire is gentle, with a clear light inside. You tend to notice how people feel, and you care for them in quiet ways. Your mood can dip when others do not see the effort you make." },
+    "Wu": { "name": "Wu, Yang Earth", "image": "A mountain", "text": "Your day master is Wu, which means Yang Earth. Its image is a mountain or a large rock. An old Chinese text calls this earth solid and steady, standing firm in the centre. You are often the calm one that others rely on when things get hard. A mountain does not move, so you may hold out against change longer than you should." },
+    "Ji": { "name": "Ji, Yin Earth", "image": "Garden soil", "text": "Your day master is Ji, which means Yin Earth. Its image is soft garden soil where things can grow. An old Chinese text says this earth is low and moist, and keeps things safe. You tend to be caring and practical, and you help both people and ideas grow. You may also worry too much and get lost in small details." },
+    "Geng": { "name": "Geng, Yang Metal", "image": "A strong blade", "text": "Your day master is Geng, which means Yang Metal. Its image is raw iron or a strong blade. An old Chinese text calls it the hardest and toughest of the ten day masters. You tend to be brave and direct, and you stand up for what is fair. Your words can sometimes cut deeper than you mean them to." },
+    "Xin": { "name": "Xin, Yin Metal", "image": "A jewel", "text": "Your day master is Xin, which means Yin Metal. Its image is a jewel or a piece of fine silver. An old Chinese text says this metal is soft, with a warm and clear shine. You tend to have good taste, and you notice small details that others miss. You can be hard on yourself and on others when things fall short." },
+    "Ren": { "name": "Ren, Yang Water", "image": "The ocean", "text": "Your day master is Ren, which means Yang Water. Its image is the ocean or a wide river. An old Chinese text says this water is vast and keeps flowing without getting stuck. You tend to think big, and you adapt fast when plans change. Like a flood, your energy can overwhelm others when it has no clear path." },
+    "Gui": { "name": "Gui, Yin Water", "image": "Rain and mist", "text": "Your day master is Gui, which means Yin Water. Its image is the rain or the mist of early morning. An old Chinese text calls it the softest water, yet it reaches the sky. You tend to be clever and kind, and you often sense things before others say them. You may keep too much to yourself, and fast changes can unsettle you." }
+  },
+  "element": {
+    "Wood": {
+      "stands": "Wood stands for growth and for kindness to others. It belongs to spring, the season when plants start to grow.",
+      "plenty": "Your chart holds a lot of Wood among its signs. Growth and kindness are strong themes in your life.",
+      "missing": "Your chart has no Wood among its signs. In BaZi, a missing element is not seen as a flaw. Wood can still reach you through other people and through certain years."
+    },
+    "Fire": {
+      "stands": "Fire stands for warmth and for good manners toward others. It belongs to summer, when the days are long and bright.",
+      "plenty": "Your chart holds a lot of Fire among its signs. Warmth and respect for others are strong themes in your life.",
+      "missing": "Your chart has no Fire among its signs. In BaZi, a missing element is not seen as a flaw. Fire can still reach you through other people and through certain years."
+    },
+    "Earth": {
+      "stands": "Earth stands for trust and keeping your word. It belongs to late summer, when crops ripen in the fields.",
+      "plenty": "Your chart holds a lot of Earth among its signs. Trust and keeping your word are strong themes in your life.",
+      "missing": "Your chart has no Earth among its signs. In BaZi, a missing element is not seen as a flaw. Earth can still reach you through other people and through certain years."
+    },
+    "Metal": {
+      "stands": "Metal stands for fairness and doing what is right. It belongs to autumn, the season of the harvest.",
+      "plenty": "Your chart holds a lot of Metal among its signs. Fairness and doing what is right are strong themes in your life.",
+      "missing": "Your chart has no Metal among its signs. In BaZi, a missing element is not seen as a flaw. Metal can still reach you through other people and through certain years."
+    },
+    "Water": {
+      "stands": "Water stands for wisdom and a deep mind. It belongs to winter, when nature rests and goes quiet.",
+      "plenty": "Your chart holds a lot of Water among its signs. Wisdom and deep thinking are strong themes in your life.",
+      "missing": "Your chart has no Water among its signs. In BaZi, a missing element is not seen as a flaw. Water can still reach you through other people and through certain years."
+    }
+  },
+  "strength": {
+    "strong": "Your day master is strong, which means it has plenty of backing. Your birth season and your chart give your element a lot of support. BaZi says a strong day master feels best when its energy has somewhere to go. The elements that balance your chart are {balancing}.",
+    "balanced": "Your day master is balanced, which is a calm middle ground. Your element gets some support in your chart, but not too much. This is a steady starting point, and no single element is badly needed.",
+    "weak": "Your day master is on the softer side. Your element gets less support from your birth season and your chart. In BaZi, a softer day master is not bad news at all. It simply means that support helps you shine. The elements that balance your chart are {balancing}."
+  },
+  "animal": {
+    "Rat": "You were born in a year of the Rat. The Rat is known for a quick mind that finds a way in almost any situation. People born then are said to adapt fast and make the most of what they have.",
+    "Ox": "You were born in a year of the Ox. The Ox is known for hard work and patience. People born then are said to be dependable, and they finish what they start.",
+    "Tiger": "You were born in a year of the Tiger. The Tiger is known for its courage and its upright nature. People born then are said to be confident, and they act on what they believe.",
+    "Rabbit": "You were born in a year of the Rabbit. The Rabbit is known for its gentle and quiet nature. People born then are said to be kind and thoughtful toward others.",
+    "Dragon": "You were born in a year of the Dragon. The Dragon is known for its confidence and energy. People born then are said to bring big ideas and real enthusiasm to what they do.",
+    "Snake": "You were born in a year of the Snake. The Snake is known for its calm and its sharp insight. People born then are said to be wise, and they keep a little mystery about them.",
+    "Horse": "You were born in a year of the Horse. The Horse is known for its lively energy. People born then are said to be free in spirit, and they love to keep busy.",
+    "Goat": "You were born in a year of the Goat, also called the Sheep. The Goat is known for its calm and gentle nature. People born then are said to feel deeply for others and to love peace.",
+    "Monkey": "You were born in a year of the Monkey. The Monkey is known for its sharp mind. People born then are said to be lively and witty, and always curious.",
+    "Rooster": "You were born in a year of the Rooster. The Rooster is known for hard work and a keen eye. People born then are said to notice details and to do a job right.",
+    "Dog": "You were born in a year of the Dog. The Dog is known for its loyalty to the people it loves. People born then are said to be honest, with a strong sense of what is fair.",
+    "Pig": "You were born in a year of the Pig. The Pig is known for its good heart. People born then are said to be generous and kind, and most people like them easily."
+  },
+  "tenGod": {
+    "Friend": "A Friend is a sign with your element, in the same form as your day master. It stands for friends and partners who meet you as equals. It also gives you a steady belief in yourself. Too many Friends can turn into rivalry over the same things.",
+    "Rob Wealth": "Rob Wealth shares your element too, but in the opposite form. It stands for drive and courage, and it suits people who build their own business. Too much of it can lead to rash spending or quarrels over money.",
+    "Eating God": "Eating God is an element that your day master creates. It stands for talent and simple joys, such as good food and relaxed fun. Too much of it can make life a little too comfortable.",
+    "Hurting Officer": "Hurting Officer is also an element your day master creates, but in the opposite form. It stands for bold self-expression and new ideas. It can also bring impatience with rules and with people in charge.",
+    "Indirect Wealth": "Indirect Wealth is an element that your day master controls. It stands for quick chances and a taste for adventure. It can also tempt you toward risky bets.",
+    "Direct Wealth": "Direct Wealth is also an element your day master controls, but in the opposite form. It stands for steady income and careful money habits. Too much focus on it can lead to overwork.",
+    "Seven Killings": "Seven Killings is an old name that sounds harsh, but it simply means pressure. It is an element that controls your day master. It stands for courage and the strength to rise when life is hard. Without an outlet, this pressure can turn into conflict.",
+    "Direct Officer": "Direct Officer also controls your day master, but in the opposite form. It stands for duty and a sense of fairness, and it helps a career grow. Too much of it can feel like strict rules and stress.",
+    "Indirect Resource": "Indirect Resource is an element that feeds your day master. It stands for intuition and unusual ways of thinking. It suits spiritual and creative work, but it can also lead to overthinking.",
+    "Direct Resource": "Direct Resource also feeds your day master, but in the opposite form. It stands for care and support, often from a mother figure or a teacher. Too much of it can make you wait for others to act."
+  },
+  "star": {
+    "nobleman": "The Nobleman star stands for the helpers in your life. People with it are said to find support when they need it, often from someone older.",
+    "academic": "The Academic star stands for a love of learning. It is linked to study and writing, and to a quick and refined mind.",
+    "peachBlossom": "The Peach Blossom star stands for charm and social ease. People with it are said to draw others in, both as friends and in love.",
+    "travelingHorse": "The Traveling Horse star stands for movement and change of place. It points to travel and moving home, and sometimes to work in another country."
+  },
+  "relation": {
+    "clash": "Your {a} and {b} pillars clash, which means their animals sit opposite each other. In BaZi a clash brings movement and change to these parts of your chart.",
+    "harmony": "Your {a} and {b} pillars form a harmony, which means their animals make a natural pair. In BaZi this is a place where things work together with ease."
+  }
+}

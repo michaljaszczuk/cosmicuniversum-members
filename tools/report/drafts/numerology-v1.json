@@ -1,5 +1,5 @@
 {
-  "_about": "Numerology texts, DRAFT v1 2026-11-22, awaiting owner approval. Pythagorean system, as in engines/src/numerology.ts. Life path texts are already approved in library.json (lifePath) and are not repeated here. Meanings in our own words; nothing is quoted.",
+  "_about": "Numerology texts, v1 2026-11-22, APPROVED by the owner 2026-11-24. Pythagorean system, as in engines/src/numerology.ts. Life path texts are already approved in library.json (lifePath) and are not repeated here. Meanings in our own words; nothing is quoted.",
   "_sources": {
     "expression, soulUrge, personality": "World Numerology, Hans Decoz (per-number pages) and Numerologist.com (per-number pages). Core theme of every number agrees in both.",
     "birthday": "Day read as it is, 1-31 (owner decision 2026-11-22; both sources do this). World Numerology birthday-number-1..31 and Numerologist.com birthday-number-1..31.",

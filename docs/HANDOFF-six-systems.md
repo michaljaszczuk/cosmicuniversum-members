@@ -6,13 +6,14 @@ The GitHub repo is PUBLIC: no birth data, no owner home address, no secrets in a
 
 ## RESUME HERE (2026-11-22)
 - Cheng Gu texts APPROVED: `tools/report/drafts/chenggu-v1.json` (print `title` + `gentle`, never `literal`).
-- Numerology texts DRAFTED, AWAITING OWNER APPROVAL: `tools/report/drafts/numerology-v1.json`
+- Numerology texts APPROVED by the owner 2026-11-24: `tools/report/drafts/numerology-v1.json`
   (6 position explanations; expression/soulUrge/personality/maturity x 12; birthday 1-31; personalYear 1-9). Sources in its `_sources`.
 - Engine changes this session: personal year always 1-9 (9-year cycle); `birthday` is now `{ day, reduced }` (raw day 1-31, owner choice). 14 engine tests pass
   (`node --test engines/test/engines.test.ts`; running the folder form fails, use the file path).
 - Writing rule for ALL customer text: 8th grade max, 8-16 word sentences, plain words, explain every term, humanizer rules from the first draft
   (no triads, no dashes, no filler), no exclamation points. Check reading grade and scan for three-item lists before sending a batch.
-- Next: owner approves numerology → BaZi texts (10 day masters, 5 elements strong/weak, 12 animals, ten gods), then Vedic (27 nakshatras, 9 grahas, dashas), then Zi Wei (14 main stars, 12 palaces, 4 transformations). Two named sources per text; one batch per system for approval.
+- BaZi texts DRAFTED 2026-11-24, AWAITING OWNER APPROVAL: `tools/report/drafts/bazi-v1.json` (positions, 10 day masters, 5 elements stands/plenty/missing, strength, 12 animals, ten gods, 4 stars, clash/harmony; 3 owner questions in `_owner_questions`).
+- Next: owner approves BaZi → Vedic (27 nakshatras, 9 grahas, dashas), then Zi Wei (14 main stars, 12 palaces, 4 transformations). Two named sources per text; one batch per system for approval.
 
 ## The product
 A paid PDF reading that REPLACES the old birth chart report. One birth input, read through six traditions:
@@ -57,7 +58,7 @@ Western-only report. Deploy only when the new report pipeline below exists and a
 ## Next steps (in order)
 1. Gentle English versions of the 51 Cheng Gu verses: DRAFTED 2026-11-22 in `tools/report/drafts/chenggu-v1.json`
    (Chinese verse verified against a second copy, literal meaning for owner, title + gentle customer text). APPROVED by the owner 2026-11-22.
-2. Numerology texts DRAFTED 2026-11-22 (`tools/report/drafts/numerology-v1.json`), awaiting approval. Engine changed: personal year always 1-9, birthday = day 1-31 (+ reduced). Then: meaning library for BaZi, Zi Wei, Vedic (like `tools/report/library.json`; owner approves every text).
+2. Numerology texts (`tools/report/drafts/numerology-v1.json`) APPROVED 2026-11-24. Engine changed: personal year always 1-9, birthday = day 1-31 (+ reduced). Then: meaning library for BaZi, Zi Wei, Vedic (like `tools/report/library.json`; owner approves every text).
    Merge approved `drafts/runes-v2.json` into `library.json` rune entries.
 3. Report pipeline: facts from `engines` `buildReading` (+ rune library), writer/checker prompts (`tools/report/PROMPT.md`),
    `validate.py` rules for the new facts, entertainment disclaimer, five-year window as themes, notes for missing gender/time.
