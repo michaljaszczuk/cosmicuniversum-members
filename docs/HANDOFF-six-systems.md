@@ -12,7 +12,7 @@ The GitHub repo is PUBLIC: no birth data, no owner home address, no secrets in a
   (`node --test engines/test/engines.test.ts`; running the folder form fails, use the file path).
 - Writing rule for ALL customer text: 8th grade max, 8-16 word sentences, plain words, explain every term, humanizer rules from the first draft
   (no triads, no dashes, no filler), no exclamation points. Check reading grade and scan for three-item lists before sending a batch.
-- BaZi texts DRAFTED 2026-11-24, AWAITING OWNER APPROVAL: `tools/report/drafts/bazi-v1.json` (positions, 10 day masters, 5 elements stands/plenty/missing, strength, 12 animals, ten gods, 4 stars, clash/harmony; 3 owner questions in `_owner_questions`).
+- BaZi texts DRAFTED 2026-11-24, AWAITING OWNER APPROVAL: `tools/report/drafts/bazi-v1.json` (positions, 10 day masters, 5 elements stands/plenty/missing, strength, 12 animals, ten gods, 4 stars, clash/harmony; owner decided 2026-11-24: Seven Killings printed as 'The Challenger', Na Yin skipped, element 'plenty' at 4+ of 8 signs / 3+ of 6 without birth time, stored as `elementPlentyThreshold`).
 - Next: owner approves BaZi → Vedic (27 nakshatras, 9 grahas, dashas), then Zi Wei (14 main stars, 12 palaces, 4 transformations). Two named sources per text; one batch per system for approval.
 
 ## The product

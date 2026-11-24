@@ -1,5 +1,5 @@
 {
-  "_about": "BaZi texts, DRAFT v1 2026-11-24, awaiting owner approval. Keys match engines/src/bazi.ts (stem keys, Element names, Branch animals, TEN_GODS, stars, relations, strength.verdict). Meanings in our own words; nothing is quoted. {balancing} and {a}/{b} are filled by the pipeline. Na Yin (30 'sound' elements) is NOT included: the owner decides if the report shows it.",
+  "_about": "BaZi texts, DRAFT v1 2026-11-24, awaiting owner approval. Keys match engines/src/bazi.ts (stem keys, Element names, Branch animals, TEN_GODS, stars, relations, strength.verdict). Meanings in our own words; nothing is quoted. {balancing} and {a}/{b} are filled by the pipeline. Na Yin is NOT shown (owner decision 2026-11-24).",
   "_sources": {
     "dayMaster": "Di Tian Sui (attributed to Liu Bowen), section on the ten heavenly stems, Chinese text checked on Wikisource (zh.wikisource.org/wiki/滴天髓). Traits checked against Peter Yap, 'BaZi and the role of the Heavenly Stems', Skillon.com, 9 Sep 2025. Images also match Master Sean Chan's day master pages.",
     "element": "Element virtues and seasons: Wikipedia 'Wuxing (Chinese philosophy)' correlation table (Wood benevolence/spring, Fire propriety/summer, Earth fidelity/late summer, Metal righteousness/autumn, Water wisdom/winter). 'Missing is not a flaw' and 'balance is not equal amounts': Master Sean Chan BaZi glossary and Peter Yap (Skillon) heavenly stems article. No health claims used.",
@@ -10,9 +10,9 @@
     "relation": "Six Clashes and Six Harmonies: Master Sean Chan BaZi glossary; Wikibooks 'Ba Zi'."
   },
   "_owner_questions": [
-    "Seven Killings is the standard English name. Keep it with the gentle explanation below, or print a softer label such as 'Seven Killings (the Challenger)'?",
-    "Show Na Yin (e.g. 'Gold in the Sea') for the year pillar? Engine has it; no texts yet.",
-    "Element 'plenty' text is planned for an element with 3 or more of the 8 signs (3 of 6 without birth time). OK?"
+    "DECIDED 2026-11-24: print the softer label 'The Challenger' everywhere (tables too, via tenGodLabel); the text names Seven Killings once.",
+    "DECIDED 2026-11-24: skip Na Yin entirely (its extra element contradicts the stem/branch elements).",
+    "DECIDED 2026-11-24: 'plenty' when an element has 4+ of 8 signs (with birth time) or 3+ of 6 (no birth time). Sample of 3,000 random charts: about 31% and 50% of people get it."
   ],
   "position": {
     "fourPillars": "BaZi is Chinese for \"eight characters\", the eight signs of your birth. Your birth year, month, day and hour each give you two signs. Each pair is called a pillar, and the four pillars together make your chart.",
@@ -28,16 +28,56 @@
     "annualPillar": "Each year also has its own pillar of two signs. In your five-year window, we show how each year's signs meet the signs in your chart."
   },
   "dayMaster": {
-    "Jia": { "name": "Jia, Yang Wood", "image": "A tall tree", "text": "Your day master is Jia, which means Yang Wood. Its image is a tall tree that grows straight up toward the sky. People with this day master are often upright and steady, and others follow their lead. A tree does not bend easily, so changing course under pressure can be hard for you." },
-    "Yi": { "name": "Yi, Yin Wood", "image": "A climbing vine", "text": "Your day master is Yi, which means Yin Wood. Its image is a climbing vine or a flower. An old Chinese text says this wood looks soft but is hard to break. You tend to adapt well, and you find your way around problems instead of through them. Your charm helps you, though you may lean on others more than you need to." },
-    "Bing": { "name": "Bing, Yang Fire", "image": "The sun", "text": "Your day master is Bing, which means Yang Fire. Its image is the sun, which shines on everyone in the same way. An old Chinese text says this fire is so strong it laughs at frost and snow. You tend to be warm and generous, and your good mood lifts the people around you. Like the sun, you may wear yourself out if you never rest." },
-    "Ding": { "name": "Ding, Yin Fire", "image": "A candle flame", "text": "Your day master is Ding, which means Yin Fire. Its image is a candle or a lamp in a dark room. An old Chinese text says this fire is gentle, with a clear light inside. You tend to notice how people feel, and you care for them in quiet ways. Your mood can dip when others do not see the effort you make." },
-    "Wu": { "name": "Wu, Yang Earth", "image": "A mountain", "text": "Your day master is Wu, which means Yang Earth. Its image is a mountain or a large rock. An old Chinese text calls this earth solid and steady, standing firm in the centre. You are often the calm one that others rely on when things get hard. A mountain does not move, so you may hold out against change longer than you should." },
-    "Ji": { "name": "Ji, Yin Earth", "image": "Garden soil", "text": "Your day master is Ji, which means Yin Earth. Its image is soft garden soil where things can grow. An old Chinese text says this earth is low and moist, and keeps things safe. You tend to be caring and practical, and you help both people and ideas grow. You may also worry too much and get lost in small details." },
-    "Geng": { "name": "Geng, Yang Metal", "image": "A strong blade", "text": "Your day master is Geng, which means Yang Metal. Its image is raw iron or a strong blade. An old Chinese text calls it the hardest and toughest of the ten day masters. You tend to be brave and direct, and you stand up for what is fair. Your words can sometimes cut deeper than you mean them to." },
-    "Xin": { "name": "Xin, Yin Metal", "image": "A jewel", "text": "Your day master is Xin, which means Yin Metal. Its image is a jewel or a piece of fine silver. An old Chinese text says this metal is soft, with a warm and clear shine. You tend to have good taste, and you notice small details that others miss. You can be hard on yourself and on others when things fall short." },
-    "Ren": { "name": "Ren, Yang Water", "image": "The ocean", "text": "Your day master is Ren, which means Yang Water. Its image is the ocean or a wide river. An old Chinese text says this water is vast and keeps flowing without getting stuck. You tend to think big, and you adapt fast when plans change. Like a flood, your energy can overwhelm others when it has no clear path." },
-    "Gui": { "name": "Gui, Yin Water", "image": "Rain and mist", "text": "Your day master is Gui, which means Yin Water. Its image is the rain or the mist of early morning. An old Chinese text calls it the softest water, yet it reaches the sky. You tend to be clever and kind, and you often sense things before others say them. You may keep too much to yourself, and fast changes can unsettle you." }
+    "Jia": {
+      "name": "Jia, Yang Wood",
+      "image": "A tall tree",
+      "text": "Your day master is Jia, which means Yang Wood. Its image is a tall tree that grows straight up toward the sky. People with this day master are often upright and steady, and others follow their lead. A tree does not bend easily, so changing course under pressure can be hard for you."
+    },
+    "Yi": {
+      "name": "Yi, Yin Wood",
+      "image": "A climbing vine",
+      "text": "Your day master is Yi, which means Yin Wood. Its image is a climbing vine or a flower. An old Chinese text says this wood looks soft but is hard to break. You tend to adapt well, and you find your way around problems instead of through them. Your charm helps you, though you may lean on others more than you need to."
+    },
+    "Bing": {
+      "name": "Bing, Yang Fire",
+      "image": "The sun",
+      "text": "Your day master is Bing, which means Yang Fire. Its image is the sun, which shines on everyone in the same way. An old Chinese text says this fire is so strong it laughs at frost and snow. You tend to be warm and generous, and your good mood lifts the people around you. Like the sun, you may wear yourself out if you never rest."
+    },
+    "Ding": {
+      "name": "Ding, Yin Fire",
+      "image": "A candle flame",
+      "text": "Your day master is Ding, which means Yin Fire. Its image is a candle or a lamp in a dark room. An old Chinese text says this fire is gentle, with a clear light inside. You tend to notice how people feel, and you care for them in quiet ways. Your mood can dip when others do not see the effort you make."
+    },
+    "Wu": {
+      "name": "Wu, Yang Earth",
+      "image": "A mountain",
+      "text": "Your day master is Wu, which means Yang Earth. Its image is a mountain or a large rock. An old Chinese text calls this earth solid and steady, standing firm in the centre. You are often the calm one that others rely on when things get hard. A mountain does not move, so you may hold out against change longer than you should."
+    },
+    "Ji": {
+      "name": "Ji, Yin Earth",
+      "image": "Garden soil",
+      "text": "Your day master is Ji, which means Yin Earth. Its image is soft garden soil where things can grow. An old Chinese text says this earth is low and moist, and keeps things safe. You tend to be caring and practical, and you help both people and ideas grow. You may also worry too much and get lost in small details."
+    },
+    "Geng": {
+      "name": "Geng, Yang Metal",
+      "image": "A strong blade",
+      "text": "Your day master is Geng, which means Yang Metal. Its image is raw iron or a strong blade. An old Chinese text calls it the hardest and toughest of the ten day masters. You tend to be brave and direct, and you stand up for what is fair. Your words can sometimes cut deeper than you mean them to."
+    },
+    "Xin": {
+      "name": "Xin, Yin Metal",
+      "image": "A jewel",
+      "text": "Your day master is Xin, which means Yin Metal. Its image is a jewel or a piece of fine silver. An old Chinese text says this metal is soft, with a warm and clear shine. You tend to have good taste, and you notice small details that others miss. You can be hard on yourself and on others when things fall short."
+    },
+    "Ren": {
+      "name": "Ren, Yang Water",
+      "image": "The ocean",
+      "text": "Your day master is Ren, which means Yang Water. Its image is the ocean or a wide river. An old Chinese text says this water is vast and keeps flowing without getting stuck. You tend to think big, and you adapt fast when plans change. Like a flood, your energy can overwhelm others when it has no clear path."
+    },
+    "Gui": {
+      "name": "Gui, Yin Water",
+      "image": "Rain and mist",
+      "text": "Your day master is Gui, which means Yin Water. Its image is the rain or the mist of early morning. An old Chinese text calls it the softest water, yet it reaches the sky. You tend to be clever and kind, and you often sense things before others say them. You may keep too much to yourself, and fast changes can unsettle you."
+    }
   },
   "element": {
     "Wood": {
@@ -92,7 +132,7 @@
     "Hurting Officer": "Hurting Officer is also an element your day master creates, but in the opposite form. It stands for bold self-expression and new ideas. It can also bring impatience with rules and with people in charge.",
     "Indirect Wealth": "Indirect Wealth is an element that your day master controls. It stands for quick chances and a taste for adventure. It can also tempt you toward risky bets.",
     "Direct Wealth": "Direct Wealth is also an element your day master controls, but in the opposite form. It stands for steady income and careful money habits. Too much focus on it can lead to overwork.",
-    "Seven Killings": "Seven Killings is an old name that sounds harsh, but it simply means pressure. It is an element that controls your day master. It stands for courage and the strength to rise when life is hard. Without an outlet, this pressure can turn into conflict.",
+    "Seven Killings": "The Challenger is our softer name for Seven Killings, an old name that sounds harsh. It is an element that controls your day master, and it simply means pressure. It stands for courage and the strength to rise when life is hard. Without an outlet, this pressure can turn into conflict.",
     "Direct Officer": "Direct Officer also controls your day master, but in the opposite form. It stands for duty and a sense of fairness, and it helps a career grow. Too much of it can feel like strict rules and stress.",
     "Indirect Resource": "Indirect Resource is an element that feeds your day master. It stands for intuition and unusual ways of thinking. It suits spiritual and creative work, but it can also lead to overthinking.",
     "Direct Resource": "Direct Resource also feeds your day master, but in the opposite form. It stands for care and support, often from a mother figure or a teacher. Too much of it can make you wait for others to act."
@@ -106,5 +146,12 @@
   "relation": {
     "clash": "Your {a} and {b} pillars clash, which means their animals sit opposite each other. In BaZi a clash brings movement and change to these parts of your chart.",
     "harmony": "Your {a} and {b} pillars form a harmony, which means their animals make a natural pair. In BaZi this is a place where things work together with ease."
+  },
+  "tenGodLabel": {
+    "Seven Killings": "The Challenger"
+  },
+  "elementPlentyThreshold": {
+    "withHour": 4,
+    "noHour": 3
   }
 }
