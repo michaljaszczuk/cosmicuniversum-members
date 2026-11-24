@@ -62,7 +62,9 @@ Western-only report. Deploy only when the new report pipeline below exists and a
    (Chinese verse verified against a second copy, literal meaning for owner, title + gentle customer text). APPROVED by the owner 2026-11-22.
 2. Numerology texts (`tools/report/drafts/numerology-v1.json`) APPROVED 2026-11-24. Engine changed: personal year always 1-9, birthday = day 1-31 (+ reduced). Then: meaning library for BaZi, Zi Wei, Vedic (like `tools/report/library.json`; owner approves every text).
    Merge approved `drafts/runes-v2.json` into `library.json` rune entries.
-3. Report pipeline: facts from `engines` `buildReading` (+ rune library), writer/checker prompts (`tools/report/PROMPT.md`),
+3. Report pipeline. OWNER DECISION 2026-11-24: HYBRID. Code prints the approved draft texts word for word (BaZi, Cheng Gu, Numerology, Vedic, Zi Wei, rune). The AI writer + checker stay only for the Western section, a short cross-system summary (themes 2+ systems share) and the five yearly themes; every AI sentence cites sources.
+   DONE 2026-11-24: `tools/report/six_text.py` prints all code parts (numerology, Cheng Gu, rune, BaZi, Vedic, Zi Wei, five-year facts) from the engine reading + approved drafts, with a `src` per block and a say-once pass; refuses unapproved drafts. Tests `tools/report/test_six_text.py` (4 data cases + 40 random births). Linking lines in `drafts/glue-v1.json`: AWAITING OWNER APPROVAL. Still to do: AI prompts for Western + summary + yearly themes, validator rules, worker wiring.
+   Was: facts from `engines` `buildReading` (+ rune library), writer/checker prompts (`tools/report/PROMPT.md`),
    `validate.py` rules for the new facts, entertainment disclaimer, five-year window as themes, notes for missing gender/time.
 4. New PDF layout in `build_report.py` (rune glyph font NotoSansRunic has ᛊᛋᛜᛝ).
 5. Home page: show the paid reading with price (Stripe checks the site shows products, contact, refund policy).

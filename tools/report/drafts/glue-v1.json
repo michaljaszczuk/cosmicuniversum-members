@@ -1,0 +1,40 @@
+{
+  "_about": "Linking lines the code prints between approved texts, DRAFT v1 2026-11-24, awaiting owner approval. Lines with {x} slots are short fact lines on purpose. {x} slots are filled by tools/report/six_text.py from engine facts only. Same writing rules as all customer text.",
+  "disclaimer": "This reading is for entertainment and self-reflection only. It is not a prediction, and it is not advice.",
+  "numerology": {
+    "intro": "Numerology turns your name and birth date into a few key numbers. Each of these numbers has its own meaning for you.",
+    "lifePath": "Your life path number is {n}. It comes from your full birth date and is the most important number you have."
+  },
+  "chenggu": {
+    "intro": "Cheng Gu means \"weighing the bones\", and it is attributed to Yuan Tiangang. This old Chinese method gives your birth a weight in liang and qian, two old units.",
+    "weight": "Your bones weigh {weight}. The old song has a short verse for each weight, and this is yours.",
+    "noTime": "Without a birth time, your weight falls somewhere between {min} and {max}. The hour adds the last part, so we cannot pick one verse for you."
+  },
+  "rune": {
+    "intro": "Your birth rune comes from the runic half-months, a modern rune calendar. It gives each rune about fifteen days of the year.",
+    "yours": "You were born under {rune}, a rune of the Elder Futhark.",
+    "edge": "You were born on the edge of two runes, so {other} may also speak to you."
+  },
+  "bazi": {
+    "pillars": "Your four pillars are {pillars}.",
+    "plentyNote": "An element counts as plenty when it holds at least {n} of your {total} signs."
+  },
+  "vedic": {
+    "moonSign": "Your Vedic Moon sign is {rashi} ({western}).",
+    "lagnaSign": "Your lagna is {rashi} ({western}).",
+    "dashaNow": "Since {start} you have been in your {lord} period, which runs until {end}."
+  },
+  "ziwei": {
+    "lifeStars": "Your Life palace holds {stars}.",
+    "bodyIn": "Your Body palace is your {palace} palace.",
+    "transformation": "In your {palace} palace, {kind} falls on {star}.",
+    "bureau": "Your bureau is {element} {n}, so your first ten-year chapter starts at age {n}."
+  },
+  "window": {
+    "intro": "This part looks at five years around {anchor}: two before, the year itself and two after. Each year shows its theme in each system.",
+    "personalYear": "Numerology: personal year {n}.",
+    "bazi": "BaZi: the year of the {element} {animal} ({pillar}).",
+    "vedic": "Vedic: {maha} period, {antar} sub-period.",
+    "ziwei": "Zi Wei: this year lights up your {palace} palace, so its theme comes to the front."
+  }
+}
