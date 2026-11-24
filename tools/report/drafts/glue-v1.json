@@ -21,7 +21,7 @@
   },
   "vedic": {
     "moonSign": "Your Vedic Moon sign is {rashi} ({western}).",
-    "lagnaSign": "Your lagna is {rashi} ({western}).",
+    "lagnaSign": "So your lagna, your Rising sign, is {rashi} ({western}).",
     "dashaNow": "Since {start} you have been in your {lord} period, which runs until {end}."
   },
   "ziwei": {

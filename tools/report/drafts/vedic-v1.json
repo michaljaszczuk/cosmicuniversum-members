@@ -7,6 +7,7 @@
     "dignity": "Exaltation, own sign and debilitation: Brihat Parashara Hora Shastra ch. 3 (as coded in engines/src/vedic.ts); Wikipedia 'Exaltation (astrology)'."
   },
   "_owner_questions": [
+    "DECIDED 2026-11-24 (owner): most readers do not know the term Rising sign, so position.lagna and noTime now define it, and lagna is explained before its first use.",
     "DECIDED 2026-11-24: Moon sign and lagna reuse the approved Western sign texts (library.json 'sign'), shown as e.g. 'Mesha (Aries)'.",
     "DECIDED 2026-11-24: pada is not shown."
   ],
@@ -14,8 +15,8 @@
     "sidereal": "Vedic astrology uses the stars as they sit in the sky today. Its signs fall about 24 degrees behind the Western ones. So your Vedic Sun sign is often one sign earlier than your Western one.",
     "moonFirst": "In Vedic astrology, the Moon matters more than the Sun. Your Moon sign and your Moon's nakshatra say the most about you.",
     "nakshatra": "A nakshatra is one of 27 star groups along the Moon's path. The Moon passes through about one of them each day.",
-    "lagna": "Your lagna is the sign that was rising in the east when you were born. It sets your houses, the twelve areas of life in your chart.",
-    "noTime": "Without a birth time we cannot find your lagna or your houses. Your Moon's nakshatra may also be off if the Moon was near its edge.",
+    "lagna": "Your Rising sign is the sign that was rising in the east when you were born. In Vedic astrology, this sign is called your lagna. Your lagna sets your houses, the twelve areas of life in your chart.",
+    "noTime": "Your Rising sign is the sign that was rising in the east when you were born. Without a birth time we cannot find it, or your houses. Your Moon's nakshatra may also be off if the Moon was near its edge.",
     "graha": "Graha is the Sanskrit word for a planet in the sky. Vedic astrology uses nine: the Sun and Moon, five planets, and two shadow points.",
     "dasha": "Dashas are planet periods that divide your life into long chapters. The first one depends on your Moon's nakshatra at birth. A full cycle of nine periods lasts 120 years.",
     "antardasha": "Each period is split into nine smaller ones, called sub-periods. Each one adds its own colour to the main theme."

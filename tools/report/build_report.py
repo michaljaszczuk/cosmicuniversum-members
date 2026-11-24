@@ -404,7 +404,7 @@ def build(facts, content, out):
                                 f"which is {utc_time} UTC")],
             [P("Birth place"), P(f"{escape(inp['place'])} ({inp['lat']:.2f}° N, {inp['lon']:.2f}° E)")],
             [P("Time zone"), P(escape(inp["tz"]))],
-            *([[P("Time check"), P(f"Your Rising sign stays {tc['rising']} from {tc['from']} to {tc['to']}.")]]
+            *([[P("Time check"), P(f"Your Rising sign (the sign rising in the east at your birth) stays {tc['rising']} from {tc['from']} to {tc['to']}.")]]
               if (tc := facts.get("timeCheck")) else []),
             [P("Zodiac"), P("Tropical")],
             [P("House system"), P("Whole Sign (each house is exactly one sign)")],
@@ -423,8 +423,9 @@ def build(facts, content, out):
                              Spacer(1, 2 * mm)])
 
     story += [Paragraph("Your Big Three", S["h1"]),
-              Paragraph("Your Sun, Moon and Rising sign are the core of your chart. Together they answer "
-                        "why you are like this.", S["small"])]
+              Paragraph("Your Sun, Moon and Rising sign are the core of your chart. Your Rising sign is "
+                        "the sign that was rising in the east when you were born. It changes about every "
+                        "two hours, so it needs your birth time. Together these three answer why you are like this.", S["small"])]
     ruler = facts["chartRuler"]
     ruler_block = KeepTogether([
         Spacer(1, 3 * mm),
@@ -695,6 +696,7 @@ def build(facts, content, out):
           ("Chart ruler", "the planet that rules your Rising sign."), ("Cusp", "the starting edge of a house or sign."),
           ("Orb", "how far from exact an aspect can be."),
           ("Retrograde", "a planet that appears to move backwards."),
+          ("Rising sign", "the sign that was rising in the east when you were born. It is also called the Ascendant, or AC."),
           ("Stellium", "three or more planets in one sign or house."),
           ("Whole Sign houses", "each house is exactly one sign.")]
     story.append(grid([[P(f"<b>{escape(a)}</b>"), P(escape(b))] for a, b in gl], [40 * mm, W - 40 * mm], head=False))

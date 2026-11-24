@@ -113,6 +113,12 @@ the Sun, the Moon and the Rising sign:
 - Moon: why.needs, why.drains
 - Rising: why.approach ("How do I meet life?")
 - after the three: why.likes, why.dislikes
+Most readers do not know the term Rising sign. The code defines it
+above your text. In why.approach, the first time you name it, add the
+short explanation in brackets: "your Rising sign (the sign rising in
+the east when you were born)". Do the same the first time it appears
+in any later section. Never write Ascendant or AC without saying it is
+the Rising sign.
 Each answer has 2 to 5 sentences and cites at least 2 sources. EVERY
 sentence in a why answer cites at least one fact: id (the validator
 rejects a why sentence without one). Say what it means in daily life.

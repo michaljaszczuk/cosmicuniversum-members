@@ -222,7 +222,7 @@ def vedic(r, lib, anchor_date):
           P(V["nakshatra"][nk]["text"], f"lib:vedic.nakshatra.{nk}.text", "fact:vedic.moonNakshatra")]
     if v["lagna"]:
         lw = RASHI_WESTERN[v["lagna"]["rashiIndex"]]
-        b += [H(f"Lagna in {v['lagna']['rashi']}"), P(V["position"]["lagna"], "lib:vedic.position.lagna"),
+        b += [H("Your Rising sign"), P(V["position"]["lagna"], "lib:vedic.position.lagna"),
               P(fill(G["lagnaSign"], rashi=v["lagna"]["rashi"], western=lw), "glue:vedic.lagnaSign", "fact:vedic.lagna")]
         b += _sign_labels(lw, M, "")
     b += [H("The nine grahas"), P(V["position"]["graha"], "lib:vedic.position.graha")]

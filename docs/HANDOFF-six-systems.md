@@ -4,7 +4,9 @@ Started 2026-11-18. Branch `feat/six-systems` (based on `feat/chart-tools`). Dev
 `/home/dev/cosmic-dev`. NEVER develop in `/opt/cosmic/repo`: it is the live worker checkout.
 The GitHub repo is PUBLIC: no birth data, no owner home address, no secrets in any file.
 
-## RESUME HERE (2026-11-22)
+## RESUME HERE (updated 2026-11-24, end of session)
+- NEXT ACTION: show the owner the linking lines in `tools/report/drafts/glue-v1.json` for approval (still DRAFT). When approved, put "APPROVED by the owner <date>" in its `_about`, then start the AI part (step 3 below).
+- Owner rule 2026-11-24: most readers do NOT know what a Rising sign is. Always define it ("the sign that was rising in the east when you were born"), repeat the short explanation in brackets a few times, and explain any special term (e.g. lagna) BEFORE its first use. Done: Vedic `position.lagna` + `noTime` (owner-requested edit of an approved file), glue `lagnaSign` = "So your lagna, your Rising sign, is Simha (Leo).", Vedic heading "Your Rising sign", Western Big Three intro + time check line + glossary entry in `build_report.py`, writer rule in `PROMPT.md`.
 - Cheng Gu texts APPROVED: `tools/report/drafts/chenggu-v1.json` (print `title` + `gentle`, never `literal`).
 - Numerology texts APPROVED by the owner 2026-11-24: `tools/report/drafts/numerology-v1.json`
   (6 position explanations; expression/soulUrge/personality/maturity x 12; birthday 1-31; personalYear 1-9). Sources in its `_sources`.
