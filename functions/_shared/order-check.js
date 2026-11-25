@@ -23,6 +23,11 @@ export async function checkOrder(body, { findPlace, now }) {
     return fail("name", "Enter the name to print on your report, up to 60 letters.");
   }
   if (!NAME_OK.test(name)) return fail("name", NAME_TEXT);
+  const birthName = typeof b.birthName === "string" ? b.birthName.trim() : "";
+  if (!birthName || birthName.length > 120 || /[\u0000-\u001f\u007f]/.test(birthName)) {
+    return fail("birthName", "Enter your full name at birth, up to 120 letters.");
+  }
+  if (!NAME_OK.test(birthName)) return fail("birthName", NAME_TEXT);
   const email = typeof b.email === "string" ? b.email.trim() : "";
   if (email.length > 254 || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
     return fail("email", "Enter a working email address. Your report goes there.");
@@ -70,7 +75,7 @@ export async function checkOrder(body, { findPlace, now }) {
   return {
     ok: true,
     order: {
-      email, name,
+      email, name, birthName,
       birth: {
         date: String(b.date).trim(), time: `${String(time.value.h).padStart(2, "0")}:${String(time.value.mi).padStart(2, "0")}`,
         fold, place: [town.name, town.admin1, town.country].filter(Boolean).join(", "),

@@ -6,7 +6,7 @@ import { checkFields, timeMessage, buildPayload, placeProblem, waitlistBody, NO_
 
 const place = { name: 'Kraków', country: 'PL', admin1: 'Lesser Poland', lat: 50.061, lon: 19.937, tz: 'Europe/Warsaw' };
 const good = () => ({
-  name: 'Alex', email: 'alex@example.com', date: '1990-03-14', time: '08:30', noTime: false, fold: null, place,
+  name: 'Alex', birthName: 'Alexandra Maria Nowak', email: 'alex@example.com', date: '1990-03-14', time: '08:30', noTime: false, fold: null, place,
   timeSource: 'record', sure: 15, needsRisk: false, riskAccepted: false, consentPrivacy: true, consentWaiver: true,
 });
 const fields = (f) => checkFields(f).map((e) => e.field);
@@ -22,6 +22,8 @@ test('no birth time stops the order with the needs-a-time text', () => {
 
 test('each missing part is named', () => {
   assert.deepEqual(fields({ ...good(), name: ' ' }), ['name']);
+  assert.deepEqual(fields({ ...good(), birthName: ' ' }), ['birthName']);
+  assert.deepEqual(fields({ ...good(), birthName: '李明' }), ['birthName']);
   assert.deepEqual(fields({ ...good(), email: 'x' }), ['email']);
   assert.deepEqual(fields({ ...good(), date: '1990-02-30' }), ['date']);
   assert.deepEqual(fields({ ...good(), place: null }), ['place']);
@@ -72,7 +74,7 @@ test('no window (far north) blocks the order', () => {
 test('buildPayload sends only what the server reads', () => {
   const p = buildPayload({ ...good(), needsRisk: true, riskAccepted: true }, 'tok');
   assert.deepEqual(p, {
-    name: 'Alex', email: 'alex@example.com', date: '1990-03-14', time: '08:30', fold: null,
+    name: 'Alex', birthName: 'Alexandra Maria Nowak', email: 'alex@example.com', date: '1990-03-14', time: '08:30', fold: null,
     place: { name: 'Kraków', country: 'PL', lat: 50.061, lon: 19.937 },
     timeSource: 'record', sure: 15, riskAccepted: true, consentPrivacy: true, consentWaiver: true, turnstile: 'tok',
     gender: null,

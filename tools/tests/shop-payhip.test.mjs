@@ -119,7 +119,7 @@ const diskFetch = async (u) => {
 const krakow = (await searchPlaces('krakow', { fetch: diskFetch })).find((p) => p.country === 'PL');
 const turnstileOk = async () => new Response(JSON.stringify({ success: true }));
 const form = (over = {}) => ({
-  name: 'Alex', email: 'alex@example.com', date: '1990-03-14', time: '08:30', fold: null,
+  name: 'Alex', birthName: 'Alexandra Maria Nowak', email: 'alex@example.com', date: '1990-03-14', time: '08:30', fold: null,
   place: { name: krakow.name, country: krakow.country, lat: krakow.lat, lon: krakow.lon },
   timeSource: 'record', sure: 15, riskAccepted: false, consentPrivacy: true, consentWaiver: true, turnstile: 'tok', ...over,
 });

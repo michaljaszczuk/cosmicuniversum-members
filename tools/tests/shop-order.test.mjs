@@ -23,7 +23,7 @@ const turnstileOk = async (url) => {
 };
 const turnstileNo = async () => new Response(JSON.stringify({ success: false }));
 const goodBody = () => ({
-  name: 'Alex', email: 'alex@example.com', date: '1990-03-14', time: '08:30', fold: null,
+  name: 'Alex', birthName: 'Alexandra Maria Nowak', email: 'alex@example.com', date: '1990-03-14', time: '08:30', fold: null,
   place: place(krakow), timeSource: 'record', sure: 15, riskAccepted: false,
   consentPrivacy: true, consentWaiver: true, turnstile: 'tok',
 });
@@ -63,6 +63,9 @@ test('accepts names with special letters', async () => {
 
 const bad = [
   ['name', { name: '  ' }],
+  ['birthName', { birthName: '' }],
+  ['birthName', { birthName: 'x'.repeat(121) }],
+  ['birthName', { birthName: 'Al<b>ex' }],
   ['name', { name: 'x'.repeat(61) }],
   ['name', { name: 'Al\u0007ex' }],
   ['name', { name: '李明' }],

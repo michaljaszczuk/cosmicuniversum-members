@@ -154,7 +154,8 @@ def six_steps(order, d, tmp, facts, inp):
     oid = order["id"]
     step, t0 = "engines", time.monotonic()
     try:
-        eng = {**inp, "gender": order["birth"].get("gender"),
+        # numerology reads the full name at birth; older orders only have the printed name
+        eng = {**inp, "name": order.get("birthName") or inp["name"], "gender": order["birth"].get("gender"),
                "options": {"anchorYear": time.gmtime().tm_year}}
         eng.pop("sure", None)
         (tmp / "engine-input.json").write_text(json.dumps(eng, ensure_ascii=False), encoding="utf-8")

@@ -48,7 +48,7 @@ function fields() {
   const sure = radio('sure');
   const fold = radio('fold');
   return {
-    name: $('name').value, email: $('email').value, date: $('date').value, time: $('time').value,
+    name: $('name').value, birthName: $('birthName').value, email: $('email').value, date: $('date').value, time: $('time').value,
     noTime: $('no-time').checked, fold: state.ambiguous && fold !== null ? +fold : null, place: state.place,
     timeSource: radio('timeSource') ?? '', sure: sure === null ? null : +sure,
     needsRisk: state.needsRisk, riskAccepted: $('risk').checked,
@@ -188,7 +188,7 @@ $('form').addEventListener('submit', (ev) => {
   if (errors.length) return;
   const [y, m, d] = f.date.split('-').map(Number);
   const rows = [
-    ['Name', f.name.trim()], ['Email', f.email.trim()], ['Birth date', formatDate({ y, m, d })],
+    ['Name', f.name.trim()], ['Full name at birth', f.birthName.trim()], ['Email', f.email.trim()], ['Birth date', formatDate({ y, m, d })],
     ['Birth time', f.time + (f.fold === null ? '' : f.fold === 0 ? ' (the first one)' : ' (the second one)')],
     ['Birth town', [f.place.name, f.place.admin1].filter(Boolean).join(', ')], ['Country', f.place.country],
     ['Time zone', f.place.tz],

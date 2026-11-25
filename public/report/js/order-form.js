@@ -26,6 +26,9 @@ export function checkFields(f) {
   const name = String(f.name || '').trim();
   if (!name) add('name', 'Enter the name to print on your report.');
   else if (!NAME_OK.test(name)) add('name', NAME_TEXT);
+  const birthName = String(f.birthName || '').trim();
+  if (!birthName) add('birthName', 'Enter your full name at birth, as on your birth certificate.');
+  else if (!NAME_OK.test(birthName)) add('birthName', NAME_TEXT);
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(String(f.email || '').trim())) add('email', 'Enter a working email address. Your report goes there.');
   const d = checkDate(f.date);
   if (!d.ok) add('date', d.error);
@@ -80,7 +83,7 @@ export function waitlistBody(email, list, place, turnstile) {
 /** The JSON body for POST /api/report/order. */
 export function buildPayload(f, turnstile) {
   return {
-    name: String(f.name).trim(), email: String(f.email).trim(), date: f.date, time: f.time, fold: f.fold ?? null,
+    name: String(f.name).trim(), birthName: String(f.birthName).trim(), email: String(f.email).trim(), date: f.date, time: f.time, fold: f.fold ?? null,
     place: { name: f.place.name, country: f.place.country, lat: f.place.lat, lon: f.place.lon },
     timeSource: f.timeSource, sure: f.sure, riskAccepted: !!f.riskAccepted,
     consentPrivacy: f.consentPrivacy === true, consentWaiver: f.consentWaiver === true, turnstile,
