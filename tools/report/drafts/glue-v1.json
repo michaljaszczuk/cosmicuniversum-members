@@ -1,18 +1,18 @@
 {
-  "_about": "Linking lines the code prints between approved texts, DRAFT v1 2026-11-24, awaiting owner approval. Lines with {x} slots are short fact lines on purpose. {x} slots are filled by tools/report/six_text.py from engine facts only. Same writing rules as all customer text.",
+  "_about": "Linking lines the code prints between approved texts, v1 2026-11-24, APPROVED by the owner 2026-11-25 (fixes: Elder Futhark defined, Chinese units of weight, shorter Zi Wei year line; window intro kept as drafted). Lines with {x} slots are short fact lines on purpose. {x} slots are filled by tools/report/six_text.py from engine facts only. Same writing rules as all customer text.",
   "disclaimer": "This reading is for entertainment and self-reflection only. It is not a prediction, and it is not advice.",
   "numerology": {
     "intro": "Numerology turns your name and birth date into a few key numbers. Each of these numbers has its own meaning for you.",
     "lifePath": "Your life path number is {n}. It comes from your full birth date and is the most important number you have."
   },
   "chenggu": {
-    "intro": "Cheng Gu means \"weighing the bones\", and it is attributed to Yuan Tiangang. This old Chinese method gives your birth a weight in liang and qian, two old units.",
+    "intro": "Cheng Gu means \"weighing the bones\", and it is attributed to Yuan Tiangang. This old Chinese method gives your birth a weight in liang and qian, two old Chinese units of weight.",
     "weight": "Your bones weigh {weight}. The old song has a short verse for each weight, and this is yours.",
     "noTime": "Without a birth time, your weight falls somewhere between {min} and {max}. The hour adds the last part, so we cannot pick one verse for you."
   },
   "rune": {
     "intro": "Your birth rune comes from the runic half-months, a modern rune calendar. It gives each rune about fifteen days of the year.",
-    "yours": "You were born under {rune}, a rune of the Elder Futhark.",
+    "yours": "You were born under {rune}, a rune of the Elder Futhark, the oldest rune alphabet.",
     "edge": "You were born on the edge of two runes, so {other} may also speak to you."
   },
   "bazi": {
@@ -35,6 +35,6 @@
     "personalYear": "Numerology: personal year {n}.",
     "bazi": "BaZi: the year of the {element} {animal} ({pillar}).",
     "vedic": "Vedic: {maha} period, {antar} sub-period.",
-    "ziwei": "Zi Wei: this year lights up your {palace} palace, so its theme comes to the front."
+    "ziwei": "Zi Wei: this year lights up your {palace} palace."
   }
 }

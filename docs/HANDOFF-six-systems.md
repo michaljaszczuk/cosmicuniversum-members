@@ -4,8 +4,9 @@ Started 2026-11-18. Branch `feat/six-systems` (based on `feat/chart-tools`). Dev
 `/home/dev/cosmic-dev`. NEVER develop in `/opt/cosmic/repo`: it is the live worker checkout.
 The GitHub repo is PUBLIC: no birth data, no owner home address, no secrets in any file.
 
-## RESUME HERE (updated 2026-11-24, end of session)
-- NEXT ACTION: show the owner the linking lines in `tools/report/drafts/glue-v1.json` for approval (still DRAFT). When approved, put "APPROVED by the owner <date>" in its `_about`, then start the AI part (step 3 below).
+## RESUME HERE (updated 2026-11-25)
+- NEXT ACTION (2026-11-25): glue lines `tools/report/drafts/glue-v1.json` APPROVED by the owner 2026-11-25. Now: the AI part (step 3 below): writer/checker prompts in `PROMPT.md` (Western, cross-system summary, five yearly themes), `validate.py` citation rules, worker wiring.
+- Owner clarification 2026-11-25: the 'no lists of three' rule means rhetorical triads only (e.g. 'clarity, purpose and growth'). Plain structural descriptions like 'two before, the year itself and two after' are fine.
 - Owner rule 2026-11-24: most readers do NOT know what a Rising sign is. Always define it ("the sign that was rising in the east when you were born"), repeat the short explanation in brackets a few times, and explain any special term (e.g. lagna) BEFORE its first use. Done: Vedic `position.lagna` + `noTime` (owner-requested edit of an approved file), glue `lagnaSign` = "So your lagna, your Rising sign, is Simha (Leo).", Vedic heading "Your Rising sign", Western Big Three intro + time check line + glossary entry in `build_report.py`, writer rule in `PROMPT.md`.
 - Cheng Gu texts APPROVED: `tools/report/drafts/chenggu-v1.json` (print `title` + `gentle`, never `literal`).
 - Numerology texts APPROVED by the owner 2026-11-24: `tools/report/drafts/numerology-v1.json`
