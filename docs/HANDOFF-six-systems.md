@@ -4,8 +4,15 @@ Started 2026-11-18. Branch `feat/six-systems` (based on `feat/chart-tools`). Dev
 `/home/dev/cosmic-dev`. NEVER develop in `/opt/cosmic/repo`: it is the live worker checkout.
 The GitHub repo is PUBLIC: no birth data, no owner home address, no secrets in any file.
 
-## RESUME HERE (updated 2026-11-25)
-- NEXT ACTION (2026-11-25, later): owner approves the theme tags `tools/report/drafts/themes-v1.json` (DRAFT; every tag quotes the approved text, test checks the quote). Then mark it APPROVED. After that: a first REAL AI run on a test birth (needs ANTHROPIC_API_KEY; owner reads the summary + yearly themes output, as customer text), then step 4 (PDF `build_report.build_six(facts, bundle, path)`).
+## RESUME HERE (updated 2026-11-25, end of session; last commit see `git log -1`)
+NEXT ACTIONS, in order:
+1. **Trial AI run.** The owner runs it in their own SSH terminal (the key is not visible to Claude's shell; do NOT search root/systemd files for it, auto mode blocks that):
+   `cd /home/dev/cosmic-dev && python3 -m venv /home/dev/trial-venv && /home/dev/trial-venv/bin/pip -q install -r tools/shop/requirements.txt && /home/dev/trial-venv/bin/python tools/shop/trial_run.py /home/dev/trial-run --draft`
+   Then Claude reads `/home/dev/trial-run/trial.txt` (+ `trial-trace.txt` for validator/checker rounds, cost printed at the end), checks it against the writing rules, and shows the owner the summary + yearly themes + Western text in chat for approval. Fix prompts if needed. `--draft` only because the theme tags are not approved yet.
+2. **Owner approval of the theme tags** `tools/report/drafts/themes-v1.json` (DRAFT; list was shown in chat 2026-11-25, owner has not answered yet). When approved: put "APPROVED by the owner <date>" in its `_about`.
+3. **Owner approval of the new form texts** (full name at birth, DRAFT): label "Your full name at birth"; hint "Numerology reads the letters of your name. Write every first, middle and last name from your birth certificate."; error "Enter your full name at birth, as on your birth certificate."; server error "Enter your full name at birth, up to 120 letters."; privacy line "Your full name at birth, for the numerology part."; summary row "Full name at birth". Files: `public/report/index.html`, `js/order-form.js`, `js/order-page.js`, `privacy/index.html`, `functions/_shared/order-check.js`.
+4. Then handoff step 4: new PDF layout `build_report.build_six(facts, bundle, path)` (bundle = {printed, western, six}, written by worker `six_steps`). Then steps 5-6.
+- Tests 2026-11-25: 162 Python (`pytest tools/shop tools/report`, venv: python3 -m venv + pip install -r tools/shop/requirements.txt), 14 engine, all JS pass.
 - DONE 2026-11-25: glue lines APPROVED. AI part built (not yet run against a real model):
   - `PROMPT.md` V4: Prompt 1/2 = Western, trimmed ticket (why.*, love/work, chartRuler, aspect.1-3); Prompt 3/4 = SIX writer/checker (summary + year.<YYYY>).
   - `themes.py`: shared themes (2+ systems) from the 14 tags: Sun sign, life path, rune (library.json) + day master, Moon nakshatra, Zi Wei Life palace stars (themes-v1). 60 random births: mostly 2 to 4 shared; the summary uses the top 3.
