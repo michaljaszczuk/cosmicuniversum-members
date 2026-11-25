@@ -299,3 +299,40 @@ def test_claim_link_stays_when_sender_is_down(tmp_path):
     d.sender = FakeSender(down=True)
     worker.once(d, lock_path=tmp_path / "lock")
     assert not any(c[0] == "ack" for c in q.calls)
+
+
+def test_six_mode_runs_engines_text_and_both_ai_parts(monkeypatch):
+    """report_kind "six": engines -> six_text -> Western AI + six AI. Stops at the PDF (layout not built yet)."""
+    import subprocess
+
+    import themes
+    real = themes.load_tags
+    monkeypatch.setattr(worker.themes, "load_tags", lambda: real(require_approved=False))
+    calls = []
+
+    def node(args):
+        if args[0] == str(worker.ENGINE_CLI):
+            given = json.loads(Path(args[1]).read_text(encoding="utf-8"))
+            assert given["gender"] == "female" and given["options"]["anchorYear"] >= 2026 and "sure" not in given
+            subprocess.run(["node", *args], check=True)
+            calls.append("engines")
+        else:
+            fake_node(args)
+            calls.append("facts")
+
+    def six(src):
+        assert "six:systems" in src["sources"] and len(src["years"]) == 5
+        calls.append("six")
+        return {"sections": []}, [pipeline.Usage("claude-sonnet-5-5", 10, 5)]
+
+    q = FakeQueue()
+    cfg = config.load({**{k: "v" for k in config.REQUIRED}, "REPORT_KIND": "six"})
+    lines = []
+    d = worker.Deps(queue=q, sender=FakeSender(), cfg=cfg, run_node=node, ai=good_ai, log=lines.append, six_ai=six)
+    order = {**ORDER, "birth": {**ORDER["birth"], "gender": "female"}}
+    worker.process(order, d)
+    assert calls == ["facts", "engines", "six"], [c for c in q.calls if c[0] == "status"]
+    assert any("step=ai-western status=ok" in ln for ln in lines) and any("step=ai-six status=ok" in ln for ln in lines)
+    status = [c for c in q.calls if c[0] == "status"]
+    assert status[0][2] == "failed" and "layout is not built yet" in status[0][3]
+    assert "pdf:" in status[0][3]

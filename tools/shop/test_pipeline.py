@@ -141,8 +141,12 @@ def test_load_prompts_from_prompt_md():
     assert p["checker"].startswith("You check a birth chart report")
     assert "humanizer" not in p
     assert "WRITE LIKE A PERSON" in p["writer"] and "JSON and nothing else" in p["writer"]
-    assert "Sections:" in p["ticket"]
+    assert "Sections (six-system reading" in p["ticket"] and "`aspect.3`" in p["ticket"]
+    assert "`balance`" not in p["ticket"].split("Not in this reading")[0]
     assert "```" not in p["writer"]
+    assert p["six_writer"].startswith("You write two short parts of a paid reading")
+    assert p["six_checker"].startswith("You check two parts of a reading")
+    assert "```" not in p["six_writer"] + p["six_checker"]
 
 
 def test_time_limit_stops_the_ai():
@@ -201,3 +205,21 @@ def test_trace_gets_every_round_but_the_error_text_stays_clean():
     assert [t for t, _ in seen if "checker" in t] == [f"round {i}: checker reply" for i in (1, 2, 3)]
     assert any("Your Sun" in text for _, text in seen)
     assert "Your Sun" not in str(e.value)
+
+
+def test_six_ai_uses_prompt_3_and_4_and_its_own_check():
+    six = {"shared": [], "years": [2026], "sources": {"six:systems": {"text": "x", "names": []}}}
+    content = {"sections": [{"id": "summary", "sentences": [{"text": "a", "src": ["six:systems"]}]}]}
+    seen = []
+
+    def check(s, c):
+        seen.append(s)
+        return type("R", (), {"errors": []})()
+
+    client = FakeClient([json.dumps(content), "TOTAL FAIL = 0"])
+    prompts = {**PROMPTS, "six_writer": "SIX WRITER", "six_checker": "SIX CHECKER"}
+    out, usage = pipeline.run_six_ai(six, client, MODELS, check, prompts=prompts)
+    assert out == content and seen == [six]
+    assert [c[1] for c in client.calls] == ["SIX WRITER", "SIX CHECKER"]
+    assert [c[0] for c in client.calls] == ["m-writer", "m-checker"]
+    assert client.shared[0].startswith("SIX\n") and "TICKET" not in client.shared[0]

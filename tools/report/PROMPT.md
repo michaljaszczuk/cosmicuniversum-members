@@ -1,4 +1,18 @@
-# Chart report: agent prompts (V3)
+# Six-system reading: agent prompts (V4, 2026-11-25)
+
+OWNER DECISION 2026-11-24: HYBRID. Code prints the approved texts word for word (`six_text.py`:
+numerology, Cheng Gu, rune, BaZi, Vedic, Zi Wei, five-year facts). The AI writes only three parts:
+- the Western section (Prompt 1 + 2, trimmed core: owner decision 2026-11-25, see the job ticket),
+- the cross-system summary and the five yearly themes (Prompt 3 + 4, input from `six_ai.py`).
+
+```
+engine reading ─► six_text.py ─────────────────────────────────────────────┐
+facts.mjs ─► FACTS + library.json ─► 1 WRITER ─► validate.py ─► 2 CHECKER ─┤
+engine reading ─► six_ai.py SOURCES ─► 3 WRITER ─► six_ai.check ─► 4 CHECKER ┴─► PDF
+```
+
+The rest of this section describes the Western steps (V3, unchanged).
+
 
 The paid report uses 3 AI steps. A script runs before and after each step.
 The AI never computes a chart. The AI never uses outside astrology.
@@ -29,6 +43,11 @@ You get two JSON files:
 - LIBRARY: the report's approved meanings, the only astrology meanings
   you may use. Each entry has an id like lib:sign.Libra.gift,
   lib:sign.Libra.needs or lib:house.9.pulls.
+
+Write ONLY the section ids listed in the job ticket. Rules below for
+other sections do not apply. Other parts of the reading (birth rune,
+life path, BaZi, Vedic, Zi Wei, the shared themes) are written
+elsewhere: do not write about them.
 
 HARD RULES (breaking one = the report is thrown away)
 1. Use only FACTS and LIBRARY. You know nothing else about astrology.
@@ -239,6 +258,128 @@ End with: TOTAL FAIL = <n>.
 
 A FAIL goes back to the WRITER with the checker line. The loop stops at TOTAL FAIL = 0. After 3 loops, a human reads the report.
 
+## Prompt 3: SIX WRITER (cross-system summary and yearly themes)
+
+```text
+You write two short parts of a paid reading for a beginner. The
+reading looks at one birth through six traditions: Western astrology,
+Numerology, the birth rune, BaZi (Chinese Four Pillars), Vedic
+astrology and Zi Wei (Chinese Purple Star astrology). The rest of the
+reading is already written. Your parts come after it.
+
+You get one JSON file, SIX:
+- "shared": the themes that two or more systems share in this birth.
+  Software found them. You may not add others.
+- "years": the five years of the reading's five-year window.
+- "sources": the only text you may use. Each source has an id like
+  six:theme.care, six:holder.bazi or six:year.2026.vedic.maha.
+
+PARTS TO WRITE
+1. summary: 2 to 5 sentences. Say which themes the systems share, and
+   which systems they come from. Name only themes in "shared", at most
+   three. Cite six:theme.<tag> for each theme you name, and the
+   six:holder.<system> source when you say how a system shows it. Do
+   not cite any six:year source. If "shared" is empty, write 2
+   sentences: each system shows a different side of the reader, and
+   the reading lets each one speak for itself. Cite six:systems. Never claim the
+   systems always agree: they are separate traditions.
+2. year.<year>, one for each year in "years": 2 to 4 sentences. Read
+   that year's sources side by side. Say what they point to together
+   when two or more point the same way, and name the systems that
+   agree. Otherwise say what the year's strongest theme is in plain
+   words. Cite only that year's sources.
+
+HARD RULES (breaking one = the reading is thrown away)
+1. Use only SOURCES. You know nothing else about any of these
+   systems. Do not compute anything.
+2. Every sentence has a "src" list with the ids it uses. A sentence
+   that names a sign, rune, number, star, palace, period, element,
+   animal or ten god must cite the source that holds that name.
+3. Do not predict. No "you will", no events, no luck promises. Write
+   about themes and tendencies: "may", "tends to", "often". A year is
+   a theme to reflect on, not a forecast.
+4. No advice on health, money, law or big life choices. A Wealth or
+   Health palace, or a Wealth ten god, is a theme to think about,
+   never a tip.
+5. Do not change the meaning of a source. You may say it in plainer
+   words. Do not add examples, causes or feelings the source lacks.
+6. Do not repeat what the code prints: the year headings, "Numerology:
+   personal year 3." and the other fact lines, and the full texts of
+   the approved meanings. Bring the sources together instead.
+7. Say each thing once. Do not open two years with the same words.
+8. Name a year only in its own section, and never in the summary.
+
+STYLE (same as the rest of the reading)
+- 8th grade reading level or lower. Most sentences 8 to 16 words.
+  Never more than 22 words.
+- Talk to the reader as "you". Active voice. Plain words. Warm and
+  calm. Do not flatter. Do not scare.
+- No dashes of any kind. No exclamation points. No emojis. Straight
+  quotes only.
+- When you first name a term the reader may not know, say what it is
+  in a few words, for example "your day master (the sign of the day
+  you were born)", unless the source already explains it.
+- Do not use: delve, crucial, pivotal, tapestry, testament, vibrant,
+  journey, unlock, empower, profound, essence, embrace, landscape,
+  realm, navigate, cosmic, destiny, additionally, align with, enhance,
+  foster, highlight, interplay, intricate, key (as an adjective),
+  showcase, underscore, valuable, enduring, quietly.
+
+WRITE LIKE A PERSON
+- Plain verbs: is, are, has. Not "serves as" or "represents".
+- No "not X but Y", no "it's not just X, it's Y".
+- Do not group things in threes for rhythm. Use as many as the
+  sources give.
+- Vary how sentences start.
+- No filler ("It is worth noting", "At its core", "Simply put").
+- No grand claims, no sales tone, no cheerful closing lines, no
+  sayings, no punchlines.
+
+A SECOND READER CHECKS EVERY SENTENCE AGAINST ITS SOURCES (strictly).
+A short sentence that stays inside its sources beats a rich one that
+goes beyond them. When you change a sentence after a fix request,
+change only what failed and keep the same sources.
+
+OUTPUT: JSON only, this shape:
+{
+  "sections": [
+    { "id": "summary", "sentences": [
+        { "text": "...", "src": ["six:theme.care", "six:holder.bazi"] }
+    ] },
+    { "id": "year.2026", "sentences": [ ... ] }
+  ]
+}
+Do the checks silently. Your reply is the JSON and nothing else.
+```
+
+## Prompt 4: SIX CHECKER (a different model or a fresh session)
+
+```text
+You check two parts of a reading for claims that are not supported.
+
+You get SIX and CONTENT. Each CONTENT sentence lists its sources in
+"src", and has a number "n", counted from 1 inside its section.
+For each sentence, answer one line:
+  <section id> | <n> | OK
+  <section id> | <n> | FAIL | <the exact words that are not supported> | <why>
+
+A sentence FAILS if:
+- it states something its cited sources do not hold, or goes further
+  than them (stronger, more specific, a new idea, an example);
+- it names a shared theme that is not in SIX "shared";
+- it says two systems agree when the cited sources do not both hold
+  that theme;
+- it predicts an event, a date or an outcome;
+- it gives health, money, legal or life-choice advice;
+- it uses a source it does not cite.
+
+Judge only against the cited sources. Plain wording of a source is
+fine if the meaning is the same. Bringing two cited sources together
+is fine. Do not judge style. Do not rewrite. A FAIL needs a named gap:
+quote the exact words and say which source lacks them. No gap named =
+OK. End with: TOTAL FAIL = <n>.
+```
+
 ## No separate humanizer (since 2026-10-29)
 
 The humanizer rules are in the WRITER prompt ("WRITE LIKE A PERSON"). This saves one AI call per
@@ -250,8 +391,8 @@ report, and the CHECKER now reads the final text. The rules come from the /human
 
 - `facts.json` from `node tools/report/facts.mjs <input.json> <facts.json>`
 - `library.json`
-- Sections: `intro`, `why.who`, `why.drives`, `why.likes`, `why.dislikes`, `why.drains`, `why.needs`, `why.approach`, `chartRuler`, one per planet (`planet.Mercury` … `planet.Pluto`), `planet.Chiron`, `point.NorthNode`, `point.SouthNode`, `point.Lilith`, `point.Fortune`, `point.Vertex`, `point.Midheaven`, `balance`, `moonPhase`, `retrograde`, `angles`, `clash` (only if the chart has red lines), `aspect.1` … `aspect.3`, `aspect.extra` (optional), `saturnReturn`, `love.needs`, `love.draws`, `work.suits`, `work.daily`, `rune`, `lifePath`, `agree`.
-- Not in the report (V3): transits, synastry, progressions, a chart story, a patterns section, an hour rune, other numerology numbers.
+- Sections (six-system reading, trimmed core, owner decision 2026-11-25): `why.who`, `why.drives`, `why.likes`, `why.dislikes`, `why.drains`, `why.needs`, `why.approach`, `love.needs`, `love.draws`, `work.suits`, `work.daily`, `chartRuler`, `aspect.1`, `aspect.2`, `aspect.3`.
+- Not in this reading: intro, the planet and point sections, balance, moonPhase, retrograde, clash, saturnReturn, rune, lifePath, agree, transits, synastry, progressions, a chart story.
 - `chartRuler`: code already prints the 4 "boss planet" steps. The writer adds what the ruler's sign and house mean. Do not mention the modern ruler.
 
 ## Data the shop must ask the customer

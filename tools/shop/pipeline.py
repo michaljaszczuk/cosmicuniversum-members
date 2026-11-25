@@ -74,7 +74,8 @@ def load_prompts(path=PROMPT_MD):
     ticket = re.search(r"^## Job ticket.*?\n(.*?)(?=^## |\Z)", md, re.M | re.S)
     if not ticket:
         raise PipelineError("PROMPT.md: no job ticket")
-    return {"writer": block("Prompt 1"), "checker": block("Prompt 2"), "ticket": ticket.group(1).strip()}
+    return {"writer": block("Prompt 1"), "checker": block("Prompt 2"), "ticket": ticket.group(1).strip(),
+            "six_writer": block("Prompt 3"), "six_checker": block("Prompt 4")}
 
 
 def parse_json_reply(text):
@@ -107,7 +108,7 @@ def _js(obj):
 
 # Problem kinds for the failure reason: rule names only, never report text.
 KINDS = ("source not found", "not in the cited sources", "no src", "must cite the chart", "words (max 22)",
-         "dash", "curly quotes", "banned word", "prediction", "health/money/legal", "missing section",
+         "dash", "exclamation point", "curly quotes", "banned word", "prediction", "health/money/legal", "missing section",
          "reading grade", "meta source", "theme", "Rising is", "birth rune", "life path", "is in")
 
 
@@ -157,16 +158,35 @@ def run_ai(facts, library, client, models, check=validate.check, prompts=None, d
         raise PipelineError(str(e), usage) from None
 
 
-def _run_ai(facts, library, client, models, check, prompts, deadline, clock, usage, trace):
+def run_six_ai(six, client, models, check, prompts=None, deadline=DEADLINE, clock=time.monotonic, trace=None):
+    """Prompt 3 + 4: the cross-system summary and the yearly themes. six = six_ai.sources(reading):
+    approved texts and facts only, no birth data. check(six, content) is six_ai.check."""
+    usage = []
+    prompts = prompts or load_prompts()
+    try:
+        return _run_ai(six, None, client, models, check, prompts, deadline, clock, usage,
+                       trace or (lambda title, text: None),
+                       shown=f"SIX\n{_js(six)}", roles=("six_writer", "six_checker"))
+    except PipelineError as e:
+        raise PipelineError(str(e), usage) from None
+
+
+def _run_ai(facts, library, client, models, check, prompts, deadline, clock, usage, trace,
+            shown=None, roles=("writer", "checker")):
     end = clock() + deadline
-    shown = f"FACTS\n{_js(ai_input.redact(facts))}\n\nLIBRARY\n{_js(library)}"
+    writer, checker = roles
+    if shown is None:
+        shown = f"FACTS\n{_js(ai_input.redact(facts))}\n\nLIBRARY\n{_js(library)}"
+        shared = {writer: f"JOB TICKET\n{prompts['ticket']}\n\n{shown}", checker: shown}
+    else:
+        shared = {writer: shown, checker: shown}
     # The same text in every call of a role, so the API caches it. Only the end of the message changes.
-    shared = {"writer": f"JOB TICKET\n{prompts['ticket']}\n\n{shown}", "checker": shown}
 
     def ask(role, user):
         if clock() >= end:
             raise PipelineError(f"ai: time limit of {deadline // 60} minutes reached")
-        text, u = client.complete(models[role], prompts[role], shared[role], user)
+        # models has "writer" and "checker"; the six roles use the same models
+        text, u = client.complete(models[role.removeprefix("six_")], prompts[role], shared[role], user)
         usage.append(u)
         if u.stop == "max_tokens":
             # Where the JSON starts tells notes-before-the-JSON from a JSON that is too long. No text.
@@ -185,13 +205,13 @@ def _run_ai(facts, library, client, models, check, prompts, deadline, clock, usa
                     "changed section whole, with all its sentences. Leave out every section you did not change.\n"
                     + "\n".join(problems))
         try:
-            reply = parse_json_reply(ask("writer", user))
+            reply = parse_json_reply(ask(writer, user))
             content = reply if content is None else merge_fix(content, reply)
         except PipelineError as e:
             if not str(e).startswith("model reply"):
                 raise
             # A broken JSON reply costs one round; the writer gets the parser message and tries again.
-            trace(f"round {rnd}: writer reply", str(e))
+            trace(f"round {rnd}: {writer} reply", str(e))
             problems = [f"YOUR LAST REPLY COULD NOT BE READ: {e}. Return only the CONTENT JSON, valid JSON, "
                         "with every double quote inside a text escaped as \\\"."]
             continue
@@ -201,7 +221,7 @@ def _run_ai(facts, library, client, models, check, prompts, deadline, clock, usa
             trace(f"round {rnd}: validator errors", "\n".join(errors))
             problems = errors
             continue
-        reply = ask("checker", f"CONTENT\n{_js(numbered(content))}")
+        reply = ask(checker, f"CONTENT\n{_js(numbered(content))}")
         trace(f"round {rnd}: checker reply", reply)
         fails, lines = parse_checker(reply)
         if fails == 0:

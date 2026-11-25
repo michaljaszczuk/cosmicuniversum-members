@@ -25,10 +25,15 @@ for p in (HERE, REPORT):
 import build_report  # noqa: E402
 import config  # noqa: E402
 import pipeline  # noqa: E402
+import six_ai  # noqa: E402
+import six_text  # noqa: E402
+import themes  # noqa: E402
+import validate  # noqa: E402
 from api import Queue, QueueError  # noqa: E402
 from sender import Sender, SenderError  # noqa: E402
 
 FACTS_MJS = REPORT / "facts.mjs"
+ENGINE_CLI = HERE.parent.parent / "engines" / "src" / "cli.ts"
 LIBRARY = REPORT / "library.json"
 PRICES = json.loads((HERE / "prices.json").read_text(encoding="utf-8"))
 LOCK = Path(tempfile.gettempdir()) / "cosmic-report.lock"
@@ -57,6 +62,7 @@ class Deps:
     run_node: Callable  # run_node([script, *args]) raises on a non-zero exit
     ai: Callable  # ai(facts) -> (content, [pipeline.Usage])
     log: Callable  # log(line)
+    six_ai: Callable = None  # six_ai(six_sources) -> (content, [pipeline.Usage]); report_kind "six" only
 
 
 def email_name(name):
@@ -85,6 +91,7 @@ def log_step(d, order_id, step, ok, t0, usage=()):
 
 def reason_of(step, e):
     """Short failure reason with no customer data: our own error texts, else the error type only."""
+    e = getattr(e, "cause", e)
     return f"{step}: {e}" if isinstance(e, SAFE_ERRORS) else f"{step}: {type(e).__name__}"
 
 
@@ -104,15 +111,18 @@ def process(order, d):
             facts = json.loads((tmp / "facts.json").read_text(encoding="utf-8"))
             log_step(d, oid, step, True, t0)
 
-            step, t0 = "ai", time.monotonic()
-            trace = debug_trace(d.cfg.debug_dir, oid)
-            content, usage = d.ai(facts, trace=trace) if trace else d.ai(facts)
-            log_step(d, oid, step, True, t0, usage)
+            if d.cfg.report_kind == "six":
+                pdf = six_steps(order, d, tmp, facts, inp)
+            else:
+                step, t0 = "ai", time.monotonic()
+                trace = debug_trace(d.cfg.debug_dir, oid)
+                content, usage = d.ai(facts, trace=trace) if trace else d.ai(facts)
+                log_step(d, oid, step, True, t0, usage)
 
-            step, t0 = "pdf", time.monotonic()
-            pdf = tmp / "report.pdf"
-            build_report.build(facts, content, str(pdf))
-            log_step(d, oid, step, True, t0)
+                step, t0 = "pdf", time.monotonic()
+                pdf = tmp / "report.pdf"
+                build_report.build(facts, content, str(pdf))
+                log_step(d, oid, step, True, t0)
 
             step, t0 = "upload", time.monotonic()
             url = d.queue.upload(oid, pdf.read_bytes())
@@ -126,8 +136,59 @@ def process(order, d):
         d.queue.status(oid, "delivered")
         log_step(d, oid, step, True, t0)
     except Exception as e:  # every failure ends as FAILED + owner alert, never silent
+        step = getattr(e, "step", step)
         log_step(d, oid, step, False, t0, getattr(e, "usage", ()))
         fail(order, reason_of(step, e), d, customer_mail=step not in ("status",))
+
+
+class StepError(Exception):
+    """An error inside six_steps that knows its own step, so the log and the alert name it."""
+
+    def __init__(self, step, e):
+        super().__init__(str(e))
+        self.step, self.usage, self.cause = step, getattr(e, "usage", ()), e
+
+
+def six_steps(order, d, tmp, facts, inp):
+    """Six-system reading: engines -> six_text (approved texts) -> AI (Western + summary + years) -> PDF."""
+    oid = order["id"]
+    step, t0 = "engines", time.monotonic()
+    try:
+        eng = {**inp, "gender": order["birth"].get("gender"),
+               "options": {"anchorYear": time.gmtime().tm_year}}
+        eng.pop("sure", None)
+        (tmp / "engine-input.json").write_text(json.dumps(eng, ensure_ascii=False), encoding="utf-8")
+        d.run_node([str(ENGINE_CLI), str(tmp / "engine-input.json"), str(tmp / "reading.json")])
+        reading = json.loads((tmp / "reading.json").read_text(encoding="utf-8"))
+        log_step(d, oid, step, True, t0)
+
+        step, t0 = "text", time.monotonic()
+        lib = six_text.load_library()  # refuses texts the owner has not approved
+        printed = six_text.assemble(reading, lib)
+        sources = six_ai.sources(reading, lib, themes.load_tags())
+        log_step(d, oid, step, True, t0)
+
+        step, t0 = "ai", time.monotonic()
+        trace = debug_trace(d.cfg.debug_dir, oid)
+        kw = {"trace": trace} if trace else {}
+        western, u1 = d.ai(facts, **kw)
+        log_step(d, oid, "ai-western", True, t0, u1)
+        t0 = time.monotonic()
+        six, u2 = d.six_ai(sources, **kw)
+        log_step(d, oid, "ai-six", True, t0, u2)
+
+        step, t0 = "pdf", time.monotonic()
+        bundle = {"printed": printed, "western": western, "six": six}
+        (tmp / "reading-content.json").write_text(json.dumps(bundle, ensure_ascii=False), encoding="utf-8")
+        build_six = getattr(build_report, "build_six", None)
+        if build_six is None:  # handoff step 4: the new PDF layout
+            raise pipeline.PipelineError("pdf: the six-system PDF layout is not built yet")
+        pdf = tmp / "report.pdf"
+        build_six(facts, bundle, str(pdf))
+        log_step(d, oid, step, True, t0)
+        return pdf
+    except Exception as e:
+        raise StepError(step, e) from e
 
 
 def debug_trace(debug_dir, order_id):
@@ -315,13 +376,19 @@ def real_deps():
     def run_node(args):
         r = subprocess.run(["node", *args], capture_output=True, text=True, timeout=300)
         if r.returncode != 0:
-            # facts.mjs stderr can hold input values: keep only our own known message
+            # stderr can hold input values: keep only our own known message and the script name
             known = "local time is ambiguous" if "ambiguous" in r.stderr else "local time is missing" \
                 if "missing" in r.stderr else f"node exit {r.returncode}"
-            raise pipeline.PipelineError(f"facts.mjs: {known}")
+            raise pipeline.PipelineError(f"{Path(args[0]).name}: {known}")
+
+    six = cfg.report_kind == "six"
+    western_check = (lambda f, c: validate.check(f, c, validate.SIX_WESTERN)) if six else validate.check
 
     return Deps(queue=Queue(cfg.shop_base_url, cfg.worker_secret, http), sender=Sender(cfg.sender_api_token, http),
-                cfg=cfg, run_node=run_node, ai=lambda facts, trace=None: pipeline.run_ai(facts, library, client, models, trace=trace),
+                cfg=cfg, run_node=run_node,
+                ai=lambda facts, trace=None: pipeline.run_ai(facts, library, client, models, check=western_check,
+                                                             trace=trace),
+                six_ai=lambda src, trace=None: pipeline.run_six_ai(src, client, models, check=six_ai.check, trace=trace),
                 log=lambda line: print(line, flush=True))
 
 

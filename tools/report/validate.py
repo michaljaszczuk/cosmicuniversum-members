@@ -36,6 +36,8 @@ LOVE_WORK = ["love.needs", "love.draws", "work.suits", "work.daily"]
 ANSWERS = WHY + LOVE_WORK
 REQUIRED = ["intro", "chartRuler", *ANSWERS, "rune", "lifePath", "agree", "balance", "moonPhase", "retrograde",
             "aspect.1", "aspect.2", "aspect.3"]
+# The Western part of the six-system reading (owner decision 2026-11-25: trimmed core).
+SIX_WESTERN = [*ANSWERS, "chartRuler", "aspect.1", "aspect.2", "aspect.3"]
 # Words that do not count when two sentences are compared for repeats.
 STOP = set("a an the and or but so to of in on at for with by from is are be you your it its this that as can "
            "may also often when what who how where which do does not no very".split())
@@ -103,12 +105,38 @@ class Result:
     sentences: int
 
 
-def check(facts, content):
-    """All rules on one report. No printing; main() and the shop worker both use this."""
+def style_errors(text):
+    """Style rules for one AI sentence (Western and six-system parts alike)."""
+    errors = []
+    n_words = len(re.findall(r"\S+", text))
+    if n_words > 22:
+        errors.append(f"{n_words} words (max 22)")
+    if re.search(r"[—–]", text):
+        errors.append("em or en dash")
+    if "!" in text:
+        errors.append("exclamation point")
+    if re.search(r"[“”‘’]", text):
+        errors.append("curly quotes")
+    low = text.lower()
+    for b in BANNED:
+        if b in low:
+            errors.append(f"banned word '{b.strip()}'")
+    if m := SOURCE_WORDS.search(text):
+        errors.append(f"banned word '{m.group(0).lower()}'")
+    if FUTURE.search(text):
+        errors.append("prediction ('will')")
+    if HEALTH.search(text):
+        errors.append("health/money/legal word")
+    return errors
+
+
+def check(facts, content, required=None):
+    """All rules on one report. No printing; main() and the shop worker both use this.
+    required: the section ids that must be there (REQUIRED for the old report, SIX_WESTERN for the six-system one)."""
     errors, warns = [], []
     all_text = []
     ids = {s["id"] for s in content["sections"]}
-    for r in REQUIRED:
+    for r in (REQUIRED if required is None else required):
         if r not in ids:
             errors.append(f"missing section {r}")
 
@@ -195,23 +223,7 @@ def check(facts, content):
                 errors.append(f"{where}: Rising is {facts['items']['bigThree.rising']}")
 
             # 3. style rules
-            n_words = len(re.findall(r"\S+", text))
-            if n_words > 22:
-                errors.append(f"{where}: {n_words} words (max 22)")
-            if re.search(r"[—–]", text):
-                errors.append(f"{where}: em or en dash")
-            if re.search(r"[“”‘’]", text):
-                errors.append(f"{where}: curly quotes")
-            low = text.lower()
-            for b in BANNED:
-                if b in low:
-                    errors.append(f"{where}: banned word '{b.strip()}'")
-            if m := SOURCE_WORDS.search(text):
-                errors.append(f"{where}: banned word '{m.group(0).lower()}'")
-            if FUTURE.search(text):
-                errors.append(f"{where}: prediction ('will')")
-            if HEALTH.search(text):
-                errors.append(f"{where}: health/money/legal word")
+            errors += [f"{where}: {e}" for e in style_errors(text)]
 
     # 4. say each thing once in the whole report
     errors += repeats(content)

@@ -1,0 +1,485 @@
+{
+  "_about": "Theme tags for the cross-system summary, DRAFT v1 2026-11-25, awaiting owner approval. Same 14 approved tags as library.json 'theme'. Each tag quotes the words of the APPROVED text it is based on. Code compares the tags of the Sun sign, the life path number, the birth rune (existing, approved 2026-10-27) and these: BaZi day master, Vedic Moon nakshatra, Zi Wei Life palace main stars. A theme counts as shared when 2 or more systems hold it. An empty entry means no tag fits the approved text well.",
+  "dayMaster": {
+    "Jia": {
+      "themes": [
+        "lead",
+        "strength"
+      ],
+      "evidence": {
+        "lead": "others follow their lead",
+        "strength": "upright and steady"
+      }
+    },
+    "Yi": {
+      "themes": [
+        "strength"
+      ],
+      "evidence": {
+        "strength": "looks soft but is hard to break"
+      }
+    },
+    "Bing": {
+      "themes": [
+        "giving",
+        "joy"
+      ],
+      "evidence": {
+        "giving": "warm and generous",
+        "joy": "your good mood lifts the people around you"
+      }
+    },
+    "Ding": {
+      "themes": [
+        "care",
+        "insight"
+      ],
+      "evidence": {
+        "care": "you care for them in quiet ways",
+        "insight": "you tend to notice how people feel"
+      }
+    },
+    "Wu": {
+      "themes": [
+        "strength"
+      ],
+      "evidence": {
+        "strength": "solid and steady, standing firm"
+      }
+    },
+    "Ji": {
+      "themes": [
+        "care",
+        "growth",
+        "protection"
+      ],
+      "evidence": {
+        "care": "caring and practical",
+        "growth": "you help both people and ideas grow",
+        "protection": "keeps things safe"
+      }
+    },
+    "Geng": {
+      "themes": [
+        "strength",
+        "protection"
+      ],
+      "evidence": {
+        "strength": "the hardest and toughest",
+        "protection": "you stand up for what is fair"
+      }
+    },
+    "Xin": {
+      "themes": [],
+      "evidence": {}
+    },
+    "Ren": {
+      "themes": [
+        "freedom",
+        "change"
+      ],
+      "evidence": {
+        "freedom": "keeps flowing without getting stuck",
+        "change": "you adapt fast when plans change"
+      }
+    },
+    "Gui": {
+      "themes": [
+        "insight"
+      ],
+      "evidence": {
+        "insight": "you often sense things before others say them"
+      }
+    }
+  },
+  "nakshatra": {
+    "Ashwini": {
+      "themes": [
+        "giving"
+      ],
+      "evidence": {
+        "giving": "some have a gift for healing"
+      }
+    },
+    "Bharani": {
+      "themes": [
+        "change",
+        "structure"
+      ],
+      "evidence": {
+        "change": "it helps you let go",
+        "structure": "skilful and careful in their work"
+      }
+    },
+    "Krittika": {
+      "themes": [
+        "change",
+        "expression"
+      ],
+      "evidence": {
+        "change": "burn away what is not needed",
+        "expression": "full of creative fire"
+      }
+    },
+    "Rohini": {
+      "themes": [
+        "growth",
+        "expression"
+      ],
+      "evidence": {
+        "growth": "the power to make things grow",
+        "expression": "a love of art and beauty"
+      }
+    },
+    "Mrigashira": {
+      "themes": [
+        "insight"
+      ],
+      "evidence": {
+        "insight": "gentle and perceptive"
+      }
+    },
+    "Ardra": {
+      "themes": [
+        "insight",
+        "strength"
+      ],
+      "evidence": {
+        "insight": "drawn to hidden knowledge",
+        "strength": "keeps searching until it reaches its goal"
+      }
+    },
+    "Punarvasu": {
+      "themes": [
+        "joy",
+        "community"
+      ],
+      "evidence": {
+        "joy": "they like a simple, relaxed life",
+        "community": "you make a good friend"
+      }
+    },
+    "Pushya": {
+      "themes": [
+        "care",
+        "growth"
+      ],
+      "evidence": {
+        "care": "steady and caring",
+        "growth": "they make good teachers"
+      }
+    },
+    "Ashlesha": {
+      "themes": [
+        "insight",
+        "expression"
+      ],
+      "evidence": {
+        "insight": "deep focus and sharp insight",
+        "expression": "a gifted speaker"
+      }
+    },
+    "Magha": {
+      "themes": [
+        "lead"
+      ],
+      "evidence": {
+        "lead": "often rise to lead"
+      }
+    },
+    "Purva Phalguni": {
+      "themes": [
+        "joy",
+        "giving"
+      ],
+      "evidence": {
+        "joy": "you enjoy life to the full",
+        "giving": "generous and loyal"
+      }
+    },
+    "Uttara Phalguni": {
+      "themes": [
+        "partnership",
+        "community"
+      ],
+      "evidence": {
+        "partnership": "wealth through partnership",
+        "community": "they make wonderful friends"
+      }
+    },
+    "Hasta": {
+      "themes": [
+        "structure"
+      ],
+      "evidence": {
+        "structure": "hardworking and resourceful"
+      }
+    },
+    "Chitra": {
+      "themes": [
+        "expression",
+        "freedom"
+      ],
+      "evidence": {
+        "expression": "a gift for art",
+        "freedom": "you love new and unusual things"
+      }
+    },
+    "Swati": {
+      "themes": [
+        "freedom"
+      ],
+      "evidence": {
+        "freedom": "independent"
+      }
+    },
+    "Vishakha": {
+      "themes": [
+        "growth",
+        "strength"
+      ],
+      "evidence": {
+        "growth": "a harvest that grows over time",
+        "strength": "they chase their goals with full focus"
+      }
+    },
+    "Anuradha": {
+      "themes": [
+        "community",
+        "lead",
+        "insight"
+      ],
+      "evidence": {
+        "community": "value family and friends",
+        "lead": "organising projects and leading people",
+        "insight": "a deep spiritual side"
+      }
+    },
+    "Jyeshtha": {
+      "themes": [
+        "lead",
+        "protection",
+        "strength"
+      ],
+      "evidence": {
+        "lead": "strong leaders",
+        "protection": "defend those who cannot defend themselves",
+        "strength": "the power to rise and find courage"
+      }
+    },
+    "Mula": {
+      "themes": [
+        "change"
+      ],
+      "evidence": {
+        "change": "break things apart, all the way down to the root"
+      }
+    },
+    "Purva Ashadha": {
+      "themes": [
+        "expression",
+        "strength"
+      ],
+      "evidence": {
+        "expression": "their words convince others",
+        "strength": "the power to refresh and give strength"
+      }
+    },
+    "Uttara Ashadha": {
+      "themes": [
+        "structure",
+        "giving"
+      ],
+      "evidence": {
+        "structure": "they finish what they start",
+        "giving": "work that lifts others up"
+      }
+    },
+    "Shravana": {
+      "themes": [
+        "growth",
+        "community"
+      ],
+      "evidence": {
+        "growth": "love to learn",
+        "community": "the power to connect people and paths"
+      }
+    },
+    "Dhanishta": {
+      "themes": [
+        "community",
+        "giving"
+      ],
+      "evidence": {
+        "community": "bring people together for good causes",
+        "giving": "generous and upbeat"
+      }
+    },
+    "Shatabhisha": {
+      "themes": [
+        "freedom"
+      ],
+      "evidence": {
+        "freedom": "they do not follow the crowd"
+      }
+    },
+    "Purva Bhadrapada": {
+      "themes": [
+        "insight"
+      ],
+      "evidence": {
+        "insight": "lift a person up on the spiritual path"
+      }
+    },
+    "Uttara Bhadrapada": {
+      "themes": [
+        "care",
+        "growth"
+      ],
+      "evidence": {
+        "care": "they love family life",
+        "growth": "so that things can grow"
+      }
+    },
+    "Revati": {
+      "themes": [
+        "giving",
+        "expression"
+      ],
+      "evidence": {
+        "giving": "they care for those in need",
+        "expression": "gentle and artistic"
+      }
+    }
+  },
+  "mainStar": {
+    "ziwei": {
+      "themes": [
+        "lead",
+        "structure"
+      ],
+      "evidence": {
+        "lead": "a gift for leading",
+        "structure": "building order"
+      }
+    },
+    "tianji": {
+      "themes": [
+        "insight",
+        "growth"
+      ],
+      "evidence": {
+        "insight": "notices what others miss",
+        "growth": "love to learn"
+      }
+    },
+    "taiyang": {
+      "themes": [
+        "giving",
+        "care"
+      ],
+      "evidence": {
+        "giving": "warm and generous",
+        "care": "they care deeply for their family"
+      }
+    },
+    "wuqu": {
+      "themes": [
+        "strength"
+      ],
+      "evidence": {
+        "strength": "decisive and hardworking, and they get things done"
+      }
+    },
+    "tiantong": {
+      "themes": [
+        "joy"
+      ],
+      "evidence": {
+        "joy": "they enjoy simple pleasures"
+      }
+    },
+    "lianzhen": {
+      "themes": [],
+      "evidence": {}
+    },
+    "tianfu": {
+      "themes": [
+        "protection",
+        "structure"
+      ],
+      "evidence": {
+        "protection": "it gathers and protects",
+        "structure": "they value order and stability"
+      }
+    },
+    "taiyin": {
+      "themes": [
+        "care"
+      ],
+      "evidence": {
+        "care": "gentle and caring, and they like to look after others"
+      }
+    },
+    "tanlang": {
+      "themes": [
+        "freedom",
+        "growth"
+      ],
+      "evidence": {
+        "freedom": "new things",
+        "growth": "new things to learn"
+      }
+    },
+    "jumen": {
+      "themes": [
+        "expression"
+      ],
+      "evidence": {
+        "expression": "the star of speech"
+      }
+    },
+    "tianxiang": {
+      "themes": [
+        "partnership",
+        "community"
+      ],
+      "evidence": {
+        "partnership": "kind and fair",
+        "community": "good at bringing people together"
+      }
+    },
+    "tianliang": {
+      "themes": [
+        "care",
+        "protection",
+        "insight"
+      ],
+      "evidence": {
+        "care": "care for others from an early age",
+        "protection": "the beam that holds up a roof",
+        "insight": "wise for their years"
+      }
+    },
+    "qisha": {
+      "themes": [
+        "lead",
+        "strength"
+      ],
+      "evidence": {
+        "lead": "the one who leads the charge",
+        "strength": "they do not give up easily"
+      }
+    },
+    "pojun": {
+      "themes": [
+        "change",
+        "freedom"
+      ],
+      "evidence": {
+        "change": "it clears away the old for the new",
+        "freedom": "they hate to feel boxed in"
+      }
+    }
+  }
+}
