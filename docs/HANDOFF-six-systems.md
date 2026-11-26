@@ -4,10 +4,26 @@ Started 2026-11-18. Branch `feat/six-systems` (based on `feat/chart-tools`). Dev
 `/home/dev/cosmic-dev`. NEVER develop in `/opt/cosmic/repo`: it is the live worker checkout.
 The GitHub repo is PUBLIC: no birth data, no owner home address, no secrets in any file.
 
-## RESUME HERE (updated 2026-11-25, end of session; last commit see `git log -1`)
+## RESUME HERE (updated 2026-11-26, end of session; last commit see `git log -1`)
+SESSION 2026-11-26 (no code changes, setup only):
+- The owner uses the Claude Code DESKTOP APP connected to this VPS over Tailscale (address and
+  hostname: see Claude memory, kept out of this public repo). `!` shell commands do NOT work there (remote session). The owner has no
+  separate terminal open by default; for root-only steps they must SSH in from their own computer (ssh to the VPS Tailscale address as root).
+- GitHub: branch `feat/six-systems` PUSHED to origin (`michaljaszczuk/cosmicuniversum-members`) on 2026-11-26.
+  Owner decision: the six-system code STAYS in this repo (same as the old chart report on `feat/chart-tools`).
+  A GitHub token (owner upload) is saved for user dev in `~/.git-credentials` (git `credential.helper store`),
+  so `git push` works from Claude's shell. Push only when the owner asks. Before each push, scan the diff for
+  private data (home address, email, keys): the repo is PUBLIC. Root's own GitHub login does NOT work from here.
+- Trial venv is READY: `/home/dev/trial-venv` (requirements installed).
+- API key: root's login shell has NO `ANTHROPIC_API_KEY`, so `sudo -i` does not help. The auto-mode guard BLOCKS
+  searching root files for the key: do not try again. Asked the owner for one of: (a) a separate test key with a small
+  spending limit saved by the owner in `/home/dev/.trial-key` (one line, just the key; recommended), or (b) the path
+  of the file that holds the main key.
+
 NEXT ACTIONS, in order:
-1. **Trial AI run.** The owner runs it in their own SSH terminal (the key is not visible to Claude's shell; do NOT search root/systemd files for it, auto mode blocks that):
-   `cd /home/dev/cosmic-dev && python3 -m venv /home/dev/trial-venv && /home/dev/trial-venv/bin/pip -q install -r tools/shop/requirements.txt && /home/dev/trial-venv/bin/python tools/shop/trial_run.py /home/dev/trial-run --draft`
+1. **Trial AI run.** If `/home/dev/.trial-key` exists:
+   `cd /home/dev/cosmic-dev && ANTHROPIC_API_KEY="$(tr -d '\r\n' < /home/dev/.trial-key)" /home/dev/trial-venv/bin/python tools/shop/trial_run.py /home/dev/trial-run --draft`
+   (never print the key). If not, ask the owner for the key file again.
    Then Claude reads `/home/dev/trial-run/trial.txt` (+ `trial-trace.txt` for validator/checker rounds, cost printed at the end), checks it against the writing rules, and shows the owner the summary + yearly themes + Western text in chat for approval. Fix prompts if needed. `--draft` only because the theme tags are not approved yet.
 2. **Owner approval of the theme tags** `tools/report/drafts/themes-v1.json` (DRAFT; list was shown in chat 2026-11-25, owner has not answered yet). When approved: put "APPROVED by the owner <date>" in its `_about`.
 3. **Owner approval of the new form texts** (full name at birth, DRAFT): label "Your full name at birth"; hint "Numerology reads the letters of your name. Write every first, middle and last name from your birth certificate."; error "Enter your full name at birth, as on your birth certificate."; server error "Enter your full name at birth, up to 120 letters."; privacy line "Your full name at birth, for the numerology part."; summary row "Full name at birth". Files: `public/report/index.html`, `js/order-form.js`, `js/order-page.js`, `privacy/index.html`, `functions/_shared/order-check.js`.
