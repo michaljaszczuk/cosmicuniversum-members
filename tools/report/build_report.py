@@ -228,23 +228,34 @@ class Wheel(Flowable):
 
 
 # ---------- page furniture ----------
+PAGE, MARGIN = A4, 18 * mm  # build_six switches these to A5 while it runs
+
+
 def on_page(c, doc):
     c.saveState()
     c.setFillColor(PAPER)
-    c.rect(0, 0, A4[0], A4[1], fill=1, stroke=0)
+    c.rect(0, 0, PAGE[0], PAGE[1], fill=1, stroke=0)
     if doc.page > 1:
         c.setStrokeColor(EDGE)
-        c.line(18 * mm, 14 * mm, A4[0] - 18 * mm, 14 * mm)
+        c.line(MARGIN, 14 * mm, PAGE[0] - MARGIN, 14 * mm)
         c.setFont(BODY if covers(BODY, doc.reader) else SYM, 8)
         c.setFillColor(MUTED)
         what = getattr(doc, "footer", "Birth chart report")
-        c.drawString(18 * mm, 9.5 * mm, f"cosmic_universum · {what} for {doc.reader} · Personal use only")
-        c.drawRightString(A4[0] - 18 * mm, 9.5 * mm, str(doc.page))
+        c.drawString(MARGIN, 9.5 * mm, f"cosmic_universum · {what} for {doc.reader} · Personal use only"
+                     if PAGE == A4 else f"{what} for {doc.reader}")
+        c.drawRightString(PAGE[0] - MARGIN, 9.5 * mm, str(doc.page))
+        if getattr(doc, "contents_link", False) and doc.page > 2:  # tap to go back to the contents page
+            c.setFillColor(GOLD)
+            label = "Contents"
+            x = PAGE[0] - MARGIN - 10 * mm
+            c.drawRightString(x, 9.5 * mm, label)
+            w = c.stringWidth(label, c._fontname, 8)
+            c.linkRect("", "contents", (x - w - 2, 7 * mm, x + 2, 13 * mm), relative=0)
     c.restoreState()
 
 
 def card(flowables, color=EDGE, bg=colors.white, pad=9):
-    t = Table([[flowables]], colWidths=[A4[0] - 36 * mm])
+    t = Table([[flowables]], colWidths=[PAGE[0] - 2 * MARGIN])
     t.setStyle(TableStyle([("BOX", (0, 0), (-1, -1), 0.7, color), ("BACKGROUND", (0, 0), (-1, -1), bg),
                            ("LEFTPADDING", (0, 0), (-1, -1), pad), ("RIGHTPADDING", (0, 0), (-1, -1), pad),
                            ("TOPPADDING", (0, 0), (-1, -1), pad), ("BOTTOMPADDING", (0, 0), (-1, -1), pad)]))
@@ -278,7 +289,7 @@ def key_strip(planet_means, sign, house):
     if house:
         h = LIB["house"][str(house)]
         cols.append((f"WHERE ({ORD(int(house)).upper()} HOUSE)", f"{h['area']}: {h['detail']}"))
-    w = (A4[0] - 36 * mm) / len(cols)
+    w = (PAGE[0] - 2 * MARGIN) / len(cols)
     t = Table([[[P(escape(a), "label"), P(escape(b), "small")] for a, b in cols]], colWidths=[w] * len(cols))
     t.setStyle(TableStyle([("BACKGROUND", (0, 0), (-1, -1), colors.HexColor("#F3EFE6")),
                            ("VALIGN", (0, 0), (-1, -1), "TOP"), ("LINEAFTER", (0, 0), (-2, -1), 0.5, EDGE),
@@ -722,23 +733,65 @@ def build(facts, content, out):
 # Six-system reading (handoff step 4). bundle = {printed, western, six, shared}, written by
 # worker.six_steps: printed = six_text.assemble (approved texts, word for word), western and
 # six = checked AI content, shared = six_ai.shared_table. Tables come from code, never from AI.
+# Owner decisions 2026-12-08: A5 pages with big type (readers 50+, mostly on phones), a clickable
+# contents page + PDF bookmarks + "Contents" link in the footer, website links at the end, a big
+# copyable rune.
 # =====================================================================================
+from reportlab.lib.pagesizes import A5  # noqa: E402
+
 SOFT = colors.HexColor("#F3EFE6")
+SITE = "https://cosmicuniversum.com"
 SIX_TITLE = {"western": "Western astrology", "numerology": "Numerology", "chenggu": "Cheng Gu",
              "rune": "Birth rune", "bazi": "BaZi", "vedic": "Vedic astrology", "ziwei": "Zi Wei Dou Shu"}
 # Zi Wei chart: the fixed place of each earthly branch in the classic 4 x 4 square (Si top left).
 ZIWEI_CELL = {"Si": (0, 0), "Wu": (0, 1), "Wei": (0, 2), "Shen": (0, 3), "Chen": (1, 0), "You": (1, 3),
               "Mao": (2, 0), "Xu": (2, 3), "Yin": (3, 0), "Chou": (3, 1), "Zi": (3, 2), "Hai": (3, 3)}
 YEAR_HEAD = re.compile(r"^(\d{4}): ")
+SIX_SCALE = 16 / 13  # body text 16 pt on an A5 page: about 15 px on a phone screen
+
+
+def six_styles():
+    """The report styles, every size scaled up for the A5 six-system reading."""
+    out = {}
+    for k, st in S.items():
+        out[k] = ParagraphStyle(f"six-{k}", parent=st, fontSize=st.fontSize * SIX_SCALE,
+                                leading=st.leading * SIX_SCALE, spaceBefore=st.spaceBefore * SIX_SCALE,
+                                spaceAfter=st.spaceAfter * SIX_SCALE)
+    return out
+
+
+class Mark(Flowable):
+    """An invisible point that becomes a PDF bookmark and a link target (key)."""
+
+    def __init__(self, key, title, level=0):
+        super().__init__()
+        self.key, self.title, self.level = key, title, level
+        self.width = self.height = 0
+
+    def draw(self):
+        self.canv.bookmarkPage(self.key)
+        self.canv.addOutlineEntry(self.title, self.key, level=self.level)
+
+
+def head(key, title, contents=None, level=0):
+    """A chapter title that is also a bookmark; contents collects (key, title) for the contents page."""
+    if contents is not None and level == 0:
+        contents.append((key, title))
+    return [Mark(key, title, level), Paragraph(escape(title), S["h1"] if level == 0 else S["h2"])]
+
+
+def link(url, text=None):
+    return f'<a href="{url}" color="{GOLD.hexval()}"><u>{escape(text or url.split("//")[-1])}</u></a>'
 
 
 def six_blocks(blocks, W):
     """six_text blocks -> flowables. Labels that follow each other share one two-column table."""
     out, rows = [], []
+    lw = W * 0.3
 
     def flush():
         if rows:
-            out.append(grid(list(rows), [44 * mm, W - 44 * mm], head=False))
+            out.append(grid(list(rows), [lw, W - lw], head=False))
             out.append(Spacer(1, 2 * mm))
             rows.clear()
     for b in blocks:
@@ -750,6 +803,10 @@ def six_blocks(blocks, W):
             out.append(Paragraph(escape(b["text"]), S["h2"]))
         elif b["kind"] == "note":
             out += [card([Paragraph(escape(b["text"]), S["small"])], bg=SOFT, pad=7), Spacer(1, 2 * mm)]
+        elif b["kind"] == "steps":
+            out += [Paragraph(f'<font color="{GOLD.hexval()}"><b>{n}.</b></font> {escape(t)}',
+                              ParagraphStyle("step", parent=S["body"], leftIndent=6 * mm, firstLineIndent=-6 * mm))
+                    for n, t in enumerate(b["items"], 1)]
         else:
             out.append(Paragraph(escape(b["text"]), S["body"]))
     flush()
@@ -765,14 +822,12 @@ def split_after(blocks, src):
 
 
 def bazi_tables(t, W):
-    out = []
     rows = [[H("PILLAR"), H("SIGN"), H("TEN GOD"), H("ANIMAL")]]
     for p in t["pillars"]:
         god = "You (day master)" if p["pillar"] == "day" else p["stemTenGod"] or ""
         rows.append([P(f"<b>{p['pillar'].capitalize()}</b>"), P(escape(p["name"])), P(escape(god)),
                      P(escape(p["animal"]))])
-    out.append(grid(rows, [30 * mm, 40 * mm, 50 * mm, W - 120 * mm]))
-    return out
+    return [grid(rows, [W * 0.2, W * 0.24, W * 0.32, W * 0.24]), Spacer(1, 2 * mm)]
 
 
 def luck_table(t, W):
@@ -789,7 +844,7 @@ def graha_table(t, W):
         retro = " (moving backwards)" if g["retro"] else ""
         rows.append([P(f"<b>{escape(g['graha'])}</b>{retro}"), P(f"{escape(g['rashi'])} ({escape(g['western'])})"),
                      P(escape(g["nakshatra"])), P(str(g["house"] or ""))])
-    return [grid(rows, [42 * mm, 50 * mm, 50 * mm, W - 142 * mm]), Spacer(1, 2 * mm)]
+    return [grid(rows, [W * 0.25, W * 0.3, W * 0.3, W * 0.15]), Spacer(1, 2 * mm)]
 
 
 def dasha_table(t, W, anchor):
@@ -807,26 +862,43 @@ def dasha_table(t, W, anchor):
 
 def ziwei_chart(t, W):
     """The classic square Zi Wei chart: 12 palaces around the edge, in their fixed places."""
-    cell = ParagraphStyle("zw", parent=S["cell"], fontSize=8.5, leading=10.5)
-    name = ParagraphStyle("zwn", parent=S["cellb"], fontSize=9, leading=11, textColor=GOLD)
+    cell = ParagraphStyle("zw", parent=S["cell"], fontSize=9, leading=11)
+    name = ParagraphStyle("zwn", parent=S["cellb"], fontSize=9.5, leading=11.5, textColor=GOLD)
     rows = [["" for _ in range(4)] for _ in range(4)]
     for p in t["palaces"]:
         r, c = ZIWEI_CELL[p["branch"]]
         body = " · Body" if p["isBody"] else ""
-        stars = "<br/>".join(f"<b>{escape(s)}</b>" for s in p["stars"]) or "(no main star)"
+        stars = "<br/>".join(f"<b>{escape(s.split(',')[0])}</b>" for s in p["stars"]) or "(no main star)"
         d = p["decade"]
         rows[r][c] = [Paragraph(f"{escape(p['palace'])}{body}", name), Paragraph(stars, cell),
                       Paragraph(f"ages {d['fromAge']} to {d['toAge']}", ParagraphStyle(
                           "zwa", parent=cell, textColor=MUTED))]
     rows[1][1] = Paragraph("Your Zi Wei chart. Each box is one area of your life.",
                            ParagraphStyle("zwc", parent=S["small"], alignment=TA_CENTER))
-    w = W / 4
-    tb = Table(rows, colWidths=[w] * 4, rowHeights=[30 * mm] * 4)
+    tb = Table(rows, colWidths=[W / 4] * 4, rowHeights=[W / 4 * 1.05] * 4)
     tb.setStyle(TableStyle([("GRID", (0, 0), (-1, -1), 0.5, EDGE), ("VALIGN", (0, 0), (-1, -1), "TOP"),
                             ("BACKGROUND", (0, 0), (-1, -1), colors.white), ("SPAN", (1, 1), (2, 2)),
                             ("VALIGN", (1, 1), (2, 2), "MIDDLE"), ("BACKGROUND", (1, 1), (2, 2), SOFT),
-                            ("TOPPADDING", (0, 0), (-1, -1), 4), ("LEFTPADDING", (0, 0), (-1, -1), 5)]))
-    return [tb, Spacer(1, 3 * mm)]
+                            ("TOPPADDING", (0, 0), (-1, -1), 3), ("LEFTPADDING", (0, 0), (-1, -1), 3),
+                            ("RIGHTPADDING", (0, 0), (-1, -1), 2)]))
+    return [KeepTogether([tb, Paragraph("The star names in each box are shown in full in the text below.",
+                                        S["small"])]), Spacer(1, 3 * mm)]
+
+
+def rune_glyph(t, W):
+    """The birth rune, big and clear, with a copyable line under it (the glyph is real text)."""
+    g = escape(t["glyph"])
+    big = Paragraph(f'<font name="{RUNE_FONT}" size="120">{g}</font>',
+                    ParagraphStyle("glyph", parent=S["body"], alignment=TA_CENTER, leading=140, spaceBefore=10))
+    box = Table([[big], [Paragraph(escape(t["rune"]), ParagraphStyle("gn", parent=S["h2"], alignment=TA_CENTER))]],
+                colWidths=[W * 0.62])
+    box.setStyle(TableStyle([("BOX", (0, 0), (-1, -1), 0.8, GOLD), ("BACKGROUND", (0, 0), (-1, -1), colors.white),
+                             ("ALIGN", (0, 0), (-1, -1), "CENTER"), ("BOTTOMPADDING", (0, -1), (-1, -1), 8)]))
+    outer = Table([[box]], colWidths=[W])
+    outer.setStyle(TableStyle([("ALIGN", (0, 0), (-1, -1), "CENTER")]))
+    copy = Paragraph(f'{escape(t["copy"])} <font name="{RUNE_FONT}" size="22">{g}</font>',
+                     ParagraphStyle("copy", parent=S["small"], alignment=TA_CENTER, leading=28, spaceBefore=4))
+    return [outer, copy, Spacer(1, 3 * mm)]
 
 
 def year_card(r, sid):
@@ -836,7 +908,7 @@ def year_card(r, sid):
     return [card([Paragraph("THE YEAR'S THEME", S["label"]), *paras], bg=SOFT, pad=8), Spacer(1, 3 * mm)]
 
 
-def western_part(r, facts, W):
+def western_part(r, facts, W, contents):
     """The trimmed Western section (owner decision 2026-11-25): Big Three, likes, love and work,
     chart ruler, the three closest aspects. Same pieces as the old report."""
     it = r.it
@@ -848,24 +920,25 @@ def western_part(r, facts, W):
                              *([Paragraph(f"<b>From your chart:</b> {escape(why)}", S["small"])] if why else []),
                              Spacer(1, 2 * mm)])
 
-    wt = Table([[Wheel(facts, 95 * mm)]], colWidths=[W])
+    wt = Table([[Wheel(facts, W * 0.72)]], colWidths=[W])
     wt.setStyle(TableStyle([("ALIGN", (0, 0), (-1, -1), "CENTER")]))
-    story += [Paragraph("Western astrology", S["h1"]),
+    story += [*head("western", "Western astrology", contents),
               Paragraph("Your Sun, Moon and Rising sign are the core of your chart. Your Rising sign is "
                         "the sign that was rising in the east when you were born. It changes about every "
                         "two hours, so it needs your birth time. Together these three answer why you are like this.",
                         S["small"]), Spacer(1, 3 * mm), wt, Spacer(1, 2 * mm),
               Paragraph("Read the wheel anticlockwise from AC, your Rising sign, on the left. "
                         "Small numbers are houses. Blue lines join planets that work well together. "
-                        "Red lines join planets that want different things.", S["small"])]
+                        "Red lines join planets that want different things.", S["small"]),
+              CondPageBreak(60 * mm)]
     ruler = facts["chartRuler"]
-    ruler_block = KeepTogether([
+    ruler_block = [
         Spacer(1, 3 * mm),
         Paragraph(f"{sym(GLYPH[ruler['traditional']], 16)}  Your chart ruler: {ruler['traditional']}", S["h2"]),
         *[Paragraph(escape(t), S["body"]) for t in RULER_STEPS(ruler["risingSign"], ruler["traditional"],
                                                                ruler["sign"], ruler["house"])],
         key_strip(LIB["planet"][ruler["traditional"]]["means"], ruler["sign"], ruler["house"]),
-        Spacer(1, 2 * mm), *r.para("chartRuler")])
+        Spacer(1, 2 * mm), *r.para("chartRuler")]
     stepped = set()
     for body, subtitle, questions in BIG_THREE:
         sign = it["bigThree.rising"] if body == "Rising" else it[f"{body.lower()}.sign"]
@@ -879,12 +952,12 @@ def western_part(r, facts, W):
             story.append(Paragraph(f'<font color="{GOLD.hexval()}"><b>Try this week:</b></font> '
                                    f'{escape(LIB["sign"][sign]["step"])}', S["ask"]))
         if body == "Rising":
-            story.append(ruler_block)
+            story += ruler_block
     if any(sid in r.sec for sid, _ in LIKES_QUESTIONS):
         story += [Spacer(1, 3 * mm), Paragraph("What you like, and what you do not", S["h2"])]
         story += [answer(sid, q) for sid, q in LIKES_QUESTIONS if sid in r.sec]
     house7, house6 = facts["houseSigns"]["7"], facts["houseSigns"]["6"]
-    story += [CondPageBreak(CHAPTER_ROOM), Spacer(1, 4 * mm), Paragraph("Love and work", S["h1"]),
+    story += [PageBreak(), *head("love-work", "Love and work", contents),
               Paragraph("What your own chart says about love and work. It does not need anyone else's chart.",
                         S["small"])]
     love_lead = [Spacer(1, 3 * mm), Paragraph(f"{sym(GLYPH['Venus'], 16)}  Love: what you need", S["h2"]),
@@ -896,7 +969,7 @@ def western_part(r, facts, W):
                  Spacer(1, 1 * mm)]
     story += [answer("work.suits", WORK_QUESTIONS[0][1], (), work_lead),
               answer("work.daily", WORK_QUESTIONS[1][1], (), [key_strip(None, house6, 6), Spacer(1, 1 * mm)])]
-    story += [CondPageBreak(CHAPTER_ROOM), Spacer(1, 4 * mm), Paragraph("Your closest aspects", S["h1"]),
+    story += [PageBreak(), *head("aspects", "Your closest aspects", contents),
               Paragraph("An aspect is an angle between two planets. It shows which parts of you get along "
                         "and which ones clash. The orb is how far from exact it is. Smaller means stronger.",
                         S["small"])]
@@ -909,27 +982,29 @@ def western_part(r, facts, W):
     return story
 
 
+class SixDoc(BaseDocTemplate):
+    def __init__(self, *a, **kw):
+        super().__init__(*a, **kw)
+        self.contents_link = True
+
+
 def build_six(facts, bundle, out):
+    """The six-system reading PDF. Runs with A5 pages and scaled styles, then puts the A4 ones back."""
+    global S, PAGE, MARGIN
+    saved = S, PAGE, MARGIN
+    S, PAGE, MARGIN = six_styles(), A5, 12 * mm
+    try:
+        _build_six(facts, bundle, out)
+    finally:
+        S, PAGE, MARGIN = saved
+
+
+def _build_six(facts, bundle, out):
     printed, western, six = bundle["printed"], Report(facts, bundle["western"]), Report(facts, bundle["six"])
     it, inp = western.it, facts["input"]
-    W = A4[0] - 36 * mm
-    story = []
-
-    # ----- cover -----
-    story += [Spacer(1, 30 * mm),
-              Paragraph("COSMIC_UNIVERSUM · SIX-SYSTEM BIRTH READING", ParagraphStyle(
-                  "k", parent=S["kicker"], alignment=TA_CENTER, fontSize=9 * Z)),
-              Paragraph(f"{name_text(inp['name'], HEAD)}'s birth reading", ParagraphStyle(
-                  "t", parent=S["h1"], alignment=TA_CENTER, fontSize=32 * Z, leading=40 * Z)),
-              Paragraph(f"{escape(it['birthDate'])} · {escape(inp['time'])} · {escape(inp['place'])}",
-                        ParagraphStyle("c", parent=S["body"], alignment=TA_CENTER, textColor=MUTED)),
-              Spacer(1, 10 * mm)]
-    wt = Table([[Wheel(facts, 110 * mm)]], colWidths=[W])
-    wt.setStyle(TableStyle([("ALIGN", (0, 0), (-1, -1), "CENTER")]))
-    story += [wt, Spacer(1, 10 * mm),
-              Paragraph("Western astrology · Numerology · Cheng Gu · BaZi · Vedic astrology · Zi Wei Dou Shu · "
-                        "Birth rune", ParagraphStyle("cs", parent=S["small"], alignment=TA_CENTER)),
-              NextPageTemplate("main"), PageBreak()]
+    W = PAGE[0] - 2 * MARGIN
+    contents = []  # (bookmark key, title), filled as the chapters are made
+    body = []
 
     # ----- start here -----
     rows = [[H("WHAT"), H("VALUE")], [P("Name"), P(name_text(inp["name"], BODY))],
@@ -938,46 +1013,45 @@ def build_six(facts, bundle, out):
     glance = [[P("<b>Western astrology</b>"),
                P(f"Sun in {it['sun.sign']}, Moon in {it['moon.sign']}, Rising sign {it['bigThree.rising']}")]]
     glance += [[P(f"<b>{SIX_TITLE[k]}</b>"), P(escape(v))] for k, v in printed.get("glance", [])]
-    story += [Paragraph("Start here", S["h1"]),
-              card([Paragraph(escape(printed["disclaimer"]), S["body"])], bg=SOFT, pad=8), Spacer(1, 5 * mm),
-              Paragraph("Your birth data", S["h2"]), grid(rows, [38 * mm, W - 38 * mm]), Spacer(1, 5 * mm),
-              Paragraph("Your reading at a glance", S["h2"]), grid(glance, [44 * mm, W - 44 * mm], head=False),
-              PageBreak()]
+    body += [*head("start", "Start here", contents),
+             card([Paragraph(escape(printed["disclaimer"]), S["body"])], bg=SOFT, pad=8), Spacer(1, 5 * mm),
+             Paragraph("Your birth data", S["h2"]), grid(rows, [W * 0.32, W * 0.68]), Spacer(1, 5 * mm),
+             Paragraph("Your reading at a glance", S["h2"]), grid(glance, [W * 0.36, W * 0.64], head=False),
+             PageBreak()]
 
     # ----- where the systems agree (AI summary + code table) -----
-    story += [Paragraph("Where your systems agree", S["h1"]), *six.para("summary"), Spacer(1, 3 * mm)]
+    body += [*head("agree", "Where your systems agree", contents), *six.para("summary"), Spacer(1, 3 * mm)]
     shared = bundle.get("shared") or []
     if shared:
         rows = [[H("SHARED THEME"), H("WHERE IT SHOWS UP")]]
         rows += [[P(f"<b>{escape(t['meaning'][0].upper() + t['meaning'][1:])}</b>"),
                   P("<br/>".join(escape(x) for x in t["by"]))] for t in shared]
-        story.append(grid(rows, [60 * mm, W - 60 * mm]))
-    story.append(PageBreak())
+        body.append(grid(rows, [W * 0.38, W * 0.62]))
+    body.append(PageBreak())
 
     # ----- Western (AI, checked) -----
-    story += western_part(western, facts, W)
+    body += western_part(western, facts, W, contents)
 
     # ----- code-printed systems, word for word -----
+    anchor = f"{printed.get('anchorYear', date.today().year)}-07-01"
     for s in printed["sections"]:
-        story += [PageBreak(), Paragraph(escape(s["title"]), S["h1"])]
+        body += [PageBreak(), *head(s["id"], s["title"], contents)]
         blocks, t = s["blocks"], s.get("table")
         if s["id"] == "rune" and t:
-            story.append(Paragraph(f'<font name="{RUNE_FONT}" size="64">{escape(t["glyph"])}</font>',
-                                   ParagraphStyle("glyph", parent=S["body"], alignment=TA_CENTER, leading=80)))
-            story += six_blocks(blocks, W)
+            body += rune_glyph(t, W) + six_blocks(blocks, W)
         elif s["id"] == "bazi" and t:
             a, rest = split_after(blocks, "glue:bazi.pillars")
-            story += six_blocks(a, W) + bazi_tables(t, W) + six_blocks(rest, W) + luck_table(t, W)
+            body += six_blocks(a, W) + bazi_tables(t, W) + six_blocks(rest, W) + luck_table(t, W)
         elif s["id"] == "vedic" and t:
             a, rest = split_after(blocks, "lib:vedic.position.graha")
             b, rest = split_after(rest, "lib:vedic.position.antardasha")
-            story += six_blocks(a, W) + graha_table(t, W) + six_blocks(b, W)
-            story += dasha_table(t, W, f"{printed.get('anchorYear', date.today().year)}-07-01") + six_blocks(rest, W)
+            body += six_blocks(a, W) + graha_table(t, W) + six_blocks(b, W)
+            body += dasha_table(t, W, anchor) + six_blocks(rest, W)
         elif s["id"] == "ziwei" and t:
             a, rest = split_after(blocks, "lib:ziwei.position.intro")
-            story += six_blocks(a, W) + ziwei_chart(t, W) + six_blocks(rest, W)
+            body += six_blocks(a, W) + ziwei_chart(t, W) + six_blocks(rest, W)
         elif s["id"] == "window":
-            head, years, cur = [], [], None
+            head_b, years, cur = [], [], None
             for b in blocks:
                 m = YEAR_HEAD.match(b["text"]) if b["kind"] == "h" else None
                 if m:
@@ -986,35 +1060,63 @@ def build_six(facts, bundle, out):
                 elif cur:
                     cur[1].append(b)
                 else:
-                    head.append(b)
-            story += six_blocks(head, W)
+                    head_b.append(b)
+            body += six_blocks(head_b, W)
             for y, yb in years:
-                story += [KeepTogether(six_blocks(yb, W) + year_card(six, f"year.{y}"))]
+                body += [Mark(f"year-{y}", y, level=1), KeepTogether(six_blocks(yb, W) + year_card(six, f"year.{y}"))]
         else:
-            story += six_blocks(blocks, W)
+            body += six_blocks(blocks, W)
 
     # ----- end -----
-    story += [PageBreak(), Paragraph("Words you may meet", S["h1"])]
     gl = [("Aspect", "an angle between two planets."), ("Big Three", "your Sun, Moon and Rising signs."),
           ("Chart ruler", "the planet that rules your Rising sign."),
           ("Orb", "how far from exact an aspect can be."),
           ("Rising sign", "the sign that was rising in the east when you were born. It is also called the Ascendant, or AC."),
           ("Whole Sign houses", "each house is exactly one sign.")]
-    story += [grid([[P(f"<b>{escape(a)}</b>"), P(escape(b))] for a, b in gl], [40 * mm, W - 40 * mm], head=False),
-              Spacer(1, 6 * mm), Paragraph("About this reading", S["h2"]),
-              Paragraph(escape(printed["disclaimer"]), S["small"]),
-              Paragraph("It is not medical, legal, money or life advice. Your choices are always your own.", S["small"]),
-              Paragraph(f"Made on {date.today():%d %B %Y}. © cosmic_universum · For personal use only · "
-                        "Not to be resold or shared.", S["small"])]
+    body += [PageBreak(), *head("words", "Words you may meet", contents),
+             grid([[P(f"<b>{escape(a)}</b>"), P(escape(b))] for a, b in gl], [W * 0.32, W * 0.68], head=False),
+             PageBreak(), Paragraph("About this reading", S["h2"]),
+             Paragraph(escape(printed["disclaimer"]), S["small"]),
+             Paragraph("It is not medical, legal, money or life advice. Your choices are always your own.", S["small"]),
+             Spacer(1, 4 * mm), Paragraph("More from cosmic_universum", S["h2"]),
+             Paragraph(f"Our website: {link(SITE)}", S["body"]),
+             Paragraph(f"Give a reading to a friend: {link(SITE + '/report/', 'order a birth reading')}", S["body"]),
+             Spacer(1, 2 * mm),
+             Paragraph(f"Made on {date.today():%d %B %Y}. © cosmic_universum · For personal use only · "
+                       "Not to be resold or shared.", S["small"])]
 
-    doc = BaseDocTemplate(out, pagesize=A4, title=f"{inp['name']}'s birth reading", author="cosmic_universum",
-                          leftMargin=18 * mm, rightMargin=18 * mm, topMargin=18 * mm, bottomMargin=20 * mm)
+    # ----- cover and contents go first; contents is known now -----
+    story = [Spacer(1, 50 * mm),
+             Paragraph("COSMIC_UNIVERSUM · SIX-SYSTEM BIRTH READING", ParagraphStyle(
+                 "k", parent=S["kicker"], alignment=TA_CENTER)),
+             Paragraph(f"{name_text(inp['name'], HEAD)}'s birth reading", ParagraphStyle(
+                 "t", parent=S["h1"], alignment=TA_CENTER, fontSize=S["h1"].fontSize * 1.15,
+                 leading=S["h1"].leading * 1.15)),
+             Paragraph(f"{escape(it['birthDate'])} · {escape(inp['time'])} · {escape(inp['place'])}",
+                       ParagraphStyle("c", parent=S["small"], alignment=TA_CENTER)),
+             Spacer(1, 6 * mm)]
+    # The wheel lives in the Western chapter: on the cover a long name would push it to page 2.
+    story += [Spacer(1, 10 * mm),
+              Paragraph("Western astrology · Numerology · Cheng Gu · BaZi · Vedic astrology · Zi Wei Dou Shu · "
+                        "Birth rune", ParagraphStyle("cs", parent=S["small"], alignment=TA_CENTER)),
+              NextPageTemplate("main"), PageBreak(),
+              Mark("contents", "Contents"), Paragraph("Contents", S["h1"]),
+              Paragraph("Tap a line to go to that part. Tap Contents at the bottom of any page to come back here.",
+                        S["small"]), Spacer(1, 3 * mm)]
+    story += [Paragraph(f'<a href="#{k}" color="{INK.hexval()}">{escape(t)}</a>',
+                        ParagraphStyle("toc", parent=S["body"], fontSize=S["body"].fontSize * 1.05, spaceAfter=7))
+              for k, t in contents]
+    story += [PageBreak(), *body]
+
+    doc = SixDoc(out, pagesize=PAGE, title=f"{inp['name']}'s birth reading", author="cosmic_universum",
+                 leftMargin=MARGIN, rightMargin=MARGIN, topMargin=14 * mm, bottomMargin=18 * mm)
     doc.reader, doc.footer = inp["name"], "Birth reading"
     frame = Frame(doc.leftMargin, doc.bottomMargin, doc.width, doc.height, id="f")
     doc.addPageTemplates([PageTemplate("cover", [frame], onPage=on_page),
                           PageTemplate("main", [frame], onPage=on_page)])
     doc.build(keep_heads(story))
     print("written:", out)
+
 
 
 if __name__ == "__main__":

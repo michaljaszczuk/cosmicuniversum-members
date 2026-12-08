@@ -311,7 +311,7 @@ def six_pdf(facts, **over):
 def test_six_pdf_has_every_part(over):
     facts = testkit.demo_facts()
     text, pages, bundle, years = six_pdf(facts, **over)
-    assert 15 <= pages <= 40, pages
+    assert 40 <= pages <= 100, pages  # A5 pages, big type (owner 2026-12-08)
     for s in ("Start here", "Your reading at a glance", "Where your systems agree", "Western astrology",
               "Love and work", "Your closest aspects", "Numerology", "Cheng Gu, the bone weight", "Your birth rune",
               "BaZi, the Four Pillars", "Vedic astrology", "Zi Wei Dou Shu, the Purple Star", "Your five-year window",

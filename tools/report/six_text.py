@@ -14,7 +14,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 DRAFTS = HERE / "drafts"
 DRAFT_FILES = {
-    "numerology": "numerology-v1.json", "chenggu": "chenggu-v1.json", "runes": "runes-v2.json",
+    "numerology": "numerology-v1.json", "chenggu": "chenggu-v1.json", "runes": "runes-v2.json", "runes3": "runes-v3.json",
     "bazi": "bazi-v1.json", "vedic": "vedic-v1.json", "ziwei": "ziwei-v1.json", "glue": "glue-v1.json",
 }
 PILLARS = ("year", "month", "day", "hour")
@@ -95,7 +95,11 @@ def numerology(r, lib):
 # ---------------------------------------------------------------- Cheng Gu
 def chenggu(r, lib):
     c, G, V = r["chenggu"], lib["glue"]["chenggu"], lib["chenggu"]["verses"]
-    b = [P(G["intro"], "glue:chenggu.intro")]
+    b = []
+    for n, (head, paras) in enumerate(G["about"]):
+        b.append(H(head))
+        b += [P(t, f"glue:chenggu.about[{n}]") for t in paras]
+    b.append(H("Your bone weight"))
     if c["total"]:
         q = str(c["total"]["qian"])
         v = V[q]
@@ -112,21 +116,24 @@ def chenggu(r, lib):
 def rune(r, lib):
     ru, G = r["rune"], lib["glue"]["rune"]
     name = ru["rune"]
-    v2, main = lib["runes"][name], lib["main"]["rune"][name]
+    v2, main, v3 = lib["runes"][name], lib["main"]["rune"][name], lib["runes3"]
     b = [P(G["intro"], "glue:rune.intro"), P(fill(G["yours"], rune=name), "glue:rune.yours", "fact:rune.rune"),
-         LABEL("Name", f"{v2['name']}, {v2['translation']}", f"lib:runes.{name}.name", f"lib:runes.{name}.translation")]
-    for i, p in enumerate(v2["poems"]):
-        b.append(LABEL(p["poem"], p["says"], f"lib:runes.{name}.poems[{i}]"))
-    b += [P(v2["deeper"], f"lib:runes.{name}.deeper"),
-          LABEL("Meaning", main["means"], f"lib:rune.{name}.means"),
-          LABEL("Gift", main["gift"], f"lib:rune.{name}.gift"),
-          LABEL("Watch for", main["shadow"], f"lib:rune.{name}.shadow")]
+         LABEL("Name", f"{v2['name']}, {v2['translation']}", f"lib:runes.{name}.name", f"lib:runes.{name}.translation"),
+         H("What your rune means"), P(v3["meaning"][name], f"lib:runes3.meaning.{name}"),
+         LABEL("Meaning", main["means"], f"lib:rune.{name}.means"),
+         LABEL("Gift", main["gift"], f"lib:rune.{name}.gift"),
+         LABEL("Watch for", main["shadow"], f"lib:rune.{name}.shadow")]
     if v2.get("variants"):
         b.append(NOTE(v2["variants"]["explain"], f"lib:runes.{name}.variants.explain"))
     if ru.get("edge"):
         b.append(NOTE(fill(G["edge"], other=and_list(ru["edge"]["other"])), "glue:rune.edge", "fact:rune.edge"))
+    b += [H(v3["drawing"]["title"]), P(v3["drawing"]["text"], "lib:runes3.drawing"),
+          H(v3["activate"]["title"]), P(v3["activate"]["text"], "lib:runes3.activate"),
+          P(v3["activate"]["stepsIntro"], "lib:runes3.activate.stepsIntro"),
+          {"kind": "steps", "items": v3["activate"]["steps"], "text": " ".join(v3["activate"]["steps"]),
+           "src": ["lib:runes3.activate.steps"]}]
     glyph = v2["glyph"]
-    return section("rune", "Your birth rune", b, table={"glyph": glyph, "rune": name})
+    return section("rune", "Your birth rune", b, table={"glyph": glyph, "rune": name, "copy": v3["copy"]})
 
 
 # ---------------------------------------------------------------- BaZi

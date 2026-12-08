@@ -309,6 +309,8 @@ def test_six_mode_runs_engines_text_and_both_ai_parts(monkeypatch):
     import themes
     real = themes.load_tags
     monkeypatch.setattr(worker.themes, "load_tags", lambda: real(require_approved=False))
+    real_lib = worker.six_text.load_library  # runes-v3 waits for owner approval
+    monkeypatch.setattr(worker.six_text, "load_library", lambda: real_lib(require_approved=False))
     calls = []
 
     def node(args):
