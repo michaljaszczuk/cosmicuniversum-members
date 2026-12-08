@@ -66,7 +66,13 @@ def main(out_dir, draft):
     western, u1 = pipeline.run_ai(facts, json.loads(worker.LIBRARY.read_text(encoding="utf-8")), client, models,
                                   check=lambda f, c: validate.check(f, c, validate.SIX_WESTERN), trace=trace)
     t1 = time.monotonic()
-    six, u2 = pipeline.run_six_ai(sources, client, models, check=lambda s, c: six_ai.check(s, c, lib), trace=trace)
+    (out / "western.json").write_text(json.dumps(western, ensure_ascii=False, indent=1), encoding="utf-8")
+    try:
+        six, u2 = pipeline.run_six_ai(sources, client, models, check=lambda s, c: six_ai.check(s, c, lib),
+                                      trace=trace)
+    finally:  # keep the trace when the six part fails, to see which sentences the validator refused
+        (out / "trial-trace.txt").write_text("\n".join(log), encoding="utf-8")
+        (out / "sources.json").write_text(json.dumps(sources, ensure_ascii=False, indent=1), encoding="utf-8")
     t2 = time.monotonic()
 
     (out / "trial.json").write_text(json.dumps({"printed": printed, "western": western, "six": six,

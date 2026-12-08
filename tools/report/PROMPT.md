@@ -303,6 +303,8 @@ HARD RULES (breaking one = the reading is thrown away)
    never a tip.
 5. Do not change the meaning of a source. You may say it in plainer
    words. Do not add examples, causes or feelings the source lacks.
+   Do not rank themes ("the strongest", "the main", "the most
+   important") unless a source ranks them.
 6. Do not repeat what the code prints: the year headings, "Numerology:
    personal year 3." and the other fact lines, and the full texts of
    the approved meanings. Bring the sources together instead.

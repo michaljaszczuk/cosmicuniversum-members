@@ -51,7 +51,7 @@ def sources(reading, lib=None, tags=None):
             S["six:holder.rune"] = _src(f"Birth rune {what}: {main['rune'][what]['means']}", what)
         elif sys_ == "bazi":
             dm = what.split()[-1]
-            S["six:holder.bazi"] = _src(B["dayMaster"][dm]["text"], "day master", dm)
+            S["six:holder.bazi"] = _src(B["position"]["dayMaster"] + " " + B["dayMaster"][dm]["text"], "day master", dm)
         elif sys_ == "vedic":
             S["six:holder.vedic"] = _src(V["nakshatra"][what]["text"], what, "nakshatra")
         elif sys_ == "ziwei":
@@ -78,7 +78,8 @@ def sources(reading, lib=None, tags=None):
             S[f"{p}.vedic.antar"] = _src(f"Sub-period: {an}. {V['dasha'][an]['text']}", an, "sub-period")
         if y.get("ziwei"):
             pal = y["ziwei"]["annualPalace"]
-            S[f"{p}.ziwei"] = _src(f"This year lights up the {pal} palace. {Z['palace'][pal]}", f"{pal} palace")
+            S[f"{p}.ziwei"] = _src(f"Zi Wei: this year lights up the {pal} palace. {Z['palace'][pal]}",
+                                     f"{pal} palace", "Zi Wei")
     return {"shared": [t["theme"] for t in shared], "years": years, "sources": S}
 
 
@@ -100,6 +101,10 @@ def shared_table(reading, lib=None, tags=None):
 
 # ---------------------------------------------------------------- validator
 NAMES = None
+# Words that frame every year the same way ("Zi Wei lights up the ... palace", "both Numerology and Vedic
+# astrology"): system names and the frame verbs do not count as repeated content.
+FRAME_WORDS = frozenset("numerology bazi vedic astrology zi wei birth rune western systems system palace year "
+                        "sign period sub main lights up points point gives shows both".split())
 
 
 def _names(lib):
@@ -174,7 +179,7 @@ def check(six, content, lib=None):
         cited = {r for x in sid_cites[0]["sentences"] for r in x.get("src", []) if r.startswith("six:theme.")}
         if six["shared"] and not cited:
             errors.append("summary: cites no shared theme (six:theme.<tag>)")
-    errors += validate.repeats(content)
+    errors += validate.repeats(content, ignore=FRAME_WORDS)
     grade = validate.fk_grade(" ".join(all_text)) if all_text else 0.0
     if grade > 8.0:
         errors.append(f"reading grade {grade:.1f} (max 8.0)")

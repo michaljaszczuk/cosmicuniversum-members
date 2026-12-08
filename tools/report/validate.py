@@ -78,14 +78,15 @@ def fk_grade(text):
     return 0.39 * len(words) / len(sents) + 11.8 * syl / len(words) - 15.59
 
 
-def repeats(content, n=4):
-    """Sentences that share n content words in a row with an earlier sentence ('b#2 repeats a#1: ...')."""
+def repeats(content, n=4, ignore=frozenset()):
+    """Sentences that share n content words in a row with an earlier sentence ('b#2 repeats a#1: ...').
+    ignore: extra words that do not count (the six-system years name the same systems every year)."""
     seen, out = {}, []
     for sec in content["sections"]:
         for i, s in enumerate(sec["sentences"], 1):
             where = f"{sec['id']}#{i}"
             text = re.sub(r"^A question to keep:", "", s["text"])
-            words = [w for w in re.findall(r"[a-z0-9']+", text.lower()) if w not in STOP]
+            words = [w for w in re.findall(r"[a-z0-9']+", text.lower()) if w not in STOP and w not in ignore]
             hit = None
             for k in range(len(words) - n + 1):
                 gram = tuple(words[k:k + n])
