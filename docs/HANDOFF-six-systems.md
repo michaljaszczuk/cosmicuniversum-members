@@ -5,6 +5,15 @@ Started 2026-11-18. Branch `feat/six-systems` (based on `feat/chart-tools`). Dev
 The GitHub repo is PUBLIC: no birth data, no owner home address, no secrets in any file.
 
 ## RESUME HERE (updated 2026-12-08; last commit see `git log -1`)
+OWNER 2026-12-08 after reading the trial PDF (/home/dev/trial-run/trial-reading.pdf): APPROVED the example reading
+(AI text + layout + labels), with these change requests:
+1. Cheng Gu: explain more clearly what it is and what it gives (new intro text, draft shown in chat).
+2. Font too small on phones (audience 50+). Decide: phone-size pages vs bigger A4 vs two PDFs.
+3. Clickable links in the PDF (contents, website).
+4. Rune: big clear copyable glyph, plus ONE PAGE of education and proven facts per rune, 100% fact-checked
+   (KB /home/dev/rune-research section 0 guardrails apply; every [KNOWN] fact needs a second source).
+Theme tags + full-name form texts: still to confirm.
+
 SESSION 2026-12-08: handoff step 4 (PDF) and step 5 (home page) BUILT. Still no API key, so no trial run yet.
 - `build_report.build_six(facts, bundle, out)`: cover (wheel), Start here (disclaimer, birth data, reading at a
   glance), Where your systems agree (AI summary + shared-theme table), Western (trimmed core, same pieces as the
