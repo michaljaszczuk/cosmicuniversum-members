@@ -13,6 +13,13 @@ OWNER 2026-12-08 after reading the trial PDF (/home/dev/trial-run/trial-reading.
 4. Rune: big clear copyable glyph, plus ONE PAGE of education and proven facts per rune, 100% fact-checked
    (KB /home/dev/rune-research section 0 guardrails apply; every [KNOWN] fact needs a second source).
 Theme tags + full-name form texts: still to confirm.
+DONE same day (d5685dc): Cheng Gu intro APPROVED + built (glue chenggu.about); A5 pages, body 16 pt (~70 pages),
+clickable contents + PDF bookmarks + footer "Contents" link + website links (owner: "all three"); rune shown 120 pt
+in a box + copy line; rune page = name, meaning (5-6 sentences), modern labels, drawing ("no one right way"),
+how to work with it (old sources + modern steps). Owner: only the buyer's rune is printed. Rune texts in
+drafts/runes-v3.json are DRAFT (sources in _sources; Bray 1908 Hávamál and Uppsala Runforum checked 2026-12-08):
+production refuses them until "APPROVED" is in _about. Review file sent: /home/dev/trial-run/rune-texts-for-approval.md.
+Preview: /home/dev/trial-run/trial-reading-v2.pdf.
 
 SESSION 2026-12-08: handoff step 4 (PDF) and step 5 (home page) BUILT. Still no API key, so no trial run yet.
 - `build_report.build_six(facts, bundle, out)`: cover (wheel), Start here (disclaimer, birth data, reading at a
