@@ -82,6 +82,22 @@ def sources(reading, lib=None, tags=None):
     return {"shared": [t["theme"] for t in shared], "years": years, "sources": S}
 
 
+def shared_table(reading, lib=None, tags=None):
+    """The shared themes the summary writes about, for the PDF table: [{theme, meaning, by: [label]}]."""
+    lib = lib or six_text.load_library()
+    tags = tags or themes.load_tags()
+    star = lambda k: lib["ziwei"]["mainStar"][k]["label"]  # noqa: E731
+    out = []
+    for t in themes.shared(reading, lib["main"], tags)[:MAX_SHARED]:
+        by = []
+        for b in t["by"]:
+            what = (six_text.and_list([star(k) for k in themes.life_stars(reading["ziwei"])])
+                    if b["system"] == "ziwei" else b["what"])
+            by.append(f"{SYSTEM_NAMES[b['system']][0].upper()}{SYSTEM_NAMES[b['system']][1:]} ({what})")
+        out.append({"theme": t["theme"], "meaning": t["meaning"], "by": by})
+    return out
+
+
 # ---------------------------------------------------------------- validator
 NAMES = None
 

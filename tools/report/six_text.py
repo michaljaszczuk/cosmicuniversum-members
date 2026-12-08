@@ -374,7 +374,29 @@ def assemble(reading, lib=None):
     anchor = f"{reading['window']['anchorYear']}-07-01"
     out = [numerology(reading, lib), chenggu(reading, lib), rune(reading, lib), bazi(reading, lib),
            vedic(reading, lib, anchor), ziwei(reading, lib), window(reading, lib)]
-    return {"disclaimer": lib["glue"]["disclaimer"], "sections": say_once(out)}
+    return {"disclaimer": lib["glue"]["disclaimer"], "sections": say_once(out), "glance": glance(reading, lib),
+            "anchorYear": reading["window"]["anchorYear"]}
+
+
+def glance(r, lib):
+    """One short line per system for the PDF's 'at a glance' table: (section id, the key result)."""
+    Z = lib["ziwei"]
+    moon = r["vedic"]["grahas"]["Moon"]
+    c = r["chenggu"]["total"]
+    zw = r["ziwei"]
+    out = [("numerology", f"Life path {r['numerology']['lifePath']['number']}"),
+           ("chenggu", f"Bone weight {c['text']}" if c else "Needs an exact birth time"),
+           ("rune", r["rune"]["rune"]),
+           ("bazi", f"Day master {lib['bazi']['dayMaster'][r['bazi']['dayMaster']['stem']]['name']}"),
+           ("vedic", f"Moon in {moon['rashi']} ({RASHI_WESTERN[moon['rashiIndex']]}), "
+                     f"nakshatra {r['vedic']['moonNakshatra']['nakshatra']}")]
+    if zw:
+        import themes  # local: themes imports nothing from here, but keep six_text importable alone
+        stars = and_list([Z["mainStar"][k]["label"] for k in themes.life_stars(zw)])
+        out.append(("ziwei", f"Life palace: {stars}"))
+    else:
+        out.append(("ziwei", "Needs your gender"))
+    return out
 
 
 def plain_text(doc):

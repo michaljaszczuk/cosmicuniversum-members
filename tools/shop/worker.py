@@ -30,6 +30,7 @@ import six_text  # noqa: E402
 import themes  # noqa: E402
 import validate  # noqa: E402
 from api import Queue, QueueError  # noqa: E402
+import sender  # noqa: E402
 from sender import Sender, SenderError  # noqa: E402
 
 FACTS_MJS = REPORT / "facts.mjs"
@@ -129,7 +130,8 @@ def process(order, d):
             log_step(d, oid, step, True, t0)
 
         step, t0 = "email", time.monotonic()
-        d.sender.send(d.cfg.sender_tpl_ready, order["email"], {"name": email_name(order["name"]), "url": url}, attach_url=url)
+        d.sender.send(d.cfg.sender_tpl_ready, order["email"], {"name": email_name(order["name"]), "url": url}, attach_url=url,
+                      **attach_kw(d))
         log_step(d, oid, step, True, t0)
 
         step, t0 = "status", time.monotonic()
@@ -139,6 +141,11 @@ def process(order, d):
         step = getattr(e, "step", step)
         log_step(d, oid, step, False, t0, getattr(e, "usage", ()))
         fail(order, reason_of(step, e), d, customer_mail=step not in ("status",))
+
+
+def attach_kw(d):
+    """The PDF's file name in the email: the six-system reading has its own."""
+    return {"attach_name": sender.SIX_ATTACHMENT_NAME} if d.cfg.report_kind == "six" else {}
 
 
 class StepError(Exception):
@@ -166,7 +173,9 @@ def six_steps(order, d, tmp, facts, inp):
         step, t0 = "text", time.monotonic()
         lib = six_text.load_library()  # refuses texts the owner has not approved
         printed = six_text.assemble(reading, lib)
-        sources = six_ai.sources(reading, lib, themes.load_tags())
+        tags = themes.load_tags()
+        sources = six_ai.sources(reading, lib, tags)
+        shared = six_ai.shared_table(reading, lib, tags)
         log_step(d, oid, step, True, t0)
 
         step, t0 = "ai", time.monotonic()
@@ -179,7 +188,7 @@ def six_steps(order, d, tmp, facts, inp):
         log_step(d, oid, "ai-six", True, t0, u2)
 
         step, t0 = "pdf", time.monotonic()
-        bundle = {"printed": printed, "western": western, "six": six}
+        bundle = {"printed": printed, "western": western, "six": six, "shared": shared}
         (tmp / "reading-content.json").write_text(json.dumps(bundle, ensure_ascii=False), encoding="utf-8")
         build_six = getattr(build_report, "build_six", None)
         if build_six is None:  # handoff step 4: the new PDF layout
@@ -361,7 +370,8 @@ def daily(d):
 def resend(d, email):
     found = d.queue.delivered(email)
     for o in found:
-        d.sender.send(d.cfg.sender_tpl_ready, email, {"name": email_name(o["name"]), "url": o["url"]}, attach_url=o["url"])
+        d.sender.send(d.cfg.sender_tpl_ready, email, {"name": email_name(o["name"]), "url": o["url"]}, attach_url=o["url"],
+                      **attach_kw(d))
         d.log(f"order={o['id']} step=resend status=ok")
     return len(found)
 

@@ -8,6 +8,7 @@ https://api.sender.net/subscribers/add-subscriber/ (Bearer token; attachments ar
 SEND_URL = "https://api.sender.net/v2/message/{id}/send"
 SUBSCRIBERS_URL = "https://api.sender.net/v2/subscribers"
 ATTACHMENT_NAME = "birth-chart-report.pdf"
+SIX_ATTACHMENT_NAME = "birth-reading.pdf"  # REPORT_KIND=six
 
 
 class SenderError(Exception):
@@ -29,10 +30,10 @@ class Sender:
         if not 200 <= r.status_code < 300:
             raise SenderError(what, r.status_code)
 
-    def send(self, template_id, to, variables, attach_url=None):
+    def send(self, template_id, to, variables, attach_url=None, attach_name=ATTACHMENT_NAME):
         body = {"to": {"email": to}, "variables": variables}
         if attach_url:
-            body["attachments"] = {ATTACHMENT_NAME: attach_url}
+            body["attachments"] = {attach_name: attach_url}
         self._post(f"template {template_id}", SEND_URL.format(id=template_id), body)
 
     def add_to_group(self, email, group_id, fields=None):

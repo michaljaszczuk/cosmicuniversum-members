@@ -237,7 +237,8 @@ def on_page(c, doc):
         c.line(18 * mm, 14 * mm, A4[0] - 18 * mm, 14 * mm)
         c.setFont(BODY if covers(BODY, doc.reader) else SYM, 8)
         c.setFillColor(MUTED)
-        c.drawString(18 * mm, 9.5 * mm, f"cosmic_universum · Birth chart report for {doc.reader} · Personal use only")
+        what = getattr(doc, "footer", "Birth chart report")
+        c.drawString(18 * mm, 9.5 * mm, f"cosmic_universum · {what} for {doc.reader} · Personal use only")
         c.drawRightString(A4[0] - 18 * mm, 9.5 * mm, str(doc.page))
     c.restoreState()
 
@@ -714,6 +715,305 @@ def build(facts, content, out):
     doc.addPageTemplates([PageTemplate("cover", [frame], onPage=on_page),
                           PageTemplate("main", [frame], onPage=on_page)])
     doc.build(story)
+    print("written:", out)
+
+
+# =====================================================================================
+# Six-system reading (handoff step 4). bundle = {printed, western, six, shared}, written by
+# worker.six_steps: printed = six_text.assemble (approved texts, word for word), western and
+# six = checked AI content, shared = six_ai.shared_table. Tables come from code, never from AI.
+# =====================================================================================
+SOFT = colors.HexColor("#F3EFE6")
+SIX_TITLE = {"western": "Western astrology", "numerology": "Numerology", "chenggu": "Cheng Gu",
+             "rune": "Birth rune", "bazi": "BaZi", "vedic": "Vedic astrology", "ziwei": "Zi Wei Dou Shu"}
+# Zi Wei chart: the fixed place of each earthly branch in the classic 4 x 4 square (Si top left).
+ZIWEI_CELL = {"Si": (0, 0), "Wu": (0, 1), "Wei": (0, 2), "Shen": (0, 3), "Chen": (1, 0), "You": (1, 3),
+              "Mao": (2, 0), "Xu": (2, 3), "Yin": (3, 0), "Chou": (3, 1), "Zi": (3, 2), "Hai": (3, 3)}
+YEAR_HEAD = re.compile(r"^(\d{4}): ")
+
+
+def six_blocks(blocks, W):
+    """six_text blocks -> flowables. Labels that follow each other share one two-column table."""
+    out, rows = [], []
+
+    def flush():
+        if rows:
+            out.append(grid(list(rows), [44 * mm, W - 44 * mm], head=False))
+            out.append(Spacer(1, 2 * mm))
+            rows.clear()
+    for b in blocks:
+        if b["kind"] == "label":
+            rows.append([P(f"<b>{escape(b['label'])}</b>"), P(escape(b["text"]))])
+            continue
+        flush()
+        if b["kind"] == "h":
+            out.append(Paragraph(escape(b["text"]), S["h2"]))
+        elif b["kind"] == "note":
+            out += [card([Paragraph(escape(b["text"]), S["small"])], bg=SOFT, pad=7), Spacer(1, 2 * mm)]
+        else:
+            out.append(Paragraph(escape(b["text"]), S["body"]))
+    flush()
+    return out
+
+
+def split_after(blocks, src):
+    """(blocks up to and including the first block citing src, the rest). No match: (blocks, [])."""
+    for i, b in enumerate(blocks):
+        if src in b["src"]:
+            return blocks[:i + 1], blocks[i + 1:]
+    return blocks, []
+
+
+def bazi_tables(t, W):
+    out = []
+    rows = [[H("PILLAR"), H("SIGN"), H("TEN GOD"), H("ANIMAL")]]
+    for p in t["pillars"]:
+        god = "You (day master)" if p["pillar"] == "day" else p["stemTenGod"] or ""
+        rows.append([P(f"<b>{p['pillar'].capitalize()}</b>"), P(escape(p["name"])), P(escape(god)),
+                     P(escape(p["animal"]))])
+    out.append(grid(rows, [30 * mm, 40 * mm, 50 * mm, W - 120 * mm]))
+    return out
+
+
+def luck_table(t, W):
+    if not t["luck"]:
+        return []
+    rows = [[H("LUCK PILLAR"), H("FROM AGE"), H("FROM YEAR")]]
+    rows += [[P(escape(p["name"])), P(str(round(p["fromAge"]))), P(str(p["fromYear"]))] for p in t["luck"]]
+    return [Spacer(1, 1 * mm), grid(rows, [W / 3] * 3)]
+
+
+def graha_table(t, W):
+    rows = [[H("GRAHA"), H("SIGN"), H("NAKSHATRA"), H("HOUSE")]]
+    for g in t["grahas"]:
+        retro = " (moving backwards)" if g["retro"] else ""
+        rows.append([P(f"<b>{escape(g['graha'])}</b>{retro}"), P(f"{escape(g['rashi'])} ({escape(g['western'])})"),
+                     P(escape(g["nakshatra"])), P(str(g["house"] or ""))])
+    return [grid(rows, [42 * mm, 50 * mm, 50 * mm, W - 142 * mm]), Spacer(1, 2 * mm)]
+
+
+def dasha_table(t, W, anchor):
+    rows = [[H("PLANET PERIOD"), H("FROM"), H("TO")]]
+    now = None
+    for n, d in enumerate(t["dashas"], 1):
+        if d["start"] <= anchor < d["end"]:
+            now = n
+        rows.append([P(f"<b>{escape(d['lord'])}</b>"), P(month_year(d["start"])), P(month_year(d["end"]))])
+    tb = grid(rows, [W / 3] * 3)
+    if now:
+        tb.setStyle(TableStyle([("BACKGROUND", (0, now), (-1, now), SOFT)]))
+    return [Spacer(1, 1 * mm), tb]
+
+
+def ziwei_chart(t, W):
+    """The classic square Zi Wei chart: 12 palaces around the edge, in their fixed places."""
+    cell = ParagraphStyle("zw", parent=S["cell"], fontSize=8.5, leading=10.5)
+    name = ParagraphStyle("zwn", parent=S["cellb"], fontSize=9, leading=11, textColor=GOLD)
+    rows = [["" for _ in range(4)] for _ in range(4)]
+    for p in t["palaces"]:
+        r, c = ZIWEI_CELL[p["branch"]]
+        body = " · Body" if p["isBody"] else ""
+        stars = "<br/>".join(f"<b>{escape(s)}</b>" for s in p["stars"]) or "(no main star)"
+        d = p["decade"]
+        rows[r][c] = [Paragraph(f"{escape(p['palace'])}{body}", name), Paragraph(stars, cell),
+                      Paragraph(f"ages {d['fromAge']} to {d['toAge']}", ParagraphStyle(
+                          "zwa", parent=cell, textColor=MUTED))]
+    rows[1][1] = Paragraph("Your Zi Wei chart. Each box is one area of your life.",
+                           ParagraphStyle("zwc", parent=S["small"], alignment=TA_CENTER))
+    w = W / 4
+    tb = Table(rows, colWidths=[w] * 4, rowHeights=[30 * mm] * 4)
+    tb.setStyle(TableStyle([("GRID", (0, 0), (-1, -1), 0.5, EDGE), ("VALIGN", (0, 0), (-1, -1), "TOP"),
+                            ("BACKGROUND", (0, 0), (-1, -1), colors.white), ("SPAN", (1, 1), (2, 2)),
+                            ("VALIGN", (1, 1), (2, 2), "MIDDLE"), ("BACKGROUND", (1, 1), (2, 2), SOFT),
+                            ("TOPPADDING", (0, 0), (-1, -1), 4), ("LEFTPADDING", (0, 0), (-1, -1), 5)]))
+    return [tb, Spacer(1, 3 * mm)]
+
+
+def year_card(r, sid):
+    paras = r.para(sid)
+    if not paras:
+        return []
+    return [card([Paragraph("THE YEAR'S THEME", S["label"]), *paras], bg=SOFT, pad=8), Spacer(1, 3 * mm)]
+
+
+def western_part(r, facts, W):
+    """The trimmed Western section (owner decision 2026-11-25): Big Three, likes, love and work,
+    chart ruler, the three closest aspects. Same pieces as the old report."""
+    it = r.it
+    story = []
+
+    def answer(sid, question, skip=(), lead=()):
+        why = reason_line([ref for s in r.sec.get(sid, []) for ref in s.get("src", [])], facts, skip)
+        return KeepTogether([*lead, Paragraph(escape(question), S["h3"]), *r.para(sid),
+                             *([Paragraph(f"<b>From your chart:</b> {escape(why)}", S["small"])] if why else []),
+                             Spacer(1, 2 * mm)])
+
+    wt = Table([[Wheel(facts, 95 * mm)]], colWidths=[W])
+    wt.setStyle(TableStyle([("ALIGN", (0, 0), (-1, -1), "CENTER")]))
+    story += [Paragraph("Western astrology", S["h1"]),
+              Paragraph("Your Sun, Moon and Rising sign are the core of your chart. Your Rising sign is "
+                        "the sign that was rising in the east when you were born. It changes about every "
+                        "two hours, so it needs your birth time. Together these three answer why you are like this.",
+                        S["small"]), Spacer(1, 3 * mm), wt, Spacer(1, 2 * mm),
+              Paragraph("Read the wheel anticlockwise from AC, your Rising sign, on the left. "
+                        "Small numbers are houses. Blue lines join planets that work well together. "
+                        "Red lines join planets that want different things.", S["small"])]
+    ruler = facts["chartRuler"]
+    ruler_block = KeepTogether([
+        Spacer(1, 3 * mm),
+        Paragraph(f"{sym(GLYPH[ruler['traditional']], 16)}  Your chart ruler: {ruler['traditional']}", S["h2"]),
+        *[Paragraph(escape(t), S["body"]) for t in RULER_STEPS(ruler["risingSign"], ruler["traditional"],
+                                                               ruler["sign"], ruler["house"])],
+        key_strip(LIB["planet"][ruler["traditional"]]["means"], ruler["sign"], ruler["house"]),
+        Spacer(1, 2 * mm), *r.para("chartRuler")])
+    stepped = set()
+    for body, subtitle, questions in BIG_THREE:
+        sign = it["bigThree.rising"] if body == "Rising" else it[f"{body.lower()}.sign"]
+        house = None if body == "Rising" else it[f"{body.lower()}.house"]
+        g = "<b>AC</b>" if body == "Rising" else sym(GLYPH[body], 16)
+        lead = [Spacer(1, 3 * mm), Paragraph(f"{g}  {escape(body)} in {escape(sign)}", S["h2"]),
+                Paragraph(escape(subtitle), S["sub"]), key_strip(None, sign, house), Spacer(1, 1 * mm)]
+        story += [answer(sid, q, (f"{body} in ",), lead if n == 0 else ()) for n, (sid, q) in enumerate(questions)]
+        if sign not in stepped:
+            stepped.add(sign)
+            story.append(Paragraph(f'<font color="{GOLD.hexval()}"><b>Try this week:</b></font> '
+                                   f'{escape(LIB["sign"][sign]["step"])}', S["ask"]))
+        if body == "Rising":
+            story.append(ruler_block)
+    if any(sid in r.sec for sid, _ in LIKES_QUESTIONS):
+        story += [Spacer(1, 3 * mm), Paragraph("What you like, and what you do not", S["h2"])]
+        story += [answer(sid, q) for sid, q in LIKES_QUESTIONS if sid in r.sec]
+    house7, house6 = facts["houseSigns"]["7"], facts["houseSigns"]["6"]
+    story += [CondPageBreak(CHAPTER_ROOM), Spacer(1, 4 * mm), Paragraph("Love and work", S["h1"]),
+              Paragraph("What your own chart says about love and work. It does not need anyone else's chart.",
+                        S["small"])]
+    love_lead = [Spacer(1, 3 * mm), Paragraph(f"{sym(GLYPH['Venus'], 16)}  Love: what you need", S["h2"]),
+                 key_strip(None, it["venus.sign"], it["venus.house"]), Spacer(1, 1 * mm)]
+    story += [answer("love.needs", LOVE_QUESTIONS[0][1], ("Venus in ",), love_lead),
+              answer("love.draws", LOVE_QUESTIONS[1][1], (), [key_strip(None, house7, 7), Spacer(1, 1 * mm)])]
+    work_lead = [Spacer(1, 3 * mm), Paragraph("<b>MC</b>  Work: what suits you", S["h2"]),
+                 key_strip(None, facts["midheaven"].split()[-1], facts["midheavenWholeSignHouse"]),
+                 Spacer(1, 1 * mm)]
+    story += [answer("work.suits", WORK_QUESTIONS[0][1], (), work_lead),
+              answer("work.daily", WORK_QUESTIONS[1][1], (), [key_strip(None, house6, 6), Spacer(1, 1 * mm)])]
+    story += [CondPageBreak(CHAPTER_ROOM), Spacer(1, 4 * mm), Paragraph("Your closest aspects", S["h1"]),
+              Paragraph("An aspect is an angle between two planets. It shows which parts of you get along "
+                        "and which ones clash. The orb is how far from exact it is. Smaller means stronger.",
+                        S["small"])]
+    for n, sid in ((1, "aspect.1"), (2, "aspect.2"), (3, "aspect.3")):
+        a, t, b, o = (it[f"aspect{n}.{k}"] for k in ("planetA", "aspect", "planetB", "orb"))
+        story.append(KeepTogether([
+            Paragraph(f"{sym(GLYPH[a], 15)} {a} {t.lower()} {sym(GLYPH[b], 15)} {b}", S["h2"]),
+            Paragraph(f"Orb {o} · {LIB['aspect'][t.lower()]['keyword']}", S["kicker"]),
+            *r.para(sid), Spacer(1, 2 * mm)]))
+    return story
+
+
+def build_six(facts, bundle, out):
+    printed, western, six = bundle["printed"], Report(facts, bundle["western"]), Report(facts, bundle["six"])
+    it, inp = western.it, facts["input"]
+    W = A4[0] - 36 * mm
+    story = []
+
+    # ----- cover -----
+    story += [Spacer(1, 30 * mm),
+              Paragraph("COSMIC_UNIVERSUM · SIX-SYSTEM BIRTH READING", ParagraphStyle(
+                  "k", parent=S["kicker"], alignment=TA_CENTER, fontSize=9 * Z)),
+              Paragraph(f"{name_text(inp['name'], HEAD)}'s birth reading", ParagraphStyle(
+                  "t", parent=S["h1"], alignment=TA_CENTER, fontSize=32 * Z, leading=40 * Z)),
+              Paragraph(f"{escape(it['birthDate'])} · {escape(inp['time'])} · {escape(inp['place'])}",
+                        ParagraphStyle("c", parent=S["body"], alignment=TA_CENTER, textColor=MUTED)),
+              Spacer(1, 10 * mm)]
+    wt = Table([[Wheel(facts, 110 * mm)]], colWidths=[W])
+    wt.setStyle(TableStyle([("ALIGN", (0, 0), (-1, -1), "CENTER")]))
+    story += [wt, Spacer(1, 10 * mm),
+              Paragraph("Western astrology · Numerology · Cheng Gu · BaZi · Vedic astrology · Zi Wei Dou Shu · "
+                        "Birth rune", ParagraphStyle("cs", parent=S["small"], alignment=TA_CENTER)),
+              NextPageTemplate("main"), PageBreak()]
+
+    # ----- start here -----
+    rows = [[H("WHAT"), H("VALUE")], [P("Name"), P(name_text(inp["name"], BODY))],
+            [P("Birth date"), P(escape(it["birthDate"]))], [P("Birth time"), P(f"{escape(inp['time'])} local time")],
+            [P("Birth place"), P(escape(inp["place"]))], [P("Time zone"), P(escape(inp["tz"]))]]
+    glance = [[P("<b>Western astrology</b>"),
+               P(f"Sun in {it['sun.sign']}, Moon in {it['moon.sign']}, Rising sign {it['bigThree.rising']}")]]
+    glance += [[P(f"<b>{SIX_TITLE[k]}</b>"), P(escape(v))] for k, v in printed.get("glance", [])]
+    story += [Paragraph("Start here", S["h1"]),
+              card([Paragraph(escape(printed["disclaimer"]), S["body"])], bg=SOFT, pad=8), Spacer(1, 5 * mm),
+              Paragraph("Your birth data", S["h2"]), grid(rows, [38 * mm, W - 38 * mm]), Spacer(1, 5 * mm),
+              Paragraph("Your reading at a glance", S["h2"]), grid(glance, [44 * mm, W - 44 * mm], head=False),
+              PageBreak()]
+
+    # ----- where the systems agree (AI summary + code table) -----
+    story += [Paragraph("Where your systems agree", S["h1"]), *six.para("summary"), Spacer(1, 3 * mm)]
+    shared = bundle.get("shared") or []
+    if shared:
+        rows = [[H("SHARED THEME"), H("WHERE IT SHOWS UP")]]
+        rows += [[P(f"<b>{escape(t['meaning'][0].upper() + t['meaning'][1:])}</b>"),
+                  P("<br/>".join(escape(x) for x in t["by"]))] for t in shared]
+        story.append(grid(rows, [60 * mm, W - 60 * mm]))
+    story.append(PageBreak())
+
+    # ----- Western (AI, checked) -----
+    story += western_part(western, facts, W)
+
+    # ----- code-printed systems, word for word -----
+    for s in printed["sections"]:
+        story += [PageBreak(), Paragraph(escape(s["title"]), S["h1"])]
+        blocks, t = s["blocks"], s.get("table")
+        if s["id"] == "rune" and t:
+            story.append(Paragraph(f'<font name="{RUNE_FONT}" size="64">{escape(t["glyph"])}</font>',
+                                   ParagraphStyle("glyph", parent=S["body"], alignment=TA_CENTER, leading=80)))
+            story += six_blocks(blocks, W)
+        elif s["id"] == "bazi" and t:
+            a, rest = split_after(blocks, "glue:bazi.pillars")
+            story += six_blocks(a, W) + bazi_tables(t, W) + six_blocks(rest, W) + luck_table(t, W)
+        elif s["id"] == "vedic" and t:
+            a, rest = split_after(blocks, "lib:vedic.position.graha")
+            b, rest = split_after(rest, "lib:vedic.position.antardasha")
+            story += six_blocks(a, W) + graha_table(t, W) + six_blocks(b, W)
+            story += dasha_table(t, W, f"{printed.get('anchorYear', date.today().year)}-07-01") + six_blocks(rest, W)
+        elif s["id"] == "ziwei" and t:
+            a, rest = split_after(blocks, "lib:ziwei.position.intro")
+            story += six_blocks(a, W) + ziwei_chart(t, W) + six_blocks(rest, W)
+        elif s["id"] == "window":
+            head, years, cur = [], [], None
+            for b in blocks:
+                m = YEAR_HEAD.match(b["text"]) if b["kind"] == "h" else None
+                if m:
+                    cur = (m.group(1), [b])
+                    years.append(cur)
+                elif cur:
+                    cur[1].append(b)
+                else:
+                    head.append(b)
+            story += six_blocks(head, W)
+            for y, yb in years:
+                story += [KeepTogether(six_blocks(yb, W) + year_card(six, f"year.{y}"))]
+        else:
+            story += six_blocks(blocks, W)
+
+    # ----- end -----
+    story += [PageBreak(), Paragraph("Words you may meet", S["h1"])]
+    gl = [("Aspect", "an angle between two planets."), ("Big Three", "your Sun, Moon and Rising signs."),
+          ("Chart ruler", "the planet that rules your Rising sign."),
+          ("Orb", "how far from exact an aspect can be."),
+          ("Rising sign", "the sign that was rising in the east when you were born. It is also called the Ascendant, or AC."),
+          ("Whole Sign houses", "each house is exactly one sign.")]
+    story += [grid([[P(f"<b>{escape(a)}</b>"), P(escape(b))] for a, b in gl], [40 * mm, W - 40 * mm], head=False),
+              Spacer(1, 6 * mm), Paragraph("About this reading", S["h2"]),
+              Paragraph(escape(printed["disclaimer"]), S["small"]),
+              Paragraph("It is not medical, legal, money or life advice. Your choices are always your own.", S["small"]),
+              Paragraph(f"Made on {date.today():%d %B %Y}. © cosmic_universum · For personal use only · "
+                        "Not to be resold or shared.", S["small"])]
+
+    doc = BaseDocTemplate(out, pagesize=A4, title=f"{inp['name']}'s birth reading", author="cosmic_universum",
+                          leftMargin=18 * mm, rightMargin=18 * mm, topMargin=18 * mm, bottomMargin=20 * mm)
+    doc.reader, doc.footer = inp["name"], "Birth reading"
+    frame = Frame(doc.leftMargin, doc.bottomMargin, doc.width, doc.height, id="f")
+    doc.addPageTemplates([PageTemplate("cover", [frame], onPage=on_page),
+                          PageTemplate("main", [frame], onPage=on_page)])
+    doc.build(keep_heads(story))
     print("written:", out)
 
 

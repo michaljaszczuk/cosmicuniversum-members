@@ -262,3 +262,77 @@ class SpecialNames(unittest.TestCase):
     def test_font_fallback_only_when_needed(self):
         self.assertEqual(build_report.name_text("Paweł", build_report.HEAD), "Paweł")
         self.assertIn("DejaVuSans", build_report.name_text("Михаил", build_report.HEAD))
+
+
+# ---------------------------------------------------------------- six-system reading (build_six)
+import json as _json  # noqa: E402
+import random  # noqa: E402
+import subprocess  # noqa: E402
+
+import pytest  # noqa: E402
+
+import six_ai  # noqa: E402
+import six_text  # noqa: E402
+import themes  # noqa: E402
+import validate  # noqa: E402
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+def six_bundle(tmp, facts, **over):
+    """Real engine reading + approved texts; the AI parts are one marked test sentence per section."""
+    inp = {**{k: facts["input"][k] for k in ("name", "date", "time", "place", "lat", "lon", "tz")},
+           "gender": "female", "options": {"anchorYear": 2026}, **over}
+    inp = {k: v for k, v in inp.items() if v is not ...}
+    f, out = Path(tmp) / "in.json", Path(tmp) / "reading.json"
+    f.write_text(_json.dumps(inp), encoding="utf-8")
+    subprocess.run(["node", str(ROOT / "engines/src/cli.ts"), str(f), str(out)], check=True, cwd=ROOT)
+    reading = _json.loads(out.read_text(encoding="utf-8"))
+    lib = six_text.load_library(require_approved=False)
+    tags = themes.load_tags(require_approved=False)
+    one = lambda sid: [{"text": f"AI test sentence for {sid}.", "src": []}]  # noqa: E731
+    years = [y["year"] for y in reading["window"]["years"]]
+    return {"printed": six_text.assemble(reading, lib),
+            "western": {"sections": [{"id": i, "sentences": one(i)} for i in validate.SIX_WESTERN]},
+            "six": {"sections": [{"id": i, "sentences": one(i)} for i in ["summary", *(f"year.{y}" for y in years)]]},
+            "shared": six_ai.shared_table(reading, lib, tags)}, years
+
+
+def six_pdf(facts, **over):
+    with tempfile.TemporaryDirectory() as tmp:
+        bundle, years = six_bundle(tmp, facts, **over)
+        out = str(Path(tmp) / "six.pdf")
+        build_report.build_six(facts, bundle, out)
+        pages = PdfReader(out).pages
+        return " ".join(" ".join(p.extract_text() for p in pages).split()), len(pages), bundle, years
+
+
+@pytest.mark.parametrize("over", [{}, {"gender": ...}])
+def test_six_pdf_has_every_part(over):
+    facts = testkit.demo_facts()
+    text, pages, bundle, years = six_pdf(facts, **over)
+    assert 15 <= pages <= 40, pages
+    for s in ("Start here", "Your reading at a glance", "Where your systems agree", "Western astrology",
+              "Love and work", "Your closest aspects", "Numerology", "Cheng Gu, the bone weight", "Your birth rune",
+              "BaZi, the Four Pillars", "Vedic astrology", "Zi Wei Dou Shu, the Purple Star", "Your five-year window",
+              "About this reading", "for entertainment and self-reflection only"):
+        assert s in text, s
+    # every AI section is printed: Western, summary and each year
+    for sid in [*validate.SIX_WESTERN, "summary", *(f"year.{y}" for y in years)]:
+        assert f"AI test sentence for {sid}." in text, sid
+    # every code-printed heading is in the PDF
+    for sec in bundle["printed"]["sections"]:
+        for b in sec["blocks"]:
+            if b["kind"] == "h":
+                assert " ".join(b["text"].split()) in text, b["text"]
+    if over:
+        assert "Needs your gender" in text and "PLANET PERIOD" in text
+
+
+def test_six_pdf_random_births():
+    rnd = random.Random(11)
+    facts = testkit.demo_facts()
+    for _ in range(4):  # facts (the Western wheel) stay the demo chart; the engine birth changes
+        y, m, d = rnd.randint(1940, 2010), rnd.randint(1, 12), rnd.randint(1, 28)
+        six_pdf(facts, date=f"{y}-{m:02d}-{d:02d}", time=f"{rnd.randint(0, 23):02d}:{rnd.randint(0, 59):02d}",
+                gender=rnd.choice(["male", "female"]))

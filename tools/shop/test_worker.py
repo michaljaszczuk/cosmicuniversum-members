@@ -67,10 +67,11 @@ class FakeSender:
         self.groups = []
         self.down = down
 
-    def send(self, template_id, to, variables, attach_url=None):
+    def send(self, template_id, to, variables, attach_url=None, attach_name="birth-chart-report.pdf"):
         if self.down:
             raise worker.SenderError("template", 503)
         self.sent.append((template_id, to, variables, attach_url))
+        self.names = getattr(self, "names", []) + [attach_name]
 
     def add_to_group(self, email, group_id):
         if self.down:
@@ -302,7 +303,7 @@ def test_claim_link_stays_when_sender_is_down(tmp_path):
 
 
 def test_six_mode_runs_engines_text_and_both_ai_parts(monkeypatch):
-    """report_kind "six": engines -> six_text -> Western AI + six AI. Stops at the PDF (layout not built yet)."""
+    """report_kind "six": engines -> six_text -> Western AI + six AI -> six-system PDF -> email."""
     import subprocess
 
     import themes
@@ -324,7 +325,9 @@ def test_six_mode_runs_engines_text_and_both_ai_parts(monkeypatch):
     def six(src):
         assert "six:systems" in src["sources"] and len(src["years"]) == 5
         calls.append("six")
-        return {"sections": []}, [pipeline.Usage("claude-sonnet-5-5", 10, 5)]
+        secs = [{"id": i, "sentences": [{"text": f"Test sentence for {i}.", "src": []}]}
+                for i in ["summary", *(f"year.{y}" for y in src["years"])]]
+        return {"sections": secs}, [pipeline.Usage("claude-sonnet-5-5", 10, 5)]
 
     q = FakeQueue()
     cfg = config.load({**{k: "v" for k in config.REQUIRED}, "REPORT_KIND": "six"})
@@ -334,6 +337,6 @@ def test_six_mode_runs_engines_text_and_both_ai_parts(monkeypatch):
     worker.process(order, d)
     assert calls == ["facts", "engines", "six"], [c for c in q.calls if c[0] == "status"]
     assert any("step=ai-western status=ok" in ln for ln in lines) and any("step=ai-six status=ok" in ln for ln in lines)
-    status = [c for c in q.calls if c[0] == "status"]
-    assert status[0][2] == "failed" and "layout is not built yet" in status[0][3]
-    assert "pdf:" in status[0][3]
+    assert any("step=pdf status=ok" in ln for ln in lines), lines
+    assert not any(c[0] == "status" and c[2] == "failed" for c in q.calls), q.calls
+    assert d.sender.names == ["birth-reading.pdf"]

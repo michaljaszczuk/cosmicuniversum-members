@@ -4,7 +4,33 @@ Started 2026-11-18. Branch `feat/six-systems` (based on `feat/chart-tools`). Dev
 `/home/dev/cosmic-dev`. NEVER develop in `/opt/cosmic/repo`: it is the live worker checkout.
 The GitHub repo is PUBLIC: no birth data, no owner home address, no secrets in any file.
 
-## RESUME HERE (updated 2026-11-26, end of session; last commit see `git log -1`)
+## RESUME HERE (updated 2026-12-08; last commit see `git log -1`)
+SESSION 2026-12-08: handoff step 4 (PDF) and step 5 (home page) BUILT. Still no API key, so no trial run yet.
+- `build_report.build_six(facts, bundle, out)`: cover (wheel), Start here (disclaimer, birth data, reading at a
+  glance), Where your systems agree (AI summary + shared-theme table), Western (trimmed core, same pieces as the
+  old report), then the code-printed systems word for word with code tables (BaZi pillars + luck pillars, Vedic
+  grahas + planet periods with the current one shaded, classic 4x4 Zi Wei chart, rune glyph), five-year window with
+  each AI year text in a "THE YEAR'S THEME" card, glossary, About. No Chinese characters (no CJK font; English only).
+  ~27 pages with gender, ~23 without. Preview with placeholder AI text: `/home/dev/trial-run/six-layout-preview.pdf`.
+- `six_text.assemble` now also returns `glance` and `anchorYear`; `six_ai.shared_table`; worker bundle has `shared`;
+  six-mode email attachment is `birth-reading.pdf`. Worker six mode now runs to the email (test updated). 165 Python tests pass.
+- Home page: product block reusing the approved order-page text + "Order your reading" button. Order page
+  title/meta and privacy note renamed to "six-system birth reading".
+- NEW CUSTOMER TEXT AWAITING OWNER APPROVAL (layout labels): cover "SIX-SYSTEM BIRTH READING", "<name>'s birth
+  reading"; "Your reading at a glance" lines (e.g. "Life path 9", "Bone weight 4 liang 3 qian", "Needs an exact birth
+  time", "Day master Wu, Yang Earth", "Moon in Tula (Libra), nakshatra Chitra", "Life palace: ...", "Needs your
+  gender"); "Where your systems agree", "SHARED THEME / WHERE IT SHOWS UP"; "Your closest aspects"; table heads;
+  "You (day master)"; "(moving backwards)"; Zi Wei centre "Your Zi Wei chart. Each box is one area of your life.",
+  "(no main star)", "ages X to Y"; "THE YEAR'S THEME"; "About this reading"; home page heading
+  "Your six-system birth reading"; order page meta "Your birth date read through six traditions, in plain words,
+  sent as a PDF to your email."
+- Owner: Sender email templates still say "birth chart report" (docs/shop/EMAILS.md): update the subject/body
+  to "birth reading" when setting up Sender.
+- Remaining before launch: trial AI run (key in /home/dev/.trial-key), theme tags + form texts + layout labels
+  approval, then step 6 (owner: Payhip product/webhook/API key/coupon, Sender claim template, Cloudflare secrets),
+  coupon test order with REPORT_KIND=six, deploy.
+
+## Earlier: 2026-11-26
 SESSION 2026-11-26 (no code changes, setup only):
 - The owner uses the Claude Code DESKTOP APP connected to this VPS over Tailscale (address and
   hostname: see Claude memory, kept out of this public repo). `!` shell commands do NOT work there (remote session). The owner has no
