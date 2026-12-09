@@ -20,7 +20,7 @@ SESSION 2026-12-09 (owner reviewing trial-reading-v2.pdf):
   England sigel drawn as the sól shape from KB section 6 (not confirmed by a Commons file; flagged to owner).
 - Review files sent: /home/dev/trial-run/rune-shapes-all-24.pdf (all 24 panels), trial-reading-v2.pdf (rune p. 28-29,
   70 pages), rune-texts-for-approval.md (shapes texts at the end). ALL rune texts still DRAFT until owner approves.
-- Preview scripts (scratchpad, may be cleared): six/real.py <out.pdf> rebuilds v2 from /home/dev/trial-run JSON
+- Preview scripts in /home/dev/trial-run/scripts: real.py <out.pdf> rebuilds v2 from /home/dev/trial-run JSON
   (run from /home/dev/cosmic-dev); shapes_sheet.py <out.pdf> builds the 24-rune sheet (run from tools/report).
 - Removed tracked __pycache__ from git, added to .gitignore.
 - STILL OPEN for the owner: approve rune texts (runes-v3: meaning, drawing, activate, shapes); answer on a neutral
