@@ -7,6 +7,7 @@ so a test (and the PDF debug trace) can show where every sentence came from.
 The AI parts of the hybrid design (Western section, cross-system summary, yearly themes)
 are NOT made here: see tools/report/PROMPT.md.
 """
+import rune_draw
 import json
 import re
 from pathlib import Path
@@ -124,7 +125,7 @@ def rune(r, lib):
     b += [H(sh["title"]), P(sh["intro"], "lib:runes3.shapes.intro"),
           {"kind": "shapes", "cols": sh["cols"], "none": sh["none"],
            "items": [one["elder"], one["younger"], one["futhorc"]],
-           "text": " ".join(g for g in (one["elder"], one["younger"], one["futhorc"]) if g),
+           "text": " ".join(" ".join(g) for g in (one["elder"], one["younger"], one["futhorc"]) if g),
            "src": [f"lib:runes3.shapes.rune.{name}"]},
           P(one["text"], f"lib:runes3.shapes.rune.{name}.text")]
     b += [H("What your rune means"), P(v3["meaning"][name], f"lib:runes3.meaning.{name}"),
@@ -138,9 +139,10 @@ def rune(r, lib):
           P(v3["activate"]["stepsIntro"], "lib:runes3.activate.stepsIntro"),
           {"kind": "steps", "items": v3["activate"]["steps"], "text": " ".join(v3["activate"]["steps"]),
            "src": ["lib:runes3.activate.steps"]}]
-    glyph = sh["show"].get(name, v2["glyph"])
-    copy = sh["copyTwo"] if " " in glyph else v3["copy"]
-    return section("rune", "Your birth rune", b, table={"glyph": glyph, "rune": name, "copy": copy})
+    drawn = sh["show"].get(name, one["elder"][:1])
+    letters = "".join(dict.fromkeys(rune_draw.LETTER[k] for k in drawn))
+    return section("rune", "Your birth rune", b,
+                   table={"glyph": letters, "drawn": drawn, "rune": name, "copy": v3["copy"]})
 
 
 # ---------------------------------------------------------------- BaZi

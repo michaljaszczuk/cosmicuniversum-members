@@ -24,6 +24,7 @@ from reportlab.platypus import (BaseDocTemplate, CondPageBreak, Flowable, Frame,
 
 HERE = Path(__file__).parent
 sys.path.insert(0, str(HERE.parent / "ebook"))
+import rune_draw  # noqa: E402
 import typo  # noqa: E402  (ebook fonts and colours)
 from report_text import ORD, RULER_STEPS, fill_aspect, reason_line, tension_examples  # noqa: E402
 
@@ -800,16 +801,15 @@ def shapes_strip(b, W):
     cells = []
     for g in b["items"]:
         if g:
-            cells.append(Paragraph(f'<font name="{RUNE_FONT}" size="40">{escape(g)}</font>',
-                                   ParagraphStyle("shg", parent=S["body"], alignment=TA_CENTER, leading=50)))
+            cells.append(rune_draw.Runes(g, 34, cw - 8))
         else:
             cells.append(Paragraph(escape(b["none"]), ParagraphStyle("shn", parent=S["small"], alignment=TA_CENTER,
                                                                      textColor=colors.grey)))
     t = Table([head_row, cells], colWidths=[cw] * 3)
     t.setStyle(TableStyle([("GRID", (0, 0), (-1, -1), 0.5, GOLD), ("BACKGROUND", (0, 0), (-1, 0), SOFT),
                            ("BACKGROUND", (0, 1), (-1, 1), colors.white),
-                           ("VALIGN", (0, 0), (-1, -1), "MIDDLE"), ("TOPPADDING", (0, 1), (-1, 1), 6),
-                           ("BOTTOMPADDING", (0, 1), (-1, 1), 8)]))
+                           ("VALIGN", (0, 0), (-1, -1), "MIDDLE"), ("ALIGN", (0, 1), (-1, 1), "CENTER"),
+                           ("TOPPADDING", (0, 1), (-1, 1), 8), ("BOTTOMPADDING", (0, 1), (-1, 1), 8)]))
     return [KeepTogether([t]), Spacer(1, 3 * mm)]
 
 
@@ -919,12 +919,14 @@ def ziwei_chart(t, W):
 def rune_glyph(t, W):
     """The birth rune, big and clear, with a copyable line under it (the glyph is real text)."""
     g = escape(t["glyph"])
-    big = Paragraph(f'<font name="{RUNE_FONT}" size="{96 if " " in t["glyph"] else 120}">{g}</font>',
-                    ParagraphStyle("glyph", parent=S["body"], alignment=TA_CENTER, leading=140, spaceBefore=10))
+    big = rune_draw.Runes(t["drawn"], 96, W * 0.62 - 12) if t.get("drawn") else \
+        Paragraph(f'<font name="{RUNE_FONT}" size="120">{g}</font>',
+                  ParagraphStyle("glyph", parent=S["body"], alignment=TA_CENTER, leading=140, spaceBefore=10))
     box = Table([[big], [Paragraph(escape(t["rune"]), ParagraphStyle("gn", parent=S["h2"], alignment=TA_CENTER))]],
                 colWidths=[W * 0.62])
     box.setStyle(TableStyle([("BOX", (0, 0), (-1, -1), 0.8, GOLD), ("BACKGROUND", (0, 0), (-1, -1), colors.white),
-                             ("ALIGN", (0, 0), (-1, -1), "CENTER"), ("BOTTOMPADDING", (0, -1), (-1, -1), 8)]))
+                             ("ALIGN", (0, 0), (-1, -1), "CENTER"), ("TOPPADDING", (0, 0), (-1, 0), 16), ("BOTTOMPADDING", (0, 0), (-1, 0), 12),
+                             ("BOTTOMPADDING", (0, -1), (-1, -1), 8)]))
     outer = Table([[box]], colWidths=[W])
     outer.setStyle(TableStyle([("ALIGN", (0, 0), (-1, -1), "CENTER")]))
     copy = Paragraph(f'{escape(t["copy"])} <font name="{RUNE_FONT}" size="22">{g}</font>',

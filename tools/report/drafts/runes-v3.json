@@ -75,154 +75,291 @@
     ],
     "none": "Not used",
     "show": {
-      "Sowilo": "ᛊ ᛋ"
+      "Sowilo": [
+        "sowilo3",
+        "sowilo4"
+      ],
+      "Ingwaz": [
+        "ing"
+      ]
     },
-    "copyTwo": "Both shapes are real letters, so you can copy them into a message:",
     "rune": {
       "Fehu": {
-        "elder": "ᚠ",
-        "younger": "ᚠ",
-        "futhorc": "ᚠ",
+        "elder": [
+          "fehu"
+        ],
+        "younger": [
+          "fehu"
+        ],
+        "futhorc": [
+          "fehu"
+        ],
         "text": "Fehu has the same shape in all three rune alphabets."
       },
       "Uruz": {
-        "elder": "ᚢ",
-        "younger": "ᚢ",
-        "futhorc": "ᚢ",
+        "elder": [
+          "uruz"
+        ],
+        "younger": [
+          "uruz"
+        ],
+        "futhorc": [
+          "uruz"
+        ],
         "text": "Uruz has the same shape in all three rune alphabets."
       },
       "Thurisaz": {
-        "elder": "ᚦ",
-        "younger": "ᚦ",
-        "futhorc": "ᚦ",
+        "elder": [
+          "thurisaz"
+        ],
+        "younger": [
+          "thurisaz"
+        ],
+        "futhorc": [
+          "thurisaz"
+        ],
         "text": "Thurisaz has the same shape in all three rune alphabets."
       },
       "Ansuz": {
-        "elder": "ᚨ",
-        "younger": "ᚬ",
-        "futhorc": "ᚩ",
-        "text": "In the Viking Age this rune was called ás and drawn as ᚬ. In early England it was called ōs and drawn as ᚩ."
+        "elder": [
+          "ansuz"
+        ],
+        "younger": [
+          "as"
+        ],
+        "futhorc": [
+          "os"
+        ],
+        "text": "In the Viking Age this rune was called ás and changed its shape. In early England it was called ōs and had a third shape."
       },
       "Raidho": {
-        "elder": "ᚱ",
-        "younger": "ᚱ",
-        "futhorc": "ᚱ",
+        "elder": [
+          "raidho"
+        ],
+        "younger": [
+          "raidho"
+        ],
+        "futhorc": [
+          "raidho"
+        ],
         "text": "Raidho has the same shape in all three rune alphabets."
       },
       "Kenaz": {
-        "elder": "ᚲ",
-        "younger": "ᚴ",
-        "futhorc": "ᚳ",
-        "text": "The oldest Kenaz is a small angle, like the sign <. In the Viking Age it was called kaun and drawn as ᚴ. In early England it was called cēn and drawn as ᚳ."
+        "elder": [
+          "kenaz"
+        ],
+        "younger": [
+          "kaun"
+        ],
+        "futhorc": [
+          "cen"
+        ],
+        "text": "The oldest Kenaz is a small angle, like the sign <. In the Viking Age it was called kaun, and in early England it was called cēn. Both later shapes stand on a long upright line."
       },
       "Gebo": {
-        "elder": "ᚷ",
+        "elder": [
+          "gebo"
+        ],
         "younger": null,
-        "futhorc": "ᚷ",
+        "futhorc": [
+          "gebo"
+        ],
         "text": "Gebo is a simple X in the oldest runes and in early England. The 16 Viking runes did not include it."
       },
       "Wunjo": {
-        "elder": "ᚹ",
+        "elder": [
+          "wunjo"
+        ],
         "younger": null,
-        "futhorc": "ᚹ",
+        "futhorc": [
+          "wunjo"
+        ],
         "text": "Wunjo has the same shape in the oldest runes and in early England. The 16 Viking runes did not include it."
       },
       "Hagalaz": {
-        "elder": "ᚺ ᚻ",
-        "younger": "ᚼ",
-        "futhorc": "ᚻ",
-        "text": "The oldest Hagalaz has two shapes. In Scandinavia it had one crossbar, ᚺ. Further south and in England it had two crossbars, ᚻ. In the Viking Age it was called hagall and drawn as ᚼ."
+        "elder": [
+          "hagalaz1",
+          "hagalaz2"
+        ],
+        "younger": [
+          "hagall"
+        ],
+        "futhorc": [
+          "hagalaz2"
+        ],
+        "text": "The oldest Hagalaz has two shapes. In Scandinavia it had one crossbar. Further south and in England it had two crossbars. In the Viking Age it was called hagall and drawn as a line with an X across it."
       },
       "Nauthiz": {
-        "elder": "ᚾ",
-        "younger": "ᚾ",
-        "futhorc": "ᚾ",
+        "elder": [
+          "nauthiz"
+        ],
+        "younger": [
+          "nauthiz"
+        ],
+        "futhorc": [
+          "nauthiz"
+        ],
         "text": "Nauthiz has the same shape in all three rune alphabets."
       },
       "Isa": {
-        "elder": "ᛁ",
-        "younger": "ᛁ",
-        "futhorc": "ᛁ",
+        "elder": [
+          "isa"
+        ],
+        "younger": [
+          "isa"
+        ],
+        "futhorc": [
+          "isa"
+        ],
         "text": "Isa is one straight line in all three rune alphabets."
       },
       "Jera": {
-        "elder": "ᛃ",
-        "younger": "ᛅ",
-        "futhorc": "ᛄ ᛡ",
-        "text": "In the Viking Age this rune kept its meaning, year, but changed its shape to ᛅ. It was called ár and stood for a new sound, a. In early England it was called gēar and drawn as ᛄ or ᛡ."
+        "elder": [
+          "jera"
+        ],
+        "younger": [
+          "ar"
+        ],
+        "futhorc": [
+          "gear",
+          "ior"
+        ],
+        "text": "In the Viking Age this rune kept its meaning, year, but changed its shape. It was called ár and stood for a new sound, a. In early England it was called gēar and had two shapes of its own."
       },
       "Eihwaz": {
-        "elder": "ᛇ",
+        "elder": [
+          "eihwaz"
+        ],
         "younger": null,
-        "futhorc": "ᛇ",
+        "futhorc": [
+          "eihwaz"
+        ],
         "text": "Eihwaz has the same shape in the oldest runes and in early England. The 16 Viking runes did not include it."
       },
       "Perthro": {
-        "elder": "ᛈ",
+        "elder": [
+          "perthro"
+        ],
         "younger": null,
-        "futhorc": "ᛈ",
+        "futhorc": [
+          "perthro"
+        ],
         "text": "Perthro has the same shape in the oldest runes and in early England. The 16 Viking runes did not include it."
       },
       "Algiz": {
-        "elder": "ᛉ",
-        "younger": "ᛦ",
-        "futhorc": "ᛉ",
-        "text": "In the Viking Age this rune was turned upside down, ᛦ. It was called yr, which means yew, and stood for a new sound. Early England kept the old shape. One thing often causes mix-ups. The Viking rune for m, ᛘ, looks just like the old Algiz, but it is a different rune."
+        "elder": [
+          "algiz"
+        ],
+        "younger": [
+          "yr"
+        ],
+        "futhorc": [
+          "algiz"
+        ],
+        "text": "In the Viking Age this rune was turned upside down. It was called yr, which means yew, and stood for a new sound. Early England kept the old shape. One thing often causes mix-ups. The Viking rune for m looks just like the old Algiz, but it is a different rune."
       },
       "Sowilo": {
-        "elder": "ᛊ ᛋ",
-        "younger": "ᛋ",
-        "futhorc": "ᛋ",
-        "text": "Sowilo has two shapes, and both are found in the oldest runes. Neither shape is older than the other. The Viking Age kept the second shape, ᛋ, and called it sól, the sun. Early England kept it too, under the name sigel. That is why we show you both."
+        "elder": [
+          "sowilo3",
+          "sowilo4"
+        ],
+        "younger": [
+          "sol"
+        ],
+        "futhorc": [
+          "sol"
+        ],
+        "text": "Sowilo has two old shapes, a zigzag of three lines and a zigzag of four lines. Both are found in the oldest runes, and neither is older than the other. That is why we show you both. In the Viking Age the rune was called sól, the sun, and got a new shape. In early England it was called sigel."
       },
       "Tiwaz": {
-        "elder": "ᛏ",
-        "younger": "ᛏ",
-        "futhorc": "ᛏ",
+        "elder": [
+          "tiwaz"
+        ],
+        "younger": [
+          "tiwaz"
+        ],
+        "futhorc": [
+          "tiwaz"
+        ],
         "text": "Tiwaz has the same arrow shape in all three rune alphabets."
       },
       "Berkano": {
-        "elder": "ᛒ",
-        "younger": "ᛒ",
-        "futhorc": "ᛒ",
+        "elder": [
+          "berkano"
+        ],
+        "younger": [
+          "berkano"
+        ],
+        "futhorc": [
+          "berkano"
+        ],
         "text": "Berkano has the same shape in all three rune alphabets."
       },
       "Ehwaz": {
-        "elder": "ᛖ",
+        "elder": [
+          "ehwaz"
+        ],
         "younger": null,
-        "futhorc": "ᛖ",
+        "futhorc": [
+          "ehwaz"
+        ],
         "text": "Ehwaz looks like the letter M, but it stands for the sound e. It has the same shape in the oldest runes and in early England. The 16 Viking runes did not include it."
       },
       "Mannaz": {
-        "elder": "ᛗ",
-        "younger": "ᛘ",
-        "futhorc": "ᛗ",
-        "text": "In the Viking Age this rune was called maðr and drawn as ᛘ. That Viking shape looks just like the old Algiz rune, ᛉ. This causes many mix-ups, so it helps to know both. Early England kept the old shape."
+        "elder": [
+          "mannaz"
+        ],
+        "younger": [
+          "madr"
+        ],
+        "futhorc": [
+          "mannaz"
+        ],
+        "text": "In the Viking Age this rune was called maðr and got a new shape. That Viking shape looks just like the old Algiz rune. This causes many mix-ups, so it helps to know both. Early England kept the old shape."
       },
       "Laguz": {
-        "elder": "ᛚ",
-        "younger": "ᛚ",
-        "futhorc": "ᛚ",
+        "elder": [
+          "laguz"
+        ],
+        "younger": [
+          "laguz"
+        ],
+        "futhorc": [
+          "laguz"
+        ],
         "text": "Laguz has the same shape in all three rune alphabets."
       },
       "Ingwaz": {
-        "elder": "ᛜ",
+        "elder": [
+          "ingwaz"
+        ],
         "younger": null,
-        "futhorc": "ᛝ",
-        "text": "The oldest Ingwaz is a small diamond, ᛜ. In early England it was called ing and drawn as ᛝ, a diamond with crossed legs. Many modern rune sets use this second shape, and so do we. The 16 Viking runes did not include it."
+        "futhorc": [
+          "ing"
+        ],
+        "text": "The oldest Ingwaz is a small diamond. In early England it was called ing and drawn as a diamond with crossed legs. Many modern rune sets use this second shape, and so do we. The 16 Viking runes did not include it."
       },
       "Othala": {
-        "elder": "ᛟ",
+        "elder": [
+          "othala"
+        ],
         "younger": null,
-        "futhorc": "ᛟ",
+        "futhorc": [
+          "othala"
+        ],
         "text": "Othala has the same shape in the oldest runes and in early England. The 16 Viking runes did not include it."
       },
       "Dagaz": {
-        "elder": "ᛞ",
+        "elder": [
+          "dagaz"
+        ],
         "younger": null,
-        "futhorc": "ᛞ",
+        "futhorc": [
+          "dagaz"
+        ],
         "text": "Dagaz has the same shape in the oldest runes and in early England. The 16 Viking runes did not include it."
       }
-    }
+    },
+    "_drawn": "Shapes are drawn as strokes by rune_draw.py (owner 2026-12-09: original shapes, not font dependent). Keys name rune_draw.SHAPES."
   }
 }
