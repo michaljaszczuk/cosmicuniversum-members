@@ -784,6 +784,35 @@ def link(url, text=None):
     return f'<a href="{url}" color="{GOLD.hexval()}"><u>{escape(text or url.split("//")[-1])}</u></a>'
 
 
+RUNIC = re.compile("([\u16A0-\u16FF]+)")
+
+
+def rx(text):
+    """Escape, and draw rune letters inside running text with the runic font."""
+    return RUNIC.sub(lambda m: f'<font name="{RUNE_FONT}">{m.group(1)}</font>', escape(text))
+
+
+def shapes_strip(b, W):
+    """The rune in the three rune alphabets, side by side (owner request 2026-12-09)."""
+    cw = W / 3
+    head_row = [Paragraph(f"<b>{escape(a)}</b><br/>{escape(c)}",
+                          ParagraphStyle("shh", parent=S["small"], alignment=TA_CENTER)) for a, c in b["cols"]]
+    cells = []
+    for g in b["items"]:
+        if g:
+            cells.append(Paragraph(f'<font name="{RUNE_FONT}" size="40">{escape(g)}</font>',
+                                   ParagraphStyle("shg", parent=S["body"], alignment=TA_CENTER, leading=50)))
+        else:
+            cells.append(Paragraph(escape(b["none"]), ParagraphStyle("shn", parent=S["small"], alignment=TA_CENTER,
+                                                                     textColor=colors.grey)))
+    t = Table([head_row, cells], colWidths=[cw] * 3)
+    t.setStyle(TableStyle([("GRID", (0, 0), (-1, -1), 0.5, GOLD), ("BACKGROUND", (0, 0), (-1, 0), SOFT),
+                           ("BACKGROUND", (0, 1), (-1, 1), colors.white),
+                           ("VALIGN", (0, 0), (-1, -1), "MIDDLE"), ("TOPPADDING", (0, 1), (-1, 1), 6),
+                           ("BOTTOMPADDING", (0, 1), (-1, 1), 8)]))
+    return [KeepTogether([t]), Spacer(1, 3 * mm)]
+
+
 def six_blocks(blocks, W):
     """six_text blocks -> flowables. Labels that follow each other share one two-column table."""
     out, rows = [], []
@@ -796,19 +825,21 @@ def six_blocks(blocks, W):
             rows.clear()
     for b in blocks:
         if b["kind"] == "label":
-            rows.append([P(f"<b>{escape(b['label'])}</b>"), P(escape(b["text"]))])
+            rows.append([P(f"<b>{escape(b['label'])}</b>"), P(rx(b["text"]))])
             continue
         flush()
         if b["kind"] == "h":
             out.append(Paragraph(escape(b["text"]), S["h2"]))
         elif b["kind"] == "note":
-            out += [card([Paragraph(escape(b["text"]), S["small"])], bg=SOFT, pad=7), Spacer(1, 2 * mm)]
+            out += [card([Paragraph(rx(b["text"]), S["small"])], bg=SOFT, pad=7), Spacer(1, 2 * mm)]
         elif b["kind"] == "steps":
-            out += [Paragraph(f'<font color="{GOLD.hexval()}"><b>{n}.</b></font> {escape(t)}',
+            out += [Paragraph(f'<font color="{GOLD.hexval()}"><b>{n}.</b></font> {rx(t)}',
                               ParagraphStyle("step", parent=S["body"], leftIndent=6 * mm, firstLineIndent=-6 * mm))
                     for n, t in enumerate(b["items"], 1)]
+        elif b["kind"] == "shapes":
+            out += shapes_strip(b, W)
         else:
-            out.append(Paragraph(escape(b["text"]), S["body"]))
+            out.append(Paragraph(rx(b["text"]), S["body"]))
     flush()
     return out
 
@@ -888,7 +919,7 @@ def ziwei_chart(t, W):
 def rune_glyph(t, W):
     """The birth rune, big and clear, with a copyable line under it (the glyph is real text)."""
     g = escape(t["glyph"])
-    big = Paragraph(f'<font name="{RUNE_FONT}" size="120">{g}</font>',
+    big = Paragraph(f'<font name="{RUNE_FONT}" size="{96 if " " in t["glyph"] else 120}">{g}</font>',
                     ParagraphStyle("glyph", parent=S["body"], alignment=TA_CENTER, leading=140, spaceBefore=10))
     box = Table([[big], [Paragraph(escape(t["rune"]), ParagraphStyle("gn", parent=S["h2"], alignment=TA_CENTER))]],
                 colWidths=[W * 0.62])

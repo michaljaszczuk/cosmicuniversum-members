@@ -118,13 +118,19 @@ def rune(r, lib):
     name = ru["rune"]
     v2, main, v3 = lib["runes"][name], lib["main"]["rune"][name], lib["runes3"]
     b = [P(G["intro"], "glue:rune.intro"), P(fill(G["yours"], rune=name), "glue:rune.yours", "fact:rune.rune"),
-         LABEL("Name", f"{v2['name']}, {v2['translation']}", f"lib:runes.{name}.name", f"lib:runes.{name}.translation"),
-         H("What your rune means"), P(v3["meaning"][name], f"lib:runes3.meaning.{name}"),
+         LABEL("Name", f"{v2['name']}, {v2['translation']}", f"lib:runes.{name}.name", f"lib:runes.{name}.translation")]
+    sh = v3["shapes"]
+    one = sh["rune"][name]
+    b += [H(sh["title"]), P(sh["intro"], "lib:runes3.shapes.intro"),
+          {"kind": "shapes", "cols": sh["cols"], "none": sh["none"],
+           "items": [one["elder"], one["younger"], one["futhorc"]],
+           "text": " ".join(g for g in (one["elder"], one["younger"], one["futhorc"]) if g),
+           "src": [f"lib:runes3.shapes.rune.{name}"]},
+          P(one["text"], f"lib:runes3.shapes.rune.{name}.text")]
+    b += [H("What your rune means"), P(v3["meaning"][name], f"lib:runes3.meaning.{name}"),
          LABEL("Meaning", main["means"], f"lib:rune.{name}.means"),
          LABEL("Gift", main["gift"], f"lib:rune.{name}.gift"),
          LABEL("Watch for", main["shadow"], f"lib:rune.{name}.shadow")]
-    if v2.get("variants"):
-        b.append(NOTE(v2["variants"]["explain"], f"lib:runes.{name}.variants.explain"))
     if ru.get("edge"):
         b.append(NOTE(fill(G["edge"], other=and_list(ru["edge"]["other"])), "glue:rune.edge", "fact:rune.edge"))
     b += [H(v3["drawing"]["title"]), P(v3["drawing"]["text"], "lib:runes3.drawing"),
@@ -132,8 +138,9 @@ def rune(r, lib):
           P(v3["activate"]["stepsIntro"], "lib:runes3.activate.stepsIntro"),
           {"kind": "steps", "items": v3["activate"]["steps"], "text": " ".join(v3["activate"]["steps"]),
            "src": ["lib:runes3.activate.steps"]}]
-    glyph = v2["glyph"]
-    return section("rune", "Your birth rune", b, table={"glyph": glyph, "rune": name, "copy": v3["copy"]})
+    glyph = sh["show"].get(name, v2["glyph"])
+    copy = sh["copyTwo"] if " " in glyph else v3["copy"]
+    return section("rune", "Your birth rune", b, table={"glyph": glyph, "rune": name, "copy": copy})
 
 
 # ---------------------------------------------------------------- BaZi
