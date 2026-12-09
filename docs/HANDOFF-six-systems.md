@@ -4,7 +4,29 @@ Started 2026-11-18. Branch `feat/six-systems` (based on `feat/chart-tools`). Dev
 `/home/dev/cosmic-dev`. NEVER develop in `/opt/cosmic/repo`: it is the live worker checkout.
 The GitHub repo is PUBLIC: no birth data, no owner home address, no secrets in any file.
 
-## RESUME HERE (updated 2026-12-08; last commit see `git log -1`)
+## RESUME HERE (updated 2026-12-09; last commit see `git log -1`)
+SESSION 2026-12-09 (owner reviewing trial-reading-v2.pdf):
+- Owner: the PDF must read on phone, tablet AND laptop. Answer given: A5 portrait is the one size that works on all
+  three (phone fits width, tablet whole page, laptop book page). No change made; owner has not objected.
+- Owner: Ingwaz must look like runedictionary.com (crossed form ᛝ), and runes must have ORIGINAL shapes, NOT font
+  dependent. DONE: `tools/report/rune_draw.py` draws every rune as straight strokes (Runes flowable). Geometry: KB
+  section 4 + Wikimedia Commons rune SVGs (list in the module docstring). Big box shows the drawn rune; the copy line
+  keeps a real Unicode letter (rune_draw.LETTER).
+- Owner: show every rune's other shapes so buyers stop the "that's not Elder/Younger Futhark" comments. DONE:
+  "The shapes of your rune" panel right under the big rune: intro + 3-column table (Oldest runes / Viking Age /
+  Early England, "Not used" when absent) + 1-4 sentences per rune. Data: runes-v3.json `shapes` (keys = rune_draw
+  shape names). Sowilo shows BOTH old zigzags (3 and 4 lines) in the big box (owner: "use both symbols").
+  Ingwaz big box = ing (crossed diamond); table shows the small old diamond too. Short-twig Viking forms left out.
+  England sigel drawn as the sól shape from KB section 6 (not confirmed by a Commons file; flagged to owner).
+- Review files sent: /home/dev/trial-run/rune-shapes-all-24.pdf (all 24 panels), trial-reading-v2.pdf (rune p. 28-29,
+  70 pages), rune-texts-for-approval.md (shapes texts at the end). ALL rune texts still DRAFT until owner approves.
+- Preview scripts (scratchpad, may be cleared): six/real.py <out.pdf> rebuilds v2 from /home/dev/trial-run JSON
+  (run from /home/dev/cosmic-dev); shapes_sheet.py <out.pdf> builds the 24-rune sheet (run from tools/report).
+- Removed tracked __pycache__ from git, added to .gitignore.
+- STILL OPEN for the owner: approve rune texts (runes-v3: meaning, drawing, activate, shapes); answer on a neutral
+  note about hate-group misuse of Othala and double Sowilo; theme tags; full-name form texts; layout labels below.
+
+## 2026-12-08
 OWNER 2026-12-08 after reading the trial PDF (/home/dev/trial-run/trial-reading.pdf): APPROVED the example reading
 (AI text + layout + labels), with these change requests:
 1. Cheng Gu: explain more clearly what it is and what it gives (new intro text, draft shown in chat).
